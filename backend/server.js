@@ -1,4 +1,5 @@
-require('dotenv').config();
+﻿require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const conectarDB = require('./src/config/database');
@@ -12,22 +13,25 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middlewares
-app.use(cors({
-    origin: ['http://localhost:5500', 'http://127.0.0.1:5500']
-}));
-app.use(express.json({ limit: '10mb' })); // límite ampliado para recibir imágenes en base64
+app.use(cors());
+app.use(express.json({ limit: '10mb' }));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Conectar a la base de datos
 conectarDB();
 
-// Rutas
+// Rutas API
 app.use('/api/auth', authRoutes);
 app.use('/api/cultivos', cultivoRoutes);
 app.use('/api/ofertas', ofertaRoutes);
 app.use('/api/comunidad', comunidadRoutes);
 
-app.get('/', (req, res) => {
+app.get('/api', (req, res) => {
     res.json({ mensaje: '🚀 AgroXpress API funcionando' });
+});
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/login.html'));
 });
 
 // Manejo de errores
@@ -41,4 +45,3 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
     console.log(`✅ Servidor en http://localhost:${PORT}`);
 });
-

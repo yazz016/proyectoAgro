@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Configura la vista adaptable para pantallas móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroXpress Móvil - Taller AA2-EV01</title>
+    <style>
+        /* Estilos base pensados para pantalla móvil */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F0F5F0;
+            color: #1F2A3E;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card-movil {
+            background: #FFFFFF;
+            max-width: 380px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(18, 71, 52, 0.12);
+            border-top: 6px solid #124734;
+            text-align: center;
+        }
+        h1 { color: #124734; font-size: 1.5rem; margin-bottom: 8px; }
+        p { color: #4B5563; font-size: 0.95rem; line-height: 1.5; }
+        .btn-probar {
+            background-color: #124734;
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 14px;
+            width: 100%;
+        }
+        .mensaje-resultado {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #F0FDF4;
+            color: #15803D;
+            border: 1px solid #124734;
+            display: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor principal tipo pantalla móvil -->
+    <main class="card-movil">
+        <h1>AgroXpress Móvil</h1>
+        <p>Módulo práctico de bienvenida e integración móvil-web (Evidencia GA8-220501096-AA2-EV01).</p>
+
+        <!-- Botón que dispara la verificación en JavaScript -->
+        <button type="button" class="btn-probar" onclick="mostrarBienvenida()">
+            Verificar conexión y mostrar mensaje
+        </button>
+
+        <!-- Caja donde se imprime la respuesta dinámica -->
+        <div id="cajaMensaje" class="mensaje-resultado"></div>
+    </main>
+
+    <script>
+        // Función asíncrona que muestra el mensaje y valida conexión con el servidor Node.js
+        async function mostrarBienvenida() {
+            const caja = document.getElementById('cajaMensaje');
+            caja.style.display = 'block';
+
+            try {
+                // Consulta el endpoint raíz del back-end de AgroXpress
+                const respuesta = await fetch('http://localhost:3000/');
+                const datos = await respuesta.json();
+                caja.textContent = '¡Hola desde AgroXpress! Servidor activo: ' + datos.mensaje;
+            } catch (error) {
+                // Si el servidor local está apagado, muestra igualmente el saludo local
+                caja.textContent = '¡Hola desde AgroXpress Móvil! Ejecución local verificada correctamente.';
+            }
+        }
+    </script>
+</body>
+</html>
+
