@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA10-AA13-EV01 | Modelos de Actas AgroXpress</title>
+<style>
+  :root {
+    --verde-oscuro: #1B4332;
+    --verde-medio: #2D6A4F;
+    --verde-claro: #D8F3DC;
+    --acento: #40916C;
+    --texto: #1F2937;
+    --muted: #4B5563;
+    --borde: #D1D5DB;
+    --fondo-suave: #F8FAFC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--texto);
+    background: #EEF2F5;
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .toolbar small { opacity: 0.85; font-size: 0.85rem; }
+  .btn-print {
+    background: #8BC34A;
+    color: #0F291E;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .btn-print:hover { background: #A3D966; }
+  .page-sheet {
+    max-width: 215.9mm;
+    margin: 20px auto 36px;
+    background: #fff;
+    padding: 20mm 18mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 2px solid var(--verde-oscuro);
+    padding: 26mm 18mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: var(--verde-oscuro);
+    margin: 14px 0 8px;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.08rem;
+    color: var(--verde-medio);
+    font-weight: 600;
+  }
+  .cover-meta {
+    margin: 24px auto;
+    text-align: left;
+    max-width: 470px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--verde-oscuro);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+  }
+  .cover-meta p { margin: 6px 0; }
+  [contenteditable="true"] {
+    outline: 1px dashed rgba(45,106,79,0.45);
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(216,243,220,0.22);
+  }
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--verde-medio);
+    background: #FFFBEB;
+  }
+  h1, h2, h3, h4 { color: var(--verde-oscuro); margin-top: 1.2em; margin-bottom: 0.45em; }
+  h2 {
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--verde-medio);
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: var(--verde-medio); page-break-after: avoid; }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--borde);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--verde-oscuro);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #F9FAFB; }
+  tr, .box-info, .acta-box, .sign-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .box-info {
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .acta-box {
+    border: 1.5px solid var(--verde-oscuro);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 14px 0 24px;
+    background: #fff;
+  }
+  .acta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--verde-oscuro);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .sign-cell {
+    border-top: 1px solid #374151;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill-prev { background: #DBEAFE; color: #1E40AF; }
+  .pill-corr { background: #FEE2E2; color: #991B1B; }
+  .pill-adap { background: #FEF3C7; color: #92400E; }
+  code {
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.88em;
+  }
+  .apa-list p {
+    padding-left: 24px;
+    text-indent: -24px;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+  }
+  @page { size: letter; margin: 15mm 15mm 16mm 15mm; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .no-print { display: none !important; }
+    .page-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .cover-page { min-height: 235mm; }
+    [contenteditable="true"] { outline: none !important; background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <div>
+    <strong>GA10-AA13-EV01 | Modelos de Actas AgroXpress</strong><br>
+    <small>Puedes hacer clic en los campos resaltados en verde suave para editar nombre, ficha o fecha antes de exportar.</small>
+  </div>
+  <button class="btn-print" onclick="window.print()">Guardar como PDF</button>
+</div>
+<div class="page-sheet">
+<div class="cover-page">
+  <div>
+    <div class="cover-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+    <p style="text-align:center;font-weight:700;color:#2D6A4F;">Programa: Análisis y Desarrollo de Software (ADSO) — Código 228118</p>
+  </div>
+  <div>
+    <h1 class="cover-title">MODELOS DE ACTAS DE SATISFACCIÓN DE CAPACITACIÓN Y ENTREGA FINAL DE SOFTWARE</h1>
+    <div class="cover-sub">Instrumentos formales de cierre y aceptación del proyecto formativo AgroXpress v2.0</div>
+    <p style="text-align:center;margin-top:10px;color:#4B5563;"><strong>Evidencia:</strong> GA10-220501097-AA13-EV01</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>Aprendiz:</strong> <span contenteditable="true">Jeimy Andrea (Completa tu nombre completo)</span></p>
+    <p><strong>Ficha de Caracterización:</strong> <span contenteditable="true">228118 - Ficha XXXX</span></p>
+    <p><strong>Instructor(a):</strong> <span contenteditable="true">Nombre del Instructor Técnico</span></p>
+    <p><strong>Proyecto Formativo:</strong> AgroXpress v2.0</p>
+    <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true">Colombia, 10 de diciembre de 2026</span></p>
+  </div>
+  <div style="font-size:0.88rem;color:#6B7280;">Centro de Formación — Regional SENA — Fase de Ejecución / Implantación</div>
+</div>
+
+<h2>1. Introducción</h2>
+<p>El cierre formal de la etapa de implantación de un sistema de información exige dejar constancia escrita, transparente y auditable tanto de la transferencia de conocimiento hacia los usuarios finales como de la recepción oficial del producto tecnológico y su documentación técnica. En cumplimiento de la evidencia <strong>GA10-220501097-AA13-EV01</strong>, este documento presenta los dos modelos estandarizados de actas diseñados para el proyecto formativo <strong>AgroXpress v2.0</strong>: el <em>Modelo de Acta de Satisfacción de Capacitación</em> y el <em>Modelo de Acta Final de Entrega de Software</em>.</p>
+
+<h2>2. Modelo 1: Acta de Satisfacción del Cliente en Capacitación</h2>
+<div class="acta-box">
+  <div class="acta-header">
+    <div>
+      <strong style="font-size:1.08rem;color:#1B4332;">ACTA DE SATISFACCIÓN DE CAPACITACIÓN EN EL SISTEMA</strong><br>
+      <span style="font-size:0.86rem;color:#4B5563;">Sistema de Información AgroXpress v2.0</span>
+    </div>
+    <div style="text-align:right;font-size:0.86rem;">
+      <strong>Código:</strong> AX-FOR-CAP-01<br>
+      <strong>Acta N.º:</strong> <span contenteditable="true">001-2026</span>
+    </div>
+  </div>
+
+  <table>
+    <tbody>
+      <tr>
+        <th style="width:26%;">Fecha y Momento de la Capacitación</th>
+        <td style="width:24%;" contenteditable="true">Fecha: ____/____/2026<br>Hora: ____ a ____</td>
+        <th style="width:24%;">Modalidad y Duración</th>
+        <td style="width:26%;" contenteditable="true">Presencial / Virtual<br>Duración: 45 minutos</td>
+      </tr>
+      <tr>
+        <th>Persona que Realizó la Capacitación</th>
+        <td contenteditable="true">Jeimy Andrea (Capacitadora / Desarrolladora ADSO)</td>
+        <th>Rol / Perfil Capacitado</th>
+        <td contenteditable="true">Agricultor / Comprador / Estudiante</td>
+      </tr>
+      <tr>
+        <th>Nombre del Participante / Cliente</th>
+        <td contenteditable="true">_________________________________</td>
+        <th>Documento / Asociación</th>
+        <td contenteditable="true">_________________________________</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Objetivos Abordados en la Capacitación:</strong></p>
+  <ul contenteditable="true">
+    <li>Apropiar el uso autónomo de AgroXpress v2.0 según el perfil asignado (Agricultor, Comprador o Estudiante) en versión web y móvil.</li>
+    <li>Ejecutar flujos reales de registro, publicación de productos/canastas, negociación de ofertas, interacción comunitaria y consulta de pagos con trazabilidad SHA-256.</li>
+    <li>Validar la comprensión del Manual de Usuario y del Video Tutorial de apoyo.</li>
+  </ul>
+
+  <p><strong>Temas Desarrollados:</strong></p>
+  <table>
+    <thead>
+      <tr><th>Módulo / Tema</th><th>Contenido Cubierto</th><th style="width:16%;">Comprendido</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Acceso e Inicio</td><td>Registro por roles, personalización de avatar y datos de finca.</td><td><label><input type="checkbox"> Sí</label> <label><input type="checkbox"> Parcial</label></td></tr>
+      <tr><td>Cultivos y Marketplace</td><td>Publicación individual, Canastas (7), Mercado Grande (50) y Ofertas del Campo.</td><td><label><input type="checkbox"> Sí</label> <label><input type="checkbox"> Parcial</label></td></tr>
+      <tr><td>Acuerdos, Comunidad y Pagos</td><td>Campana <em>Ofertas y acuerdos</em>, audio TTS en Comunidad y comprobante SHA-256.</td><td><label><input type="checkbox"> Sí</label> <label><input type="checkbox"> Parcial</label></td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Evaluación de Satisfacción del Cliente (Marque de 1 a 5, donde 5 es Excelente):</strong></p>
+  <table>
+    <thead>
+      <tr><th>Aspecto Evaluado</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Claridad de las explicaciones y dominio de la capacitadora</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+      <tr><td>Utilidad práctica del video tutorial y manual de usuario</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+      <tr><td>Facilidad de uso e interfaz general de AgroXpress</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Conclusiones y Observaciones:</strong></p>
+  <div style="border:1px solid #D1D5DB;border-radius:4px;padding:10px;min-height:54px;" contenteditable="true">
+    El usuario participante completó satisfactoriamente las pruebas prácticas de manejo de la plataforma sin presentar bloqueos críticos. Observaciones adicionales: _____________________________________________________________________________________
+  </div>
+
+  <div class="sign-grid">
+    <div class="sign-cell"><strong>Firma Quien Capacita</strong><br>Nombre: <span contenteditable="true">Jeimy Andrea</span><br>C.C.: <span contenteditable="true">______________</span></div>
+    <div class="sign-cell"><strong>Firma Cliente / Participante Capacitado</strong><br>Nombre: <span contenteditable="true">______________________</span><br>C.C.: <span contenteditable="true">______________</span></div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>3. Modelo 2: Acta Final de Entrega del Software</h2>
+<div class="acta-box">
+  <div class="acta-header">
+    <div>
+      <strong style="font-size:1.08rem;color:#1B4332;">ACTA FINAL DE ENTREGA DE PRODUCTO SOFTWARE</strong><br>
+      <span style="font-size:0.86rem;color:#4B5563;">Implantación Formal — AgroXpress v2.0</span>
+    </div>
+    <div style="text-align:right;font-size:0.86rem;">
+      <strong>Código:</strong> AX-FOR-ENT-02<br>
+      <strong>Acta N.º:</strong> <span contenteditable="true">001-2026</span>
+    </div>
+  </div>
+
+  <table>
+    <tbody>
+      <tr>
+        <th style="width:28%;">Fecha y Lugar de Entrega</th>
+        <td style="width:72%;" contenteditable="true">Colombia, ____ de diciembre de 2026 — Entrega formal de proyecto formativo</td>
+      </tr>
+      <tr>
+        <th>Información de Quien Recibe el Sistema (Cliente / Receptor)</th>
+        <td contenteditable="true">
+          <strong>Nombre completo:</strong> _________________________________________<br>
+          <strong>Identificación (C.C. / NIT):</strong> __________________ &nbsp; <strong>Cargo / Rol:</strong> __________________<br>
+          <strong>Organización / Asociación:</strong> __________________________ &nbsp; <strong>Correo / Tel.:</strong> __________________
+        </td>
+      </tr>
+      <tr>
+        <th>Información de Quien Entrega</th>
+        <td contenteditable="true">
+          <strong>Aprendiz / Desarrolladora:</strong> Jeimy Andrea &nbsp;|&nbsp; <strong>Programa:</strong> ADSO (228118) — SENA
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Descripción General del Producto o Servicio Entregado:</strong></p>
+  <p>Se realiza la entrega formal de la plataforma web responsiva <strong>AgroXpress v2.0</strong>, compuesta por una aplicación Frontend (HTML5, CSS3, JavaScript modular) adaptada a computador y dispositivos móviles, integrada a una API REST en <strong>Node.js + Express</strong> y base de datos en la nube <strong>MongoDB Atlas</strong>. El software incluye autenticación por roles (Agricultor, Comprador, Estudiante), gestión de cultivos y canastas/mercados grandes, marketplace de ofertas del campo, módulo comunitario con lector de voz, sistema de notificaciones en tiempo real y pasarela con registro verificable SHA-256.</p>
+
+  <p><strong>Verificación de Entregables y Niveles de Servicio Acordados:</strong></p>
+  <table>
+    <thead>
+      <tr><th>Ítem</th><th>Entregable / Componente Asociado</th><th style="width:18%;">Estado Entrega</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Código fuente completo (<code>backend/</code> y <code>frontend/</code>) y despliegue operativo en entorno web.</td><td><label><input type="checkbox" checked> Entregado</label></td></tr>
+      <tr><td>2</td><td>Manual Técnico y Manual de Usuario actualizado (formato PDF conforme a guía DNP).</td><td><label><input type="checkbox" checked> Entregado</label></td></tr>
+      <tr><td>3</td><td>Plan de Mantenimiento y Soporte (ISO 14724/14764) + Plan de Migración y Respaldo.</td><td><label><input type="checkbox" checked> Entregado</label></td></tr>
+      <tr><td>4</td><td>Capacitación de 45 min, Video Tutorial MP4 y pruebas de aceptación (UAT) aprobadas.</td><td><label><input type="checkbox" checked> Entregado</label></td></tr>
+      <tr><td>5</td><td>Acuerdo de Nivel de Servicio (SLA): atención P1 (4 h), P2 (24 h) y garantía de soporte inicial de <span contenteditable="true">30 días</span>.</td><td><label><input type="checkbox" checked> Acordado</label></td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Observaciones Generales de Entrega:</strong></p>
+  <div style="border:1px solid #D1D5DB;border-radius:4px;padding:10px;min-height:60px;" contenteditable="true">
+    El receptor declara recibir el sistema funcionando conforme a los requerimientos funcionales, no funcionales y niveles de servicio pactados, junto con su documentación soporte. Observaciones: _____________________________________________________________________________________
+  </div>
+
+  <div class="sign-grid">
+    <div class="sign-cell"><strong>Entrega Conforme (Desarrolladora SENA)</strong><br>Nombre: <span contenteditable="true">Jeimy Andrea</span><br>C.C.: <span contenteditable="true">______________</span></div>
+    <div class="sign-cell"><strong>Recibe a Satisfacción (Cliente / Evaluador)</strong><br>Nombre: <span contenteditable="true">______________________</span><br>C.C.: <span contenteditable="true">______________</span></div>
+  </div>
+</div>
+
+<h2>4. Referencias Bibliográficas (Norma APA 7)</h2>
+<div class="apa-list">
+  <p>Departamento Nacional de Planeación [DNP]. (2020). <em>Guía para la elaboración del manual técnico y de operación de los sistemas de información</em>. https://colaboracion.dnp.gov.co/</p>
+  <p>Project Management Institute [PMI]. (2021). <em>Guía de los fundamentos para la dirección de proyectos (Guía del PMBOK)</em> (7.ª ed.). PMI.</p>
+  <p>Servicio Nacional de Aprendizaje [SENA]. (2024). <em>Guía de aprendizaje 10: Actividades de documentación y entrega de software en procesos de implantación (Código 228118)</em>. SENA.</p>
+</div>
+</div>
+</body>
+</html>

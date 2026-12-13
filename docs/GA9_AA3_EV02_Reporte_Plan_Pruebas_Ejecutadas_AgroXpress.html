@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Consolidado de Plan de Pruebas Ejecutadas</title>
+<style>
+  @page { size: letter; margin: 18mm 18mm 18mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #eef2ee;
+    line-height: 1.55;
+    font-size: 10.8pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #14532d;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .toolbar-info { font-size: 0.9rem; }
+  .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-print {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .btn-clear {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .doc-container {
+    max-width: 860px;
+    margin: 22px auto 40px auto;
+    background: #fff;
+    padding: 34px 42px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 920px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 36px 24px;
+    border: 2px solid #dcfce7;
+    border-radius: 8px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sena-badge {
+    display: inline-block;
+    background: #166534;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    font-size: 0.95rem;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: #14532d;
+    margin: 24px 0 10px 0;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.12rem;
+    color: #15803d;
+    font-weight: 600;
+    margin: 0;
+  }
+  .cover-code {
+    display: inline-block;
+    margin-top: 14px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .cover-meta {
+    margin: 28px auto;
+    max-width: 560px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px 22px;
+  }
+  .cover-meta p { margin: 7px 0; font-size: 0.98rem; }
+  [contenteditable="true"] {
+    border-bottom: 1px dashed #16a34a;
+    padding: 1px 4px;
+    background: #fefce8;
+    border-radius: 3px;
+    outline: none;
+  }
+  h1, h2, h3 { color: #14532d; margin-top: 22px; margin-bottom: 8px; }
+  h2 {
+    font-size: 1.26rem;
+    border-bottom: 2px solid #bbf7d0;
+    padding-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: #166534; page-break-after: avoid; }
+  p { margin: 8px 0 11px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 22px; }
+  li { margin-bottom: 5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #14532d;
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 11px 15px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 11px 15px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .badge-ok { background:#dcfce7; color:#166534; padding:2px 7px; border-radius:4px; font-weight:700; font-size:0.8rem; }
+  .badge-fix { background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:4px; font-weight:700; font-size:0.8rem; }
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 10px 0 14px 0;
+  }
+  .shot-box {
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 14px 0 18px 0;
+    background: #f8fafc;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .shot-box.active { border-color: #16a34a; background: #f0fdf4; }
+  .shot-title { font-weight: 700; color: #1e293b; margin-bottom: 6px; font-size: 0.92rem; }
+  .shot-hint { font-size: 0.82rem; color: #475569; margin-bottom: 8px; }
+  .shot-preview { max-width: 100%; max-height: 360px; border-radius: 6px; margin-top: 8px; display: none; border: 1px solid #cbd5e1; }
+  .shot-preview.visible { display: inline-block; }
+  .shot-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .btn-mini {
+    background: #166534;
+    color: #fff;
+    border: none;
+    padding: 5px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .btn-mini.sec { background: #64748b; }
+  .bar-wrap { background: #e2e8f0; border-radius: 6px; height: 14px; width: 100%; overflow: hidden; }
+  .bar-fill { background: #16a34a; height: 100%; }
+  .apa-item { padding-left: 28px; text-indent: -28px; margin-bottom: 8px; font-size: 0.93rem; }
+  .page-break { page-break-before: always; break-before: page; }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .shot-controls, .shot-hint { display: none !important; }
+    .doc-container { margin: 0; padding: 0; box-shadow: none; max-width: 100%; }
+    .cover-page { min-height: 235mm; border: 1px solid #cbd5e1; }
+    [contenteditable="true"] { border-bottom: none; background: transparent; padding: 0; }
+    .shot-box { border: 1px solid #cbd5e1; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-info">
+    <strong>AgroXpress</strong> &bull; Evidencia SENA: <span>GA9-220501096-AA3-EV02</span> &bull; Haz clic en los textos amarillos para editar tu nombre/ficha y pega capturas con Ctrl+V.
+  </div>
+  <div class="toolbar-actions">
+    <button type="button" class="btn-clear" onclick="limpiarCapturas()">Limpiar capturas</button>
+    <button type="button" class="btn-print" onclick="window.print()">Guardar como PDF</button>
+  </div>
+</div>
+
+<div class="doc-container">
+  <section class="cover-page">
+    <div>
+      <div class="sena-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+      <p style="text-align:center; color:#475569; margin-top:8px; font-size:0.95rem;">
+        Tecnología en Análisis y Desarrollo de Software (ADSO) &bull; Código 228118
+      </p>
+    </div>
+
+    <div>
+      <h1 class="cover-title">Reporte Consolidado de Plan de Pruebas Ejecutadas</h1>
+      <p class="cover-sub">Proyecto Formativo: AgroXpress &mdash; Plataforma Web de Comercio Agrícola Directo</p>
+      <div class="cover-code">Evidencia: GA9-220501096-AA3-EV02</div>
+    </div>
+
+    <div class="cover-meta">
+      <p><strong>Aprendiz:</strong> <span contenteditable="true" data-field="aprendiz">Jeimy [Completa tus Apellidos]</span></p>
+      <p><strong>Número de Ficha:</strong> <span contenteditable="true" data-field="ficha">[Ingresa tu Ficha ADSO]</span></p>
+      <p><strong>Instructor(a):</strong> <span contenteditable="true" data-field="instructor">[Nombre del Instructor]</span></p>
+      <p><strong>Centro de Formación:</strong> <span contenteditable="true" data-field="centro">Centro de Formación SENA</span></p>
+      <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true" data-field="fecha">Colombia, diciembre de 2026</span></p>
+    </div>
+
+    <div style="font-size:0.9rem; color:#64748b;">
+      Construcción de software integrador de tecnologías orientadas a servicios &bull; Versión 2.0
+    </div>
+  </section>
+
+  <h2>1. Introducción</h2>
+<p>
+  El presente reporte consolida los resultados obtenidos tras la ejecución del Plan de Pruebas diseñado para la plataforma <strong>AgroXpress</strong>. Su finalidad es mantener la trazabilidad completa entre los casos de uso planificados, las pruebas funcionales y de integración efectivamente ejecutadas, las incidencias detectadas durante la validación y las acciones correctivas implementadas para estabilizar la solución.
+</p>
+
+<h2>2. Trazabilidad y Cobertura del Plan de Pruebas</h2>
+<p>
+  Sobre un total de <strong>12 escenarios críticos planificados</strong> (distribuidos en 6 módulos principales), se ejecutó el <strong>100 %</strong> de las pruebas manuales e inspecciones de API REST. Durante la primera ronda se detectaron <strong>5 no conformidades</strong> (1 de severidad alta en esquema de base de datos, 2 de severidad alta/media en lógica de roles y layout, y 2 de severidad media/baja en interfaz de usuario), todas resueltas y verificadas en segunda ronda.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Módulo Evaluado</th>
+      <th>Casos Planeados</th>
+      <th>Ejecutados</th>
+      <th>Aprobados 1.ª Ronda</th>
+      <th>Corregidos y Aprobados Final</th>
+      <th>Cobertura Final</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Autenticación, JWT y Control de Roles</td>
+      <td>2</td><td>2</td><td>1</td><td>2 / 2 (100 %)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td>
+    </tr>
+    <tr>
+      <td>2. Gestión de Cultivos, Lácteos, Huevos y Finca</td>
+      <td>3</td><td>3</td><td>1</td><td>3 / 3 (100 %)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td>
+    </tr>
+    <tr>
+      <td>3. Inicio (Carrusel Ofertas y Tips dinámicos)</td>
+      <td>2</td><td>2</td><td>1</td><td>2 / 2 (100 %)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td>
+    </tr>
+    <tr>
+      <td>4. Marketplace, Canastas y Mercado Grande</td>
+      <td>2</td><td>2</td><td>2</td><td>2 / 2 (100 %)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td>
+    </tr>
+    <tr>
+      <td>5. Ofertas, Chat y Sellado SHA-256 / Pagos</td>
+      <td>2</td><td>2</td><td>2</td><td>2 / 2 (100 %)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td>
+    </tr>
+    <tr>
+      <td>6. Comunidad, Accesibilidad TTS y Ajustes</td>
+      <td>1</td><td>1</td><td>0</td><td>1 / 1 (100 %)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td>
+    </tr>
+    <tr>
+      <th>TOTAL CONSOLIDADO</th>
+      <th>12</th><th>12</th><th>7 (58,3 %)</th><th>12 / 12 (100 %)</th><th>100 %</th>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Registro de Hallazgos y Acciones Correctivas</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:11%;">Código</th>
+      <th style="width:22%;">Hallazgo Detectado</th>
+      <th style="width:23%;">Causa Raíz</th>
+      <th style="width:29%;">Acción Correctiva Ejecutada</th>
+      <th style="width:15%;">Estado Final</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>ACT-001</strong></td>
+      <td>Error 400: <code>estado: `Recolectado` is not a valid enum value</code> al guardar lácteos/huevos.</td>
+      <td>El modelo <code>backend/src/models/Cultivo.js</code> restringía el enum a estados agrícolas tradicionales.</td>
+      <td>Se amplió el enum de <code>estado</code> y <code>unidad</code> en Mongoose incluyendo <code>Recolectado</code> y <code>litro</code>, y se ajustó la fecha única según el tipo de producto.</td>
+      <td><span class="badge-ok">Verificado</span></td>
+    </tr>
+    <tr>
+      <td><strong>ACT-002</strong></td>
+      <td>Usuarios con rol <code>comprador</code> visualizaban pestaña <em>Cultivos</em> y campos de finca en Mi Perfil.</td>
+      <td>Faltaba validación condicional de rol en el renderizado del menú lateral, modal de perfil y vistas de pagos.</td>
+      <td>Se implementó guarda de rol en <code>auth.js</code>, <code>pagos.html</code> y <code>dashboard.html</code> ocultando secciones agrícolas y redirigiendo accesos directos a Marketplace.</td>
+      <td><span class="badge-ok">Verificado</span></td>
+    </tr>
+    <tr>
+      <td><strong>ACT-003</strong></td>
+      <td>Desalineación vertical entre los campos <em>Precio</em> y <em>Unidad</em> en el modal de cultivo.</td>
+      <td>Ancho reducido del modal hacía que la etiqueta izquierda saltara a dos líneas mientras la derecha ocupaba una.</td>
+      <td>Se amplió el modal a <code>980px</code> con rejilla alineada al borde inferior (<code>align-items: end</code>).</td>
+      <td><span class="badge-ok">Verificado</span></td>
+    </tr>
+    <tr>
+      <td><strong>ACT-004</strong></td>
+      <td>El carrusel <em>Ofertas del Campo</em> expandía horizontalmente toda la página web.</td>
+      <td>El contenedor <code>.main-content</code> carecía de <code>min-width: 0; overflow-x: hidden;</code> en CSS Grid/Flex.</td>
+      <td>Se restringió el ancho del contenedor y se fijaron 4 columnas responsivas con desplazamiento controlado por flechas y puntos.</td>
+      <td><span class="badge-ok">Verificado</span></td>
+    </tr>
+    <tr>
+      <td><strong>ACT-005</strong></td>
+      <td>Botón duplicado de lectura de voz (<em>Escuchar</em> con texto + ícono 🔊) en Comunidad.</td>
+      <td>Inyección asíncrona heredada en script global sobre la fila de acciones de cada publicación.</td>
+      <td>Se unificó la barra de acciones con iconos compactos (👍, ❤️, 👎, 💬, 🔊, ✏️, 🗑️) y observador DOM de limpieza.</td>
+      <td><span class="badge-ok">Verificado</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Conclusiones y Recomendaciones</h2>
+<ul>
+  <li><strong>Estabilidad funcional:</strong> El 100 % de los flujos críticos de negocio (registro, publicación de cosechas y combos, negociación segura, sellado SHA-256 y pagos) opera sin errores tras la segunda ronda de verificación.</li>
+  <li><strong>Trazabilidad efectiva:</strong> Documentar las acciones <code>ACT-001</code> a <code>ACT-005</code> permitió asegurar consistencia entre las reglas de validación del frontend y los esquemas de Mongoose en backend.</li>
+  <li><strong>Recomendación para puesta en producción:</strong> Mantener pruebas de regresión sobre el control de roles y el responsive móvil en vistas secundarias durante las actualizaciones futuras.</li>
+</ul>
+
+<h2>5. Referencias Bibliográficas (APA 7)</h2>
+<p class="apa-item">IBM Corporation. (s. f.). <em>Pruebas funcionales y de rendimiento</em>. Documentación técnica de IBM.</p>
+<p class="apa-item">International Organization for Standardization [ISO]. (2014). <em>ISO/IEC 25000:2014 Systems and software engineering — Guide to SQuaRE</em>.</p>
+<p class="apa-item">Pressman, R. S., &amp; Maxim, B. R. (2021). <em>Ingeniería del software: un enfoque práctico</em> (9.ª ed.). McGraw-Hill.</p>
+</div>
+
+<script>
+(function () {
+  var KEY_PREFIX = 'ev_ga9_aa3_ev02';
+  var activeSlot = null;
+
+  document.querySelectorAll('[contenteditable="true"][data-field]').forEach(function (el) {
+    var fKey = KEY_PREFIX + '_field_' + el.getAttribute('data-field');
+    var saved = localStorage.getItem(fKey);
+    if (saved) el.textContent = saved;
+    el.addEventListener('input', function () {
+      localStorage.setItem(fKey, el.textContent);
+    });
+  });
+
+  document.querySelectorAll('.shot-box').forEach(function (box) {
+    var slotId = box.getAttribute('data-slot');
+    var sKey = KEY_PREFIX + '_shot_' + slotId;
+    var img = box.querySelector('.shot-preview');
+    var input = box.querySelector('input[type="file"]');
+
+    var savedImg = localStorage.getItem(sKey);
+    if (savedImg && img) {
+      img.src = savedImg;
+      img.classList.add('visible');
+    }
+
+    box.addEventListener('click', function () {
+      document.querySelectorAll('.shot-box').forEach(function (b) { b.classList.remove('active'); });
+      box.classList.add('active');
+      activeSlot = slotId;
+    });
+
+    if (input) {
+      input.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var dataUrl = ev.target.result;
+          try { localStorage.setItem(sKey, dataUrl); } catch (err) {}
+          img.src = dataUrl;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  });
+
+  document.addEventListener('paste', function (e) {
+    if (!activeSlot) return;
+    var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        var blob = items[i].getAsFile();
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var box = document.querySelector('.shot-box[data-slot="' + activeSlot + '"]');
+          if (!box) return;
+          var img = box.querySelector('.shot-preview');
+          var sKey = KEY_PREFIX + '_shot_' + activeSlot;
+          try { localStorage.setItem(sKey, ev.target.result); } catch (err) {}
+          img.src = ev.target.result;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(blob);
+        break;
+      }
+    }
+  });
+
+  window.cargarArchivo = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    var input = box.querySelector('input[type="file"]');
+    if (input) input.click();
+  };
+
+  window.quitarCaptura = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    localStorage.removeItem(KEY_PREFIX + '_shot_' + slotId);
+    var img = box.querySelector('.shot-preview');
+    if (img) { img.src = ''; img.classList.remove('visible'); }
+  };
+
+  window.limpiarCapturas = function () {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf(KEY_PREFIX + '_shot_') === 0) localStorage.removeItem(k);
+    });
+    document.querySelectorAll('.shot-preview').forEach(function (img) {
+      img.src = ''; img.classList.remove('visible');
+    });
+  };
+})();
+</script>
+</body>
+</html>

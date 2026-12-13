@@ -16,7 +16,7 @@ const obtenerPublicaciones = async (req, res) => {
 // Crear una publicación nueva (en Pregunta no exige descripción adicional)
 const crearPublicacion = async (req, res) => {
     try {
-        const { titulo, contenido, categoria } = req.body;
+        const { titulo, contenido, categoria, nivelAlerta, imagen } = req.body;
         const catFinal = categoria || 'Consejo';
         const tituloLimpio = String(titulo || '').trim();
         const contenidoLimpio = String(contenido || '').trim();
@@ -32,6 +32,9 @@ const crearPublicacion = async (req, res) => {
         }
 
         const autor = await Usuario.findById(req.usuario.id).select('nombre tipo');
+        const alertasValidas = ['Leve', 'Cuidado', 'Urgente'];
+        const nivelAlertaLimpio = (categoria === 'Clima y Plagas' && alertasValidas.includes(nivelAlerta)) ? nivelAlerta : '';
+        const imagenLimpia = (typeof imagen === 'string' && imagen.startsWith('data:image/') && imagen.length < 3000000) ? imagen : '';
         const nueva = new Publicacion({
             autorId: req.usuario.id,
             autorNombre: autor?.nombre || 'Usuario',
@@ -51,8 +54,8 @@ const crearPublicacion = async (req, res) => {
 // Editar publicación propia
 const editarPublicacion = async (req, res) => {
     try {
-        const { titulo, contenido, categoria } = req.body;
-        const categoriasValidas = ['Consejo', 'Clima y Plagas', 'Pregunta'];
+        const { titulo, contenido, categoria, nivelAlerta, imagen } = req.body;
+        const categoriasValidas = ['Consejo', 'Clima y Plagas', 'Pregunta', 'Huerta casera', 'Trueque / Clasificados'];
         const pub = await Publicacion.findById(req.params.id);
         if (!pub) {
             return res.status(404).json({ mensaje: 'Publicación no encontrada' });
@@ -95,11 +98,37 @@ const toggleLike = async (req, res) => {
             return res.status(404).json({ mensaje: 'Publicación no encontrada' });
         }
 
+        const permitidas = ['me_gusta', 'me_encanta', 'no_me_gusta', 'no_entiendo'];
+        const tipoSolicitado = req.body && permitidas.includes(req.body.tipo) ? req.body.tipo : null;
+        if (!Array.isArray(pub.reacciones)) pub.reacciones = [];
+
+        const idx = pub.reacciones.findIndex((r) => String(r.usuarioId) === String(req.usuario.id));
         const yaDioLike = pub.likes.some((id) => id.toString() === req.usuario.id);
-        if (yaDioLike) {
-            pub.likes = pub.likes.filter((id) => id.toString() !== req.usuario.id);
+
+        if (tipoSolicitado) {
+            if (idx >= 0 && pub.reacciones[idx].tipo === tipoSolicitado) {
+                pub.reacciones.splice(idx, 1);
+                pub.likes = pub.likes.filter((id) => id.toString() !== req.usuario.id);
+            } else {
+                if (idx >= 0) {
+                    pub.reacciones[idx].tipo = tipoSolicitado;
+                } else {
+                    pub.reacciones.push({ usuarioId: req.usuario.id, tipo: tipoSolicitado });
+                }
+                if (tipoSolicitado === 'me_gusta' || tipoSolicitado === 'me_encanta') {
+                    if (!yaDioLike) pub.likes.push(req.usuario.id);
+                } else {
+                    pub.likes = pub.likes.filter((id) => id.toString() !== req.usuario.id);
+                }
+            }
         } else {
-            pub.likes.push(req.usuario.id);
+            if (idx >= 0 || yaDioLike) {
+                if (idx >= 0) pub.reacciones.splice(idx, 1);
+                pub.likes = pub.likes.filter((id) => id.toString() !== req.usuario.id);
+            } else {
+                pub.reacciones.push({ usuarioId: req.usuario.id, tipo: 'me_gusta' });
+                pub.likes.push(req.usuario.id);
+            }
         }
 
         await pub.save();

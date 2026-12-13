@@ -77,12 +77,12 @@
                 </div>
             </div>
 
-            <!-- ========== ⚡ ZONA XPRESS CENTRADA Y SUAVE ========== -->
-            <section class="zx-promo-section hidden" id="zonaXpressSection" aria-label="Zona Xpress ofertas">
+            <!-- ========== ⚡ Ofertas del Campo CENTRADA Y SUAVE ========== -->
+            <section class="zx-promo-section hidden" id="zonaXpressSection" aria-label="Ofertas del Campo ofertas">
                 <div class="zx-promo-header">
                     <h2 class="zx-promo-title">
-                        <span class="bolt" aria-hidden="true">⚡</span>
-                        Zona Xpress
+                        <span class="bolt" aria-hidden="true">&#127807;</span>
+                        Ofertas del Campo
                     </h2>
                 </div>
                 <div class="zx-promo-carousel-wrap">
@@ -107,6 +107,7 @@
                 </div>
                 <div class="card">
                     <h3><i class="bi bi-lightbulb"></i> Tips del día</h3>
+                    <div class="tip-item tip-perfil-alerta" id="tipVerificarPerfil"><i class="bi bi-person-check-fill" style="color:#D97706;"></i> Verifica que tus datos personales y de tu finca est&eacute;n actualizados en Mi Perfil.</div>
                     <div class="tip-item"><i class="bi bi-flower1"></i> Mantén un registro diario de tus cultivos</div>
                     <div class="tip-item"><i class="bi bi-droplet"></i> Riega en las horas de menos sol</div>
                     <div class="tip-item"><i class="bi bi-graph-up"></i> Revisa los precios del mercado antes de vender</div>
@@ -279,7 +280,7 @@
             window.location.href = 'cultivos.html';
         });
 
-        // ============ ⚡ ZONA XPRESS EN INICIO ============
+        // ============ ⚡ Ofertas del Campo EN INICIO ============
         let ofertasZonaXpress = [];
 
         const zonaXpressSection = document.getElementById('zonaXpressSection');
@@ -327,7 +328,7 @@
 
                 renderizarZonaXpressInicio();
             } catch (error) {
-                console.error('Error cargando Zona Xpress:', error);
+                console.error('Error cargando Ofertas del Campo:', error);
             }
         }
 
@@ -426,8 +427,8 @@
         zonaXpressTrack.addEventListener('scroll', actualizarPuntosActivos);
         window.addEventListener('resize', renderizarPuntosCarrusel);
 
-        const moverAtras = () => zonaXpressTrack.scrollBy({ left: -264, behavior: 'smooth' });
-        const moverAdelante = () => zonaXpressTrack.scrollBy({ left: 264, behavior: 'smooth' });
+        const pasoCarrusel = () => { const c = zonaXpressTrack.querySelector('.zx-promo-card'); return c ? (c.offsetWidth + 12) : 260; }; const moverAtras = () => zonaXpressTrack.scrollBy({ left: -pasoCarrusel(), behavior: 'smooth' });
+        const moverAdelante = () => zonaXpressTrack.scrollBy({ left: pasoCarrusel(), behavior: 'smooth' });
 
         document.getElementById('zxPrevBtn')?.addEventListener('click', moverAtras);
         document.getElementById('zxNextBtn')?.addEventListener('click', moverAdelante);
@@ -627,6 +628,42 @@
         cargarRegistroVentas(false);
     </script>
 
+<!-- AGRO_DASH_ROL_START -->
+<script>
+(function adaptarDashboardPorRol() {
+    const u = (typeof obtenerUsuario === 'function') ? obtenerUsuario() : null;
+    if (!u || u.tipo !== 'comprador') return;
+
+    const sub = document.querySelector('.dashboard-subtitle');
+    if (sub) sub.textContent = 'Explora cosechas frescas y haz seguimiento a tus compras directas';
+
+    const bannerP = document.querySelector('.welcome-banner p');
+    if (bannerP) bannerP.textContent = 'Encuentra productos directo del campo, revisa tus ofertas y coordina tus compras';
+
+    const ventasCard = document.getElementById('registroVentasCard');
+    if (ventasCard) ventasCard.style.display = 'none';
+
+    const actLista = document.getElementById('actividadLista');
+    const token = localStorage.getItem('token');
+    if (actLista && token) {
+        fetch(`${API_URL}/ofertas/enviadas`, { headers: { Authorization: 'Bearer ' + token } })
+            .then((r) => r.ok ? r.json() : [])
+            .then((ofertas) => {
+                if (!Array.isArray(ofertas) || ofertas.length === 0) {
+                    actLista.innerHTML = '<li><span class="text-muted">A\u00FAn no has enviado ofertas. \u00A1Explora el Marketplace!</span></li>';
+                    return;
+                }
+                actLista.innerHTML = ofertas.slice(0, 4).map((o) => {
+                    const fecha = new Date(o.createdAt).toLocaleDateString('es-CO');
+                    const est = o.estado === 'aceptada' ? '\u2705 Aceptada' : o.estado === 'rechazada' ? '\u274C Rechazada' : '\u23F3 Pendiente';
+                    return `<li><span>\uD83D\uDED2 <strong>${escaparHtml(o.nombreProducto)}</strong> (${est})</span><span class="text-muted">${fecha}</span></li>`;
+                }).join('');
+            })
+            .catch(() => {});
+    }
+})();
+</script>
+<!-- AGRO_DASH_ROL_END -->
 </body>
 </html>
 

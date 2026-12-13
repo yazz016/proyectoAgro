@@ -17,7 +17,7 @@ const CultivoSchema = new mongoose.Schema({
     },
     categoria: {
         type: String,
-        enum: ['Cereal', 'Granos', 'Hortaliza', 'Fruta', 'Tubérculo', 'Caficultura'],
+        enum: ['Cereal', 'Granos', 'Hortaliza', 'Fruta', 'Tubérculo', 'Caficultura', 'Caña y Panela', 'Lácteos y Pecuarios', 'Hierbas y Aromáticas', 'Fibras y Agroindustria', 'Productos Artesanales', 'Canasta'],
         required: true
     },
     descripcion: {
@@ -31,7 +31,7 @@ const CultivoSchema = new mongoose.Schema({
     },
     unidadMedida: {
         type: String,
-        enum: ['kilo', 'bulto', 'unidad', 'carga', 'kg', 'libra', 'docena', 'tonelada'],
+        enum: ['kg', 'kilo', 'libra', 'unidad', 'docena', 'tonelada', 'bulto', 'carga', 'arroba', 'canastilla', 'atado', 'litro', 'botella', 'cubeta', 'frasco', 'paquete'],
         default: 'kilo'
     },
     precioPorUnidad: {
@@ -83,7 +83,7 @@ const CultivoSchema = new mongoose.Schema({
     fechaProximaCosecha: Date,
     estado: {
         type: String,
-        enum: ['En crecimiento', 'En desarrollo', 'Requiere atención', 'Cosechado', 'Vendido'],
+        enum: ['En crecimiento', 'En desarrollo', 'Requiere atención', 'Listo para cosecha', 'Recolectado', 'Cosechado', 'En tránsito', 'Vendido'],
         default: 'En crecimiento'
     },
     disponibleVenta: {

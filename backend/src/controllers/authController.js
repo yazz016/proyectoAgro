@@ -45,9 +45,10 @@ const login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        const usuario = await Usuario.findOne({ email });
+        const emailNorm = (email || '').trim().toLowerCase();
+        const usuario = await Usuario.findOne({ email: emailNorm });
         if (!usuario) {
-            return res.status(401).json({ mensaje: 'Credenciales inválidas' });
+            return res.status(404).json({ mensaje: 'Este correo aún no está registrado', codigo: 'NO_REGISTRADO' });
         }
 
         const valido = await usuario.compararPassword(password);
@@ -123,4 +124,24 @@ const eliminarCuenta = async (req, res) => {
     }
 };
 
-module.exports = { registrar, login, actualizarTelefono, eliminarCuenta };
+const cambiarPassword = async (req, res) => {
+    try {
+        const { passwordActual, passwordNueva } = req.body || {};
+        if (!passwordActual || !passwordNueva) {
+            return res.status(400).json({ mensaje: 'Escribe tu contrase\u00F1a actual y la nueva' });
+        }
+        if (passwordNueva.length < 6 || !/[A-Z]/.test(passwordNueva) || !/[a-z]/.test(passwordNueva) || !/[0-9]/.test(passwordNueva)) {
+            return res.status(400).json({ mensaje: 'La nueva contrase\u00F1a debe tener m\u00EDnimo 6 caracteres, may\u00FAscula, min\u00FAscula y n\u00FAmero' });
+        }
+        const usuario = await Usuario.findById(req.usuario.id);
+        if (!usuario) return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+        const ok = await usuario.compararPassword(passwordActual);
+        if (!ok) return res.status(401).json({ mensaje: 'La contrase\u00F1a actual es incorrecta' });
+        usuario.password = passwordNueva;
+        await usuario.save();
+        res.json({ mensaje: 'Contrase\u00F1a actualizada correctamente' });
+    } catch (error) {
+        res.status(500).json({ mensaje: error.message });
+    }
+};
+module.exports = { registrar, login, actualizarTelefono, eliminarCuenta , cambiarPassword };

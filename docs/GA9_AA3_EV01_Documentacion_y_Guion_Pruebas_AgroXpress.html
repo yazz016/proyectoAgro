@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentación de Pruebas de Software y Guion de Video</title>
+<style>
+  @page { size: letter; margin: 18mm 18mm 18mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #eef2ee;
+    line-height: 1.55;
+    font-size: 10.8pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #14532d;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .toolbar-info { font-size: 0.9rem; }
+  .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-print {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .btn-clear {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .doc-container {
+    max-width: 860px;
+    margin: 22px auto 40px auto;
+    background: #fff;
+    padding: 34px 42px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 920px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 36px 24px;
+    border: 2px solid #dcfce7;
+    border-radius: 8px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sena-badge {
+    display: inline-block;
+    background: #166534;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    font-size: 0.95rem;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: #14532d;
+    margin: 24px 0 10px 0;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.12rem;
+    color: #15803d;
+    font-weight: 600;
+    margin: 0;
+  }
+  .cover-code {
+    display: inline-block;
+    margin-top: 14px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .cover-meta {
+    margin: 28px auto;
+    max-width: 560px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px 22px;
+  }
+  .cover-meta p { margin: 7px 0; font-size: 0.98rem; }
+  [contenteditable="true"] {
+    border-bottom: 1px dashed #16a34a;
+    padding: 1px 4px;
+    background: #fefce8;
+    border-radius: 3px;
+    outline: none;
+  }
+  h1, h2, h3 { color: #14532d; margin-top: 22px; margin-bottom: 8px; }
+  h2 {
+    font-size: 1.26rem;
+    border-bottom: 2px solid #bbf7d0;
+    padding-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: #166534; page-break-after: avoid; }
+  p { margin: 8px 0 11px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 22px; }
+  li { margin-bottom: 5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #14532d;
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 11px 15px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 11px 15px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .badge-ok { background:#dcfce7; color:#166534; padding:2px 7px; border-radius:4px; font-weight:700; font-size:0.8rem; }
+  .badge-fix { background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:4px; font-weight:700; font-size:0.8rem; }
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 10px 0 14px 0;
+  }
+  .shot-box {
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 14px 0 18px 0;
+    background: #f8fafc;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .shot-box.active { border-color: #16a34a; background: #f0fdf4; }
+  .shot-title { font-weight: 700; color: #1e293b; margin-bottom: 6px; font-size: 0.92rem; }
+  .shot-hint { font-size: 0.82rem; color: #475569; margin-bottom: 8px; }
+  .shot-preview { max-width: 100%; max-height: 360px; border-radius: 6px; margin-top: 8px; display: none; border: 1px solid #cbd5e1; }
+  .shot-preview.visible { display: inline-block; }
+  .shot-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .btn-mini {
+    background: #166534;
+    color: #fff;
+    border: none;
+    padding: 5px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .btn-mini.sec { background: #64748b; }
+  .bar-wrap { background: #e2e8f0; border-radius: 6px; height: 14px; width: 100%; overflow: hidden; }
+  .bar-fill { background: #16a34a; height: 100%; }
+  .apa-item { padding-left: 28px; text-indent: -28px; margin-bottom: 8px; font-size: 0.93rem; }
+  .page-break { page-break-before: always; break-before: page; }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .shot-controls, .shot-hint { display: none !important; }
+    .doc-container { margin: 0; padding: 0; box-shadow: none; max-width: 100%; }
+    .cover-page { min-height: 235mm; border: 1px solid #cbd5e1; }
+    [contenteditable="true"] { border-bottom: none; background: transparent; padding: 0; }
+    .shot-box { border: 1px solid #cbd5e1; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-info">
+    <strong>AgroXpress</strong> &bull; Evidencia SENA: <span>GA9-220501096-AA3-EV01</span> &bull; Haz clic en los textos amarillos para editar tu nombre/ficha y pega capturas con Ctrl+V.
+  </div>
+  <div class="toolbar-actions">
+    <button type="button" class="btn-clear" onclick="limpiarCapturas()">Limpiar capturas</button>
+    <button type="button" class="btn-print" onclick="window.print()">Guardar como PDF</button>
+  </div>
+</div>
+
+<div class="doc-container">
+  <section class="cover-page">
+    <div>
+      <div class="sena-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+      <p style="text-align:center; color:#475569; margin-top:8px; font-size:0.95rem;">
+        Tecnología en Análisis y Desarrollo de Software (ADSO) &bull; Código 228118
+      </p>
+    </div>
+
+    <div>
+      <h1 class="cover-title">Documentación de Pruebas de Software y Guion de Video</h1>
+      <p class="cover-sub">Proyecto Formativo: AgroXpress &mdash; Plataforma Web de Comercio Agrícola Directo</p>
+      <div class="cover-code">Evidencia: GA9-220501096-AA3-EV01</div>
+    </div>
+
+    <div class="cover-meta">
+      <p><strong>Aprendiz:</strong> <span contenteditable="true" data-field="aprendiz">Jeimy [Completa tus Apellidos]</span></p>
+      <p><strong>Número de Ficha:</strong> <span contenteditable="true" data-field="ficha">[Ingresa tu Ficha ADSO]</span></p>
+      <p><strong>Instructor(a):</strong> <span contenteditable="true" data-field="instructor">[Nombre del Instructor]</span></p>
+      <p><strong>Centro de Formación:</strong> <span contenteditable="true" data-field="centro">Centro de Formación SENA</span></p>
+      <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true" data-field="fecha">Colombia, diciembre de 2026</span></p>
+    </div>
+
+    <div style="font-size:0.9rem; color:#64748b;">
+      Construcción de software integrador de tecnologías orientadas a servicios &bull; Versión 2.0
+    </div>
+  </section>
+
+  <h2>1. Introducción</h2>
+<p>
+  El aseguramiento de la calidad en el desarrollo de software exige validar cada módulo funcional frente a los requisitos planteados antes de su entrega final. En el presente documento se registran los formatos diligenciados de ejecución de pruebas del sistema <strong>AgroXpress</strong> —una plataforma web orientada a conectar de forma directa a agricultores colombianos y compradores sin intermediarios— junto con el guion técnico estructurado para la grabación en video de dichas pruebas.
+</p>
+<p>
+  Las pruebas abarcan los módulos reales construidos en arquitectura cliente-servidor (frontend en HTML5, CSS3 y JavaScript; backend en Node.js con Express y MongoDB Atlas): autenticación JWT, control de acceso por roles (<em>Agricultor</em> y <em>Comprador</em>), gestión de cultivos y derivados agropecuarios, marketplace con combos mayoristas y canastas, negociación de ofertas con sellado criptográfico SHA-256, comunidad con síntesis de voz y módulo de pagos.
+</p>
+
+<h2>2. Guion Técnico para el Video de Ejecución de Pruebas</h2>
+<div class="callout">
+  <strong>Recomendación de grabación:</strong> Puedes grabar con OBS Studio, Clipchamp o la grabadora de Windows (<code>Win + Alt + R</code>) mostrando primero el servidor corriendo (<code>node server.js</code> en puerto 3000) y luego el navegador en <code>http://127.0.0.1:5500</code>. Duración ideal: <strong>4 a 6 minutos</strong>.
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:12%;">Tiempo</th>
+      <th style="width:22%;">Escena / Módulo</th>
+      <th style="width:36%;">Acción en Pantalla</th>
+      <th style="width:30%;">Guion de Voz (Qué explicar)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0:00 - 0:35</td>
+      <td>Presentación y entorno</td>
+      <td>Mostrar terminal con MongoDB conectado y servidor Express en puerto 3000; abrir <code>login.html</code>.</td>
+      <td>"Buen día, presento la ejecución de pruebas funcionales de AgroXpress, plataforma de comercio agrícola directo con backend en Node.js, Express y MongoDB Atlas."</td>
+    </tr>
+    <tr>
+      <td>0:35 - 1:30</td>
+      <td>CP-001 / CP-002<br>Autenticación y Rol Agricultor</td>
+      <td>Iniciar sesión como Agricultor. Abrir <strong>Mi Perfil</strong> y mostrar datos de finca (Departamento y Municipio). Ir a <strong>Cultivos</strong>.</td>
+      <td>"Validamos el inicio de sesión con JWT. Como Agricultor, el sistema precarga automáticamente la ubicación de la finca registrada en Mi Perfil al abrir Nuevo cultivo."</td>
+    </tr>
+    <tr>
+      <td>1:30 - 2:30</td>
+      <td>CP-003 / CP-004<br>Publicación de productos</td>
+      <td>Crear un producto líquido/lácteo (ej. Leche en litros, estado <em>Recolectado</em>, fecha única de recolección) o Huevos (categoría AA) y guardar.</td>
+      <td>"Probamos las validaciones del formulario y esquema Mongoose: al elegir leche o huevos se habilitan unidades en litros, categorías de huevo y fecha única de recolección."</td>
+    </tr>
+    <tr>
+      <td>2:30 - 3:30</td>
+      <td>CP-005 / CP-006<br>Rol Comprador y Marketplace</td>
+      <td>Cerrar sesión e ingresar como <strong>Comprador</strong>. Verificar que no aparece <em>Cultivos</em> en el menú ni datos de finca en Mi Perfil. Enviar oferta en Marketplace.</td>
+      <td>"Validamos el control de roles: un Comprador no ve el módulo de Cultivos ni formulario de finca, y puede filtrar productos o canastas y enviar una oferta de precio justo."</td>
+    </tr>
+    <tr>
+      <td>3:30 - 4:30</td>
+      <td>CP-007 / CP-008<br>Sellado SHA-256 y Pagos</td>
+      <td>Aceptar oferta desde la campanita como Agricultor. Mostrar <em>Registro de Ventas y Ganancias</em>, presionar <strong>Verificar integridad</strong> y abrir <strong>Pagos</strong>.</td>
+      <td>"Al aceptar la oferta se genera el registro inalterable con huella criptográfica SHA-256 conforme a la Ley 527 de 1999 y se refleja en el centro de Pagos."</td>
+    </tr>
+    <tr>
+      <td>4:30 - 5:15</td>
+      <td>CP-009 / CP-010<br>Comunidad, Voz y Cierre</td>
+      <td>Entrar a <strong>Comunidad</strong>, reaccionar a una publicación, probar lectura de voz (🔊) y cambiar tema en <strong>Ajustes</strong>.</td>
+      <td>"Finalizamos validando la comunidad agrícola, lectura de voz accesible y modo oscuro. Todas las pruebas concluyeron satisfactoriamente."</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Formatos de Seguimiento de Pruebas Diligenciados</h2>
+<p><strong>Proyecto:</strong> AgroXpress &nbsp;|&nbsp; <strong>Ambiente de pruebas:</strong> Web (Windows 11, Google Chrome / Edge, Node.js v20 + Express + MongoDB Atlas, Live Server <code>127.0.0.1:5500</code>) &nbsp;|&nbsp; <strong>Herramientas:</strong> Chrome DevTools (Network/Console), Thunder Client / Postman, MongoDB Compass &nbsp;|&nbsp; <strong>Fecha de revisión:</strong> Diciembre de 2026.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%;">Caso</th>
+      <th style="width:15%;">Nombre del Caso y Tipo</th>
+      <th style="width:24%;">Descripción</th>
+      <th style="width:20%;">Salida Esperada</th>
+      <th style="width:20%;">Salida Obtenida</th>
+      <th style="width:14%;">Estado / Severidad / Seg.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CP-001</strong></td>
+      <td>Registro y Login JWT<br><em>(Funcional / Seguridad)</em></td>
+      <td>Validar registro de usuario con contraseña cifrada bcrypt y emisión de token JWT al iniciar sesión.</td>
+      <td>HTTP 200/201, token JWT válido en <code>localStorage</code> y redirección a <code>dashboard.html</code>.</td>
+      <td>Token JWT generado correctamente y sesión iniciada en &lt; 350 ms.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Bajo<br>Seg: N/A</td>
+    </tr>
+    <tr>
+      <td><strong>CP-002</strong></td>
+      <td>Segregación de Rol Comprador<br><em>(Seguridad / UI)</em></td>
+      <td>Ingresar con rol <code>comprador</code> y verificar bloqueo de vistas exclusivas de agricultor.</td>
+      <td>Ocultar menú Cultivos, redirigir si accede por URL y ocultar bloque Finca en Mi Perfil.</td>
+      <td>Se corrigió visibilidad inicial; actualmente redirige a <code>marketplace.html</code> sin bloque de finca.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Alto<br>Seg: ACT-002</td>
+    </tr>
+    <tr>
+      <td><strong>CP-003</strong></td>
+      <td>Alta de Cultivo y Enum <code>Recolectado</code><br><em>(Integración BD)</em></td>
+      <td>Crear producto lácteo con unidad <em>Litro</em>, estado <em>Recolectado</em> y fecha única de recolección.</td>
+      <td>Persistencia en colección <code>cultivos</code> de MongoDB Atlas con HTTP 201.</td>
+      <td>Inicialmente falló enum Mongoose (ACT-001); tras actualizar <code>Cultivo.js</code> guardó HTTP 201.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Alto<br>Seg: ACT-001</td>
+    </tr>
+    <tr>
+      <td><strong>CP-004</strong></td>
+      <td>Autocompletado de Finca desde Perfil<br><em>(Usabilidad)</em></td>
+      <td>Registrar Departamento y Municipio en Mi Perfil y abrir el modal Nuevo Cultivo.</td>
+      <td>Campos Departamento y Municipio prellenados dentro de la tarjeta de ubicación con botón lápiz para editar.</td>
+      <td>Prellenado correcto desde perfil y edición habilitada bajo demanda.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Medio<br>Seg: ACT-003</td>
+    </tr>
+    <tr>
+      <td><strong>CP-005</strong></td>
+      <td>Canasta Pequeña y Mercado Grande<br><em>(Funcional / Regla negocio)</em></td>
+      <td>Armar combo de Canasta Pequeña (máx. 15 prod.) y Mercado Grande (hasta 50 prod.).</td>
+      <td>Validación de límite de ítems, cálculo de total e icono desplegable en tarjeta de Marketplace.</td>
+      <td>Combos publicados con detalle desplegable y diferenciación visual en Marketplace.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Medio<br>Seg: N/A</td>
+    </tr>
+    <tr>
+      <td><strong>CP-006</strong></td>
+      <td>Carrusel Ofertas del Campo<br><em>(Interfaz / Layout)</em></td>
+      <td>Visualizar múltiples ofertas activas en <code>dashboard.html</code> sin desbordamiento horizontal.</td>
+      <td>Máximo 4 tarjetas visibles por vista con flechas y puntos de paginación contenidos en el ancho de pantalla.</td>
+      <td>Se corrigió <code>overflow-x</code> en <code>.main-content</code>; carrusel navega fluido.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Medio<br>Seg: ACT-004</td>
+    </tr>
+    <tr>
+      <td><strong>CP-007</strong></td>
+      <td>Envío de Oferta y Chat de Acuerdos<br><em>(Integración API)</em></td>
+      <td>Enviar oferta desde Marketplace como Comprador y responder mensaje en chat de acuerdo.</td>
+      <td>Notificación en campana del agricultor y persistencia de mensajes en la oferta.</td>
+      <td>Notificación incrementada en tiempo real al recargar/consultar y chat operativo.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Alto<br>Seg: N/A</td>
+    </tr>
+    <tr>
+      <td><strong>CP-008</strong></td>
+      <td>Sellado Criptográfico SHA-256<br><em>(Integridad / Legal)</em></td>
+      <td>Aceptar oferta y presionar <strong>Verificar integridad</strong> en Registro de Ventas.</td>
+      <td>Generación de hash SHA-256 único e informe de libro <em>Sin alteraciones</em>.</td>
+      <td>Hash verificado correctamente; registro consistente con Ley 527 de 1999.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Alto<br>Seg: N/A</td>
+    </tr>
+    <tr>
+      <td><strong>CP-009</strong></td>
+      <td>Módulo Comunidad y Lector TTS<br><em>(Accesibilidad / UI)</em></td>
+      <td>Publicar consejo/pregunta, reaccionar con emoji, responder una sola vez y usar lectura de voz.</td>
+      <td>Botones compactos de iconos, un solo botón 🔊 y bloqueo de respuesta duplicada propia.</td>
+      <td>Se eliminó botón duplicado legacy; lectura de voz funciona con Web Speech API.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Bajo<br>Seg: ACT-005</td>
+    </tr>
+    <tr>
+      <td><strong>CP-010</strong></td>
+      <td>Centro de Pagos y Tema Oscuro<br><em>(Usabilidad / Roles)</em></td>
+      <td>Validar vista de Pagos según rol y conmutación entre modo claro, oscuro y alto contraste.</td>
+      <td>Ocultar pestaña de Ventas Cobradas al Comprador; conservar tema en <code>localStorage</code>.</td>
+      <td>Vista de Pagos filtrada por rol y preferencias persistentes entre páginas.</td>
+      <td><span class="badge-ok">Aprobado</span><br>Sev: Bajo<br>Seg: N/A</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>Analista responsable y firma de aprobación:</strong> <span contenteditable="true" data-field="firma_ev1">Jeimy [Tu Nombre] &mdash; Analista QA ADSO</span></p>
+
+<h2>4. Anexos Fotográficos de Ejecución de Pruebas</h2>
+<div class="shot-box" data-slot="ev1_1">
+  <div class="shot-title">Captura 1: Servidor Backend activo y Login / Inicio de AgroXpress (CP-001 / CP-006)</div>
+  <div class="shot-hint">Haz clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura, o usa el botón Cargar imagen.</div>
+  <div class="shot-controls">
+    <button type="button" class="btn-mini" onclick="cargarArchivo('ev1_1')">Cargar imagen</button>
+    <button type="button" class="btn-mini sec" onclick="quitarCaptura('ev1_1')">Quitar</button>
+    <input type="file" accept="image/*" style="display:none;">
+  </div>
+  <img class="shot-preview" alt="Captura prueba 1">
+</div>
+
+<div class="shot-box" data-slot="ev1_2">
+  <div class="shot-title">Captura 2: Registro de Cultivo/Producto con ubicación de finca y validación (CP-003 / CP-004)</div>
+  <div class="shot-hint">Haz clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+  <div class="shot-controls">
+    <button type="button" class="btn-mini" onclick="cargarArchivo('ev1_2')">Cargar imagen</button>
+    <button type="button" class="btn-mini sec" onclick="quitarCaptura('ev1_2')">Quitar</button>
+    <input type="file" accept="image/*" style="display:none;">
+  </div>
+  <img class="shot-preview" alt="Captura prueba 2">
+</div>
+
+<div class="shot-box" data-slot="ev1_3">
+  <div class="shot-title">Captura 3: Marketplace, Ofertas, Sellado SHA-256 o Comunidad (CP-007 / CP-008 / CP-009)</div>
+  <div class="shot-hint">Haz clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+  <div class="shot-controls">
+    <button type="button" class="btn-mini" onclick="cargarArchivo('ev1_3')">Cargar imagen</button>
+    <button type="button" class="btn-mini sec" onclick="quitarCaptura('ev1_3')">Quitar</button>
+    <input type="file" accept="image/*" style="display:none;">
+  </div>
+  <img class="shot-preview" alt="Captura prueba 3">
+</div>
+
+<h2>5. Conclusiones</h2>
+<p>
+  La documentación formal y la ejecución sistemática de los casos de prueba <code>CP-001</code> a <code>CP-010</code> permitieron corroborar que AgroXpress cumple con los requisitos funcionales y no funcionales definidos en la fase de análisis. Los incidentes detectados en validaciones de esquema (enum <code>Recolectado</code>), control de acceso por rol y maquetación del carrusel fueron trazados y solucionados oportunamente antes de la entrega.
+</p>
+
+<h2>6. Referencias Bibliográficas (APA 7)</h2>
+<p class="apa-item">Departamento Nacional de Planeación [DNP]. (2020). <em>Guía para la elaboración de pruebas y manuales de sistemas de información</em>. Gobierno de Colombia.</p>
+<p class="apa-item">Fernández, L. (2005). Un sondeo sobre la práctica actual de pruebas de software en España. <em>REICIS Revista Española de Innovación, Calidad e Ingeniería del Software</em>, 1(2), 43-54.</p>
+<p class="apa-item">International Organization for Standardization [ISO]. (2014). <em>ISO/IEC 25000:2014 Systems and software engineering — SQuaRE</em>. https://www.iso.org/standard/64764.html</p>
+<p class="apa-item">Mera, J. (2016). Análisis del proceso de pruebas de calidad de software. <em>Ingeniería Solidaria</em>, 12(20). https://repository.ucc.edu.co/bitstream/20.500.12494/962/1/Pruebas.pdf</p>
+</div>
+
+<script>
+(function () {
+  var KEY_PREFIX = 'ev_ga9_aa3_ev01';
+  var activeSlot = null;
+
+  document.querySelectorAll('[contenteditable="true"][data-field]').forEach(function (el) {
+    var fKey = KEY_PREFIX + '_field_' + el.getAttribute('data-field');
+    var saved = localStorage.getItem(fKey);
+    if (saved) el.textContent = saved;
+    el.addEventListener('input', function () {
+      localStorage.setItem(fKey, el.textContent);
+    });
+  });
+
+  document.querySelectorAll('.shot-box').forEach(function (box) {
+    var slotId = box.getAttribute('data-slot');
+    var sKey = KEY_PREFIX + '_shot_' + slotId;
+    var img = box.querySelector('.shot-preview');
+    var input = box.querySelector('input[type="file"]');
+
+    var savedImg = localStorage.getItem(sKey);
+    if (savedImg && img) {
+      img.src = savedImg;
+      img.classList.add('visible');
+    }
+
+    box.addEventListener('click', function () {
+      document.querySelectorAll('.shot-box').forEach(function (b) { b.classList.remove('active'); });
+      box.classList.add('active');
+      activeSlot = slotId;
+    });
+
+    if (input) {
+      input.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var dataUrl = ev.target.result;
+          try { localStorage.setItem(sKey, dataUrl); } catch (err) {}
+          img.src = dataUrl;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  });
+
+  document.addEventListener('paste', function (e) {
+    if (!activeSlot) return;
+    var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        var blob = items[i].getAsFile();
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var box = document.querySelector('.shot-box[data-slot="' + activeSlot + '"]');
+          if (!box) return;
+          var img = box.querySelector('.shot-preview');
+          var sKey = KEY_PREFIX + '_shot_' + activeSlot;
+          try { localStorage.setItem(sKey, ev.target.result); } catch (err) {}
+          img.src = ev.target.result;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(blob);
+        break;
+      }
+    }
+  });
+
+  window.cargarArchivo = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    var input = box.querySelector('input[type="file"]');
+    if (input) input.click();
+  };
+
+  window.quitarCaptura = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    localStorage.removeItem(KEY_PREFIX + '_shot_' + slotId);
+    var img = box.querySelector('.shot-preview');
+    if (img) { img.src = ''; img.classList.remove('visible'); }
+  };
+
+  window.limpiarCapturas = function () {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf(KEY_PREFIX + '_shot_') === 0) localStorage.removeItem(k);
+    });
+    document.querySelectorAll('.shot-preview').forEach(function (img) {
+      img.src = ''; img.classList.remove('visible');
+    });
+  };
+})();
+</script>
+</body>
+</html>

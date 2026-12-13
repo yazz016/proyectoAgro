@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA10-AA9-EV01 | Plan de Migracion, Respaldo y Checklists AgroXpress</title>
+<style>
+  :root {
+    --verde-oscuro: #1B4332;
+    --verde-medio: #2D6A4F;
+    --verde-claro: #D8F3DC;
+    --acento: #40916C;
+    --texto: #1F2937;
+    --muted: #4B5563;
+    --borde: #D1D5DB;
+    --fondo-suave: #F8FAFC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--texto);
+    background: #EEF2F5;
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .toolbar small { opacity: 0.85; font-size: 0.85rem; }
+  .btn-print {
+    background: #8BC34A;
+    color: #0F291E;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .btn-print:hover { background: #A3D966; }
+  .page-sheet {
+    max-width: 215.9mm;
+    margin: 20px auto 36px;
+    background: #fff;
+    padding: 20mm 18mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 2px solid var(--verde-oscuro);
+    padding: 26mm 18mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: var(--verde-oscuro);
+    margin: 14px 0 8px;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.08rem;
+    color: var(--verde-medio);
+    font-weight: 600;
+  }
+  .cover-meta {
+    margin: 24px auto;
+    text-align: left;
+    max-width: 470px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--verde-oscuro);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+  }
+  .cover-meta p { margin: 6px 0; }
+  [contenteditable="true"] {
+    outline: 1px dashed rgba(45,106,79,0.45);
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(216,243,220,0.22);
+  }
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--verde-medio);
+    background: #FFFBEB;
+  }
+  h1, h2, h3, h4 { color: var(--verde-oscuro); margin-top: 1.2em; margin-bottom: 0.45em; }
+  h2 {
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--verde-medio);
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: var(--verde-medio); page-break-after: avoid; }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--borde);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--verde-oscuro);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #F9FAFB; }
+  tr, .box-info, .acta-box, .sign-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .box-info {
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .acta-box {
+    border: 1.5px solid var(--verde-oscuro);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 14px 0 24px;
+    background: #fff;
+  }
+  .acta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--verde-oscuro);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .sign-cell {
+    border-top: 1px solid #374151;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill-prev { background: #DBEAFE; color: #1E40AF; }
+  .pill-corr { background: #FEE2E2; color: #991B1B; }
+  .pill-adap { background: #FEF3C7; color: #92400E; }
+  code {
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.88em;
+  }
+  .apa-list p {
+    padding-left: 24px;
+    text-indent: -24px;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+  }
+  @page { size: letter; margin: 15mm 15mm 16mm 15mm; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .no-print { display: none !important; }
+    .page-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .cover-page { min-height: 235mm; }
+    [contenteditable="true"] { outline: none !important; background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <div>
+    <strong>GA10-AA9-EV01 | Plan de Migracion, Respaldo y Checklists AgroXpress</strong><br>
+    <small>Puedes hacer clic en los campos resaltados en verde suave para editar nombre, ficha o fecha antes de exportar.</small>
+  </div>
+  <button class="btn-print" onclick="window.print()">Guardar como PDF</button>
+</div>
+<div class="page-sheet">
+<div class="cover-page">
+  <div>
+    <div class="cover-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+    <p style="text-align:center;font-weight:700;color:#2D6A4F;">Programa: Análisis y Desarrollo de Software (ADSO) — Código 228118</p>
+  </div>
+  <div>
+    <h1 class="cover-title">DOCUMENTACIÓN DE PLAN DE MIGRACIÓN, RESPALDO DE DATOS Y LISTAS DE CHEQUEO</h1>
+    <div class="cover-sub">Simulación técnica de migración de infraestructura, base de datos y revisión de modificaciones — AgroXpress v2.0</div>
+    <p style="text-align:center;margin-top:10px;color:#4B5563;"><strong>Evidencia:</strong> GA10-220501097-AA9-EV01</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>Aprendiz:</strong> <span contenteditable="true">Jeimy Andrea (Completa tu nombre completo)</span></p>
+    <p><strong>Ficha de Caracterización:</strong> <span contenteditable="true">228118 - Ficha XXXX</span></p>
+    <p><strong>Instructor(a):</strong> <span contenteditable="true">Nombre del Instructor Técnico</span></p>
+    <p><strong>Proyecto Formativo:</strong> AgroXpress v2.0</p>
+    <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true">Colombia, 10 de diciembre de 2026</span></p>
+  </div>
+  <div style="font-size:0.88rem;color:#6B7280;">Centro de Formación — Regional SENA — Fase de Ejecución / Implantación</div>
+</div>
+
+<h2>1. Introducción y Objetivo</h2>
+<p>Durante la operación de una plataforma web, el cambio de proveedor de alojamiento, la actualización de motor de base de datos o la transición de un entorno local/pruebas hacia un servidor productivo más robusto son procesos inevitables. Sin una planeación rigurosa, una migración puede ocasionar pérdida de registros, ruptura de rutas API o incompatibilidad de versiones.</p>
+<p><strong>Objetivo:</strong> Documentar el procedimiento simulado paso a paso para la migración y respaldo integral de <strong>AgroXpress v2.0</strong>, detallando herramientas, versiones, servicios y APIs involucradas, acompañado de <strong>listas de chequeo verificables</strong> para validar el respaldo, las adaptaciones técnicas y el funcionamiento posterior del sistema.</p>
+
+<h2>2. Escenario Simulado de Migración e Inventario Tecnológico</h2>
+<div class="box-info">
+  <strong>Escenario planteado:</strong> Migración completa del entorno actual (Backend local/Render + Frontend Live Server/Vercel + Clúster MongoDB Atlas origen) hacia una infraestructura destino limpia (Servidor VPS Linux Ubuntu 24.04 / Nuevo servicio PaaS + Clúster MongoDB Atlas destino + Dominio HTTPS productivo), garantizando cero pérdida de datos e integridad SHA-256.
+</div>
+<table>
+  <thead>
+    <tr><th>Componente</th><th>Versión / Estándar</th><th>Entorno Origen</th><th>Entorno Destino Simulado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Runtime Backend</strong></td><td>Node.js v20.18 LTS + npm v10.x</td><td>Windows / Render Web Service</td><td>Ubuntu 24.04 LTS + PM2 / Render Pro</td></tr>
+    <tr><td><strong>Framework y Librerías</strong></td><td>Express 4.x, Mongoose 8.x, bcryptjs, jsonwebtoken, cors, dotenv</td><td><code>backend/package.json</code></td><td>Instalación limpia vía <code>npm ci --omit=dev</code></td></tr>
+    <tr><td><strong>Base de Datos</strong></td><td>MongoDB Atlas 7.0 (Colecciones: <code>users</code>, <code>crops</code>, <code>ofertas</code>, <code>posts</code>, <code>pagos</code>)</td><td>Clúster Origen (<code>agro-origen</code>)</td><td>Clúster Destino (<code>agro-prod-v2</code>)</td></tr>
+    <tr><td><strong>Frontend Estático</strong></td><td>HTML5 / CSS3 / JS Vanilla + Bootstrap Icons CDN</td><td><code>frontend/</code> (puerto 5500 / Vercel)</td><td>Vercel / Nginx HTTPS con <code>API_URL</code> productivo</td></tr>
+    <tr><td><strong>Herramientas de Backup</strong></td><td>MongoDB Database Tools (<code>mongodump</code> / <code>mongorestore</code>) + PowerShell / SHA-256</td><td>Equipo administrador local</td><td>Almacenamiento cifrado local + nube</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Procedimiento Paso a Paso de Respaldo y Migración</h2>
+<h3>Fase A: Respaldo previo e integridad (Backup)</h3>
+<ol>
+  <li><strong>Congelamiento controlado (Ventana de mantenimiento):</strong> Notificar a usuarios y activar modo de solo lectura temporal si es producción activa.</li>
+  <li><strong>Respaldo de Base de Datos:</strong> Ejecutar <code>mongodump --uri="$MONGO_URI_ORIGEN" --out=./backups/dump_agroxpress_20261210</code> para exportar todas las colecciones e índices BSON sin alterar tipos de fecha ni ObjectId.</li>
+  <li><strong>Respaldo de código y configuración:</strong> Comprimir carpetas <code>backend/</code> y <code>frontend/</code> (excluyendo <code>node_modules</code>), junto con la plantilla segura <code>.env.example</code> y registro de variables en bóveda segura.</li>
+  <li><strong>Verificación de hash:</strong> Generar firma SHA-256 del paquete comprimido (<code>Get-FileHash respaldo_agro.zip -Algorithm SHA256</code>) para comprobar que no se corrompa al transferirlo.</li>
+</ol>
+
+<h3>Fase B: Migración de Plataforma, BD y Adaptaciones</h3>
+<ol>
+  <li><strong>Aprovisionar servidor y Node.js:</strong> Instalar Node.js 20 LTS en el servidor destino y clonar el código fuente validado.</li>
+  <li><strong>Instalar dependencias exactas:</strong> Ejecutar <code>npm ci</code> en <code>backend/</code> para respetar versiones bloqueadas en <code>package-lock.json</code>.</li>
+  <li><strong>Configurar variables de entorno (<code>.env</code>):</strong> Definir <code>PORT=3000</code>, nuevo <code>MONGO_URI</code>, <code>JWT_SECRET</code> y lista blanca de <code>CORS_ORIGIN</code> apuntando al nuevo dominio frontend.</li>
+  <li><strong>Restaurar base de datos:</strong> Ejecutar <code>mongorestore --uri="$MONGO_URI_DESTINO" ./backups/dump_agroxpress_20261210</code> y validar conteo exacto de documentos por colección.</li>
+  <li><strong>Adaptación de URLs en Frontend:</strong> Actualizar <code>API_URL</code> en <code>frontend/js/api.js</code> hacia la URL HTTPS del nuevo backend (eliminando referencias a <code>localhost:3000</code>).</li>
+  <li><strong>Plan de Rollback (Reversión):</strong> Si falla una prueba crítica en los primeros 15 minutos, mantener intacto el clúster y servidor origen, revertir el registro DNS/CNAME y restaurar tráfico sin impacto en los datos previos.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2>4. Listas de Chequeo (Instrumentos de Verificación)</h2>
+
+<h3>Lista de Chequeo 1: Pre-Migración y Respaldo de Datos</h3>
+<table>
+  <thead>
+    <tr><th style="width:7%;">Ítem</th><th style="width:52%;">Criterio de Verificación</th><th style="width:18%;">Estado</th><th style="width:23%;">Observaciones / Evidencia</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>01</td><td>Se realizó respaldo completo de MongoDB Atlas mediante <code>mongodump</code> o exportación JSON verificada.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Archivo dump verificado</td></tr>
+    <tr><td>02</td><td>Se comprobó la integridad del respaldo verificando conteo de documentos en <code>users</code>, <code>crops</code>, <code>ofertas</code> y <code>pagos</code>.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Conteo 100 % coincidente</td></tr>
+    <tr><td>03</td><td>Se respaldó el código fuente (<code>frontend/</code>, <code>backend/</code>) y se validó huella SHA-256.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Hash generado correctamente</td></tr>
+    <tr><td>04</td><td>Las variables sensibles (<code>MONGO_URI</code>, <code>JWT_SECRET</code>) están documentadas fuera del repositorio público.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">.env excluido en .gitignore</td></tr>
+  </tbody>
+</table>
+
+<h3>Lista de Chequeo 2: Ejecución de Migración de Infraestructura y Servicios</h3>
+<table>
+  <thead>
+    <tr><th style="width:7%;">Ítem</th><th style="width:52%;">Criterio de Verificación</th><th style="width:18%;">Estado</th><th style="width:23%;">Observaciones / Evidencia</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>05</td><td>El servidor destino cuenta con Node.js v20 LTS y dependencias instaladas sin vulnerabilidades críticas.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">node -v &amp; npm ci OK</td></tr>
+    <tr><td>06</td><td>Las reglas de red (IP Access List en MongoDB Atlas y firewall puerto 3000/443) permiten conexión segura TLS.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Conexión Mongoose exitosa</td></tr>
+    <tr><td>07</td><td>Se ejecutó <code>mongorestore</code> en el clúster destino sin errores de índices ni duplicados.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">0 documentos fallidos</td></tr>
+    <tr><td>08</td><td>Certificado SSL/HTTPS activo tanto en dominio Frontend como en dominio Backend API.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Candado HTTPS activo</td></tr>
+  </tbody>
+</table>
+
+<h3>Lista de Chequeo 3: Revisión de Modificaciones, Adaptaciones y Post-Migración</h3>
+<table>
+  <thead>
+    <tr><th style="width:7%;">Ítem</th><th style="width:52%;">Criterio de Verificación</th><th style="width:18%;">Estado</th><th style="width:23%;">Observaciones / Evidencia</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>09</td><td>Se adaptó <code>API_URL</code> en <code>frontend/js/api.js</code> y políticas CORS del servidor Express al nuevo dominio.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Sin errores CORS en consola</td></tr>
+    <tr><td>10</td><td>Autenticación JWT y roles (Agricultor, Comprador, Estudiante) operan normalmente tras la migración.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Login y perfil verificados</td></tr>
+    <tr><td>11</td><td>Módulos de Cultivos, Ofertas del Campo, Comunidad y Modal de Notificaciones cargan y guardan datos en BD destino.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">CRUD y respuestas 200/201 OK</td></tr>
+    <tr><td>12</td><td>Comprobación de hashes SHA-256 en historial de Pagos y visualización responsiva en PC (100 % zoom) y móvil.</td><td><label><input type="checkbox"> Cumple</label> / <label><input type="checkbox"> No</label></td><td contenteditable="true">Trazabilidad íntegra</td></tr>
+  </tbody>
+</table>
+
+<div class="sign-grid">
+  <div class="sign-cell"><strong>Responsable Técnico de Migración</strong><br><span contenteditable="true">Jeimy Andrea — Desarrolladora AgroXpress</span></div>
+  <div class="sign-cell"><strong>Verificador / Supervisor de Pruebas</strong><br><span contenteditable="true">Instructor / Evaluador SENA</span></div>
+</div>
+
+<h2>5. Conclusiones</h2>
+<p>La documentación paso a paso acompañada de listas de chequeo estructuradas reduce drásticamente el riesgo operativo durante una migración de plataforma o base de datos. Al validar integridad antes (<em>dump</em> y hash), durante (dependencias, CORS, TLS) y después (modificaciones y pruebas funcionales por rol), AgroXpress garantiza continuidad del servicio y resguardo absoluto de la información de sus usuarios.</p>
+
+<h2>6. Referencias Bibliográficas (Norma APA 7)</h2>
+<div class="apa-list">
+  <p>Bichachi, D. S. (2004). <em>El uso de las listas de chequeo (Check-List) como herramienta para controlar la calidad de las leyes</em>. https://www.claudiabernazza.com.ar/ssgp/html/pdf/check_list.pdf</p>
+  <p>MongoDB Inc. (2025). <em>MongoDB Database Tools: mongodump and mongorestore documentation</em>. https://www.mongodb.com/docs/database-tools/</p>
+  <p>Servicio Nacional de Aprendizaje [SENA]. (2024). <em>Guía de aprendizaje 10: Actividades de documentación y entrega de software en procesos de implantación (Código 228118)</em>. SENA.</p>
+</div>
+</div>
+</body>
+</html>

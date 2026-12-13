@@ -37,8 +37,8 @@
                         <div class="user-role" id="userRole">Agricultor</div>
                     </div>
                 </div>
-                <button class="btn-logout" id="btnLogout">
-                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                <button class="btn-logout" id="btnLogout" title="Cerrar sesi&oacute;n">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar sesi&oacute;n
                 </button>
                 <div class="sidebar-version">AgroXpress v2.0</div>
             </div>
@@ -47,15 +47,14 @@
         <!-- ========== MAIN CONTENT ========== -->
         <div class="main-content">
 
-            <!-- Topbar -->
             <div class="topbar">
                 <div class="topbar-left">
-                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir o cerrar menú">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir o cerrar men&uacute;">
                         <i class="bi bi-list"></i>
                     </button>
                     <div>
                         <h1 class="dashboard-title">Ajustes</h1>
-                        <p class="dashboard-subtitle">Adapta AgroXpress a tu vista y guarda los datos de tu finca</p>
+                        <p class="dashboard-subtitle">Personaliza pantalla, voz, ahorro de datos, alertas y seguridad</p>
                     </div>
                 </div>
                 <div class="topbar-right">
@@ -63,77 +62,131 @@
                         <i class="bi bi-bell-fill"></i>
                         <span class="notif-badge hidden" id="notifBadge">0</span>
                     </button>
-                    <span class="welcome">Hola, <strong id="welcomeName">Usuario</strong> 👋</span>
+                    <span class="welcome">Hola, <strong id="welcomeName">Usuario</strong></span>
                 </div>
             </div>
 
             <div id="ajustesMessage" class="form-message"></div>
 
-            <div class="ajustes-grid">
+            <div class="ajustes-accordion-list">
 
-                <!-- Tarjeta 1: Accesibilidad visual -->
-                <div class="ajustes-card">
-                    <h3><i class="bi bi-eye-fill" style="color:var(--secondary-color);"></i> Comodidad visual</h3>
-                    <p class="text-muted" style="font-size:0.9rem; margin-bottom:14px;">
-                        Elige el tamaño de letra que te resulte más fácil de leer en toda la aplicación.
-                    </p>
+                <!-- ACORDEON 1: ACCESIBILIDAD, PANTALLA Y VOZ -->
+                <details class="ajustes-acc" open>
+                    <summary class="ajustes-acc-sum">
+                        <span><i class="bi bi-eye-fill"></i> Accesibilidad, pantalla y lectura en voz</span>
+                        <i class="bi bi-chevron-down acc-arrow"></i>
+                    </summary>
+                    <div class="ajustes-acc-body">
+                        <div class="ajustes-card ajustes-card-flat">
+                            <label class="acc-sublabel">Tama&ntilde;o de letra</label>
+                            <div class="font-size-options">
+                                <button type="button" class="btn-cancel font-opt" data-size="16px">Normal</button>
+                                <button type="button" class="btn-save font-opt" data-size="18px">Grande</button>
+                                <button type="button" class="btn-cancel font-opt" data-size="21px">Muy grande</button>
+                            </div>
 
-                    <label style="font-weight:600; font-size:0.9rem;">Tamaño de letra</label>
-                    <div class="font-size-options">
-                        <button type="button" class="btn-cancel font-opt" data-size="16px">Normal</button>
-                        <button type="button" class="btn-save font-opt" data-size="18px">Grande</button>
-                        <button type="button" class="btn-cancel font-opt" data-size="21px">Muy grande</button>
+                            <label class="acc-sublabel" style="margin-top:10px;">Alto contraste (complementa modo claro u oscuro)</label>
+                            <button type="button" class="btn-cancel" id="btnAltoContraste" style="width:100%; min-height:46px; margin-bottom:14px;">
+                                <i class="bi bi-circle-half"></i> Activar alto contraste
+                            </button>
+
+                            <hr class="acc-sep">
+
+                            <label class="acc-sublabel">Velocidad de voz al leer consejos y ayuda</label>
+                            <div class="font-size-options">
+                                <button type="button" class="btn-cancel voz-rate-opt" data-rate="0.8">&#128034; Lenta</button>
+                                <button type="button" class="btn-save voz-rate-opt" data-rate="0.95">&#127911; Normal</button>
+                                <button type="button" class="btn-cancel voz-rate-opt" data-rate="1.15">&#9889; R&aacute;pida</button>
+                            </div>
+
+                            <div class="ajustes-field" style="margin-top:10px;">
+                                <label for="selectVozLectura">Voz de lectura preferida</label>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                    <select id="selectVozLectura" style="flex:1; min-width:180px; padding:10px 12px; border:2px solid var(--border-color); border-radius:10px;">
+                                        <option value="">Voz autom&aacute;tica en espa&ntilde;ol</option>
+                                    </select>
+                                    <button type="button" class="btn-save" id="btnProbarVoz" style="min-height:44px; padding:0 16px;">
+                                        <i class="bi bi-volume-up-fill"></i> Probar voz
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </details>
 
-                    <label style="font-weight:600; font-size:0.9rem; display:block; margin-bottom:8px;">Modo alto contraste</label>
-                    <p class="text-muted" style="font-size:0.86rem; margin-bottom:12px;">
-                        Oscurece los bordes y textos para personas con baja visión o bajo el sol del campo.
-                    </p>
-                    <button type="button" class="btn-cancel" id="btnAltoContraste" style="width:100%; min-height:48px;">
-                        <i class="bi bi-circle-half"></i> Activar alto contraste
-                    </button>
-                </div>
+                <!-- ACORDEON 2: RENDIMIENTO EN CAMPO Y ALERTAS -->
+                <details class="ajustes-acc">
+                    <summary class="ajustes-acc-sum">
+                        <span><i class="bi bi-broadcast"></i> Rendimiento en campo y notificaciones</span>
+                        <i class="bi bi-chevron-down acc-arrow"></i>
+                    </summary>
+                    <div class="ajustes-acc-body">
+                        <div class="acc-toggle-row">
+                            <div>
+                                <strong>&#128246; Modo ahorro de datos (se&ntilde;al rural lenta)</strong>
+                                <small>Oculta fotos grandes en Comunidad y Marketplace para cargar m&aacute;s r&aacute;pido y gastar menos megas.</small>
+                            </div>
+                            <label class="agro-switch">
+                                <input type="checkbox" id="chkAhorroDatos">
+                                <span class="agro-slider"></span>
+                            </label>
+                        </div>
 
-                <!-- Tarjeta 2: Datos de la finca -->
-                <div class="ajustes-card">
-                    <div class="finca-card-header">
-                        <h3><i class="bi bi-geo-alt-fill" style="color:var(--secondary-color);"></i> Datos de mi finca</h3>
-                        <button type="button" class="btn-edit-finca hidden" id="btnEditarFinca">
-                            <i class="bi bi-pencil-fill"></i> Editar
-                        </button>
+                        <div class="acc-toggle-row">
+                            <div>
+                                <strong>&#128276; Alertas de pedidos, ofertas y precios</strong>
+                                <small>Muestra avisos en la campanita cuando recibas ofertas o respuestas en Comunidad.</small>
+                            </div>
+                            <label class="agro-switch">
+                                <input type="checkbox" id="chkAlertasPedidos" checked>
+                                <span class="agro-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="ajustes-field" style="margin-top:14px;">
+                            <label for="selectCanalAlertas">Canal de alertas preferido</label>
+                            <select id="selectCanalAlertas" style="width:100%; padding:10px 12px; border:2px solid var(--border-color); border-radius:10px;">
+                                <option value="app">Solo dentro de AgroXpress (campanita y barra derecha)</option>
+                                <option value="whatsapp">WhatsApp de ventas + AgroXpress</option>
+                                <option value="ambos">Todas las alertas (ofertas, comunidad y WhatsApp)</option>
+                            </select>
+                        </div>
                     </div>
-                    <p class="text-muted" style="font-size:0.9rem; margin-bottom:16px;">
-                        Guarda tu ubicación para tenerla siempre a la mano.
-                    </p>
-                    <form id="formFinca">
-                        <div class="ajustes-field">
-                            <label>Nombre de la finca o negocio</label>
-                            <input type="text" id="fincaNombre" placeholder="Ej: Finca La Esperanza">
-                        </div>
-                        <div class="ajustes-field">
-                            <label>Departamento</label>
-                            <input type="text" id="fincaDepto" placeholder="Ej: Cundinamarca">
-                        </div>
-                        <div class="ajustes-field">
-                            <label>Municipio</label>
-                            <input type="text" id="fincaMuni" placeholder="Ej: Silvania">
-                        </div>
-                        <div class="ajustes-field">
-                            <label>Vereda o barrio</label>
-                            <input type="text" id="fincaVereda" placeholder="Ej: Vereda El Roble">
-                        </div>
-                        <button type="submit" class="btn-save" id="btnGuardarFinca" style="width:100%; min-height:48px;">
-                            <i class="bi bi-check-circle-fill"></i> Guardar datos de finca
-                        </button>
-                    </form>
-                </div>
+                </details>
+
+                <!-- ACORDEON 3: SEGURIDAD Y CONTRASENA -->
+                <details class="ajustes-acc">
+                    <summary class="ajustes-acc-sum">
+                        <span><i class="bi bi-shield-lock-fill"></i> Seguridad y cambio de contrase&ntilde;a</span>
+                        <i class="bi bi-chevron-down acc-arrow"></i>
+                    </summary>
+                    <div class="ajustes-acc-body">
+                        <form id="formCambiarPassword">
+                            <div class="ajustes-field">
+                                <label for="passActual">Contrase&ntilde;a actual</label>
+                                <input type="password" id="passActual" placeholder="Escribe tu contrase&ntilde;a actual" required>
+                            </div>
+                            <div class="ajustes-field">
+                                <label for="passNueva">Nueva contrase&ntilde;a</label>
+                                <input type="password" id="passNueva" placeholder="M&iacute;n. 6 caracteres, may&uacute;scula, min&uacute;scula y n&uacute;mero" required>
+                            </div>
+                            <div class="ajustes-field">
+                                <label for="passConfirmar">Confirmar nueva contrase&ntilde;a</label>
+                                <input type="password" id="passConfirmar" placeholder="Repite la nueva contrase&ntilde;a" required>
+                            </div>
+                            <button type="submit" class="btn-save" id="btnGuardarPassword" style="width:100%; min-height:46px;">
+                                <i class="bi bi-key-fill"></i> Actualizar contrase&ntilde;a
+                            </button>
+                        </form>
+                    </div>
+                </details>
 
             </div>
 
         </div>
     </div>
 
-    <!-- ========== MODAL NOTIFICACIONES / OFERTAS Y CHAT ========== -->
+    <!-- ========== MODAL NOTIFICACIONES ========== -->
     <div class="modal-overlay" id="modalNotificaciones">
         <div class="modal-content" style="max-width:620px;">
             <div class="modal-header">
@@ -178,20 +231,8 @@
                 </div>
                 <div class="profile-details-list">
                     <div class="profile-detail-item">
-                        <span class="detail-label"><i class="bi bi-envelope-fill"></i> Correo electrónico</span>
+                        <span class="detail-label"><i class="bi bi-envelope-fill"></i> Correo electr&oacute;nico</span>
                         <span class="detail-value" id="perfilEmail">-</span>
-                    </div>
-                    <div class="profile-detail-item">
-                        <span class="detail-label"><i class="bi bi-person-badge-fill"></i> Tipo de cuenta</span>
-                        <span class="detail-value" id="perfilTipo">-</span>
-                    </div>
-                    <div class="profile-detail-item">
-                        <span class="detail-label"><i class="bi bi-whatsapp" style="color:#16A34A;"></i> WhatsApp de ventas / Business (opcional)</span>
-                        <div class="whatsapp-input-row">
-                            <input type="tel" id="inputWhatsapp" placeholder="Ej: 573001234567">
-                            <button type="button" id="btnGuardarWhatsapp">Guardar</button>
-                        </div>
-                        <small style="color:var(--text-muted); font-size:0.78rem;">🔒 Solo úsalo si tienes línea de ventas. Nunca se muestra al público.</small>
                     </div>
                 </div>
             </div>
@@ -211,21 +252,22 @@
             document.getElementById('userName').textContent = nombre;
             document.getElementById('userAvatar').textContent = nombre.charAt(0).toUpperCase();
             document.getElementById('welcomeName').textContent = nombre;
-            const roles = { agricultor: '👨‍🌾 Agricultor', comprador: '🛒 Comprador', estudiante: '📚 Estudiante' };
+            const roles = { agricultor: '\uD83D\uDC68\u200D\uD83C\uDF3E Agricultor', comprador: '\uD83D\uDED2 Comprador', estudiante: '\uD83D\uDCDA Estudiante' };
             document.getElementById('userRole').textContent = roles[usuario.tipo] || 'Agricultor';
         }
 
-        document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
+        document.getElementById('btnLogout')?.addEventListener('click', cerrarSesion);
         inicializarSidebarYPerfil();
         inicializarNotificaciones();
 
         const msgBox = document.getElementById('ajustesMessage');
-        function avisar(texto) {
-            mostrarMensaje(msgBox, texto, 'success');
-            setTimeout(() => { msgBox.style.display = 'none'; }, 3000);
+        function avisar(texto, tipo = 'success') {
+            mostrarMensaje(msgBox, texto, tipo);
+            msgBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            setTimeout(() => { msgBox.style.display = 'none'; }, 3500);
         }
 
-        // 1. Tamaño de letra
+        // 1. Tamano de letra
         const botonesLetra = document.querySelectorAll('.font-opt');
         function pintarBotonesLetra(actual) {
             botonesLetra.forEach((b) => {
@@ -233,14 +275,12 @@
             });
         }
         pintarBotonesLetra(localStorage.getItem('agro_font_scale') || '18px');
-
         botonesLetra.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const tam = btn.dataset.size;
-                localStorage.setItem('agro_font_scale', tam);
+                localStorage.setItem('agro_font_scale', btn.dataset.size);
                 aplicarPreferenciasAccesibilidad();
-                pintarBotonesLetra(tam);
-                avisar('✅ Tamaño de letra actualizado en todo AgroXpress');
+                pintarBotonesLetra(btn.dataset.size);
+                avisar('\u2705 Tama\u00F1o de letra actualizado en todo AgroXpress');
             });
         });
 
@@ -248,73 +288,124 @@
         const btnContraste = document.getElementById('btnAltoContraste');
         function pintarBotonContraste() {
             const activo = localStorage.getItem('agro_high_contrast') === 'true';
-            if (activo) {
-                btnContraste.className = 'btn-save';
-                btnContraste.innerHTML = '<i class="bi bi-check-circle-fill"></i> Alto contraste activado';
-            } else {
-                btnContraste.className = 'btn-cancel';
-                btnContraste.innerHTML = '<i class="bi bi-circle-half"></i> Activar alto contraste';
-            }
+            btnContraste.className = activo ? 'btn-save' : 'btn-cancel';
+            btnContraste.innerHTML = activo
+                ? '<i class="bi bi-check-circle-fill"></i> Alto contraste activado'
+                : '<i class="bi bi-circle-half"></i> Activar alto contraste';
         }
         pintarBotonContraste();
-
         btnContraste.addEventListener('click', () => {
             const nuevo = !(localStorage.getItem('agro_high_contrast') === 'true');
             localStorage.setItem('agro_high_contrast', String(nuevo));
             aplicarPreferenciasAccesibilidad();
             pintarBotonContraste();
-            avisar(nuevo ? '✅ Modo alto contraste activado' : '✅ Modo visual normal restaurado');
+            avisar(nuevo ? '\u2705 Modo alto contraste activado' : '\u2705 Alto contraste desactivado');
         });
 
-        // 3. Datos de finca (con lápiz Editar al lado derecho cuando ya está guardado)
-        const claveFinca = 'agro_finca_' + (usuario?.email || 'usuario');
-        const formFinca = document.getElementById('formFinca');
-        const btnEditarFinca = document.getElementById('btnEditarFinca');
-        const btnGuardarFinca = document.getElementById('btnGuardarFinca');
-        const camposFinca = [
-            document.getElementById('fincaNombre'),
-            document.getElementById('fincaDepto'),
-            document.getElementById('fincaMuni'),
-            document.getElementById('fincaVereda')
-        ];
+        // 3. Velocidad y voz de lectura
+        const rateBtns = document.querySelectorAll('.voz-rate-opt');
+        function pintarRateBtns(actual) {
+            rateBtns.forEach((b) => {
+                b.className = String(b.dataset.rate) === String(actual) ? 'btn-save voz-rate-opt' : 'btn-cancel voz-rate-opt';
+            });
+        }
+        pintarRateBtns(localStorage.getItem('agro_voz_rate') || '0.95');
+        rateBtns.forEach((b) => {
+            b.addEventListener('click', () => {
+                localStorage.setItem('agro_voz_rate', b.dataset.rate);
+                pintarRateBtns(b.dataset.rate);
+                avisar('\u2705 Velocidad de lectura guardada');
+            });
+        });
 
-        function aplicarModoFinca(guardado) {
-            camposFinca.forEach((campo) => { campo.disabled = guardado; });
-            if (guardado) {
-                btnEditarFinca.classList.remove('hidden');
-                btnGuardarFinca.classList.add('hidden');
-            } else {
-                btnEditarFinca.classList.add('hidden');
-                btnGuardarFinca.classList.remove('hidden');
+        const selectVoz = document.getElementById('selectVozLectura');
+        function cargarVocesSelect() {
+            if (!('speechSynthesis' in window) || !selectVoz) return;
+            const voces = speechSynthesis.getVoices().filter((v) => (v.lang || '').toLowerCase().startsWith('es'));
+            const guardada = localStorage.getItem('agro_voz_name') || '';
+            selectVoz.innerHTML = '<option value="">Voz autom\u00E1tica en espa\u00F1ol</option>' +
+                voces.map((v) => `<option value="${v.name}" ${v.name === guardada ? 'selected' : ''}>${v.name} (${v.lang})</option>`).join('');
+        }
+        if ('speechSynthesis' in window) {
+            cargarVocesSelect();
+            speechSynthesis.onvoiceschanged = cargarVocesSelect;
+        }
+        selectVoz?.addEventListener('change', () => {
+            localStorage.setItem('agro_voz_name', selectVoz.value);
+            avisar('\u2705 Voz de lectura actualizada');
+        });
+        document.getElementById('btnProbarVoz')?.addEventListener('click', () => {
+            if (!('speechSynthesis' in window)) {
+                avisar('Tu navegador no soporta lectura en voz.', 'error');
+                return;
             }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance('Hola, as\u00ED sonar\u00E1 AgroXpress cuando leas consejos del campo y respuestas de ayuda.');
+            u.lang = 'es-CO';
+            u.rate = Number(localStorage.getItem('agro_voz_rate')) || 0.95;
+            const vName = localStorage.getItem('agro_voz_name');
+            if (vName) {
+                const enc = speechSynthesis.getVoices().find((v) => v.name === vName);
+                if (enc) u.voice = enc;
+            }
+            speechSynthesis.speak(u);
+        });
+
+        // 4. Ahorro de datos y alertas
+        const chkAhorro = document.getElementById('chkAhorroDatos');
+        const chkAlertas = document.getElementById('chkAlertasPedidos');
+        const selCanal = document.getElementById('selectCanalAlertas');
+        if (chkAhorro) {
+            chkAhorro.checked = localStorage.getItem('agro_ahorro_datos') === 'true';
+            chkAhorro.addEventListener('change', () => {
+                localStorage.setItem('agro_ahorro_datos', String(chkAhorro.checked));
+                aplicarPreferenciasAccesibilidad();
+                avisar(chkAhorro.checked ? '\u2705 Modo ahorro de datos activado' : '\u2705 Modo normal de im\u00E1genes restaurado');
+            });
+        }
+        if (chkAlertas) {
+            chkAlertas.checked = localStorage.getItem('agro_alertas_pedidos') !== 'false';
+            chkAlertas.addEventListener('change', () => {
+                localStorage.setItem('agro_alertas_pedidos', String(chkAlertas.checked));
+                avisar('\u2705 Preferencia de alertas guardada');
+            });
+        }
+        if (selCanal) {
+            selCanal.value = localStorage.getItem('agro_canal_alertas') || 'app';
+            selCanal.addEventListener('change', () => {
+                localStorage.setItem('agro_canal_alertas', selCanal.value);
+                avisar('\u2705 Canal de alertas actualizado');
+            });
         }
 
-        try {
-            const guardada = JSON.parse(localStorage.getItem(claveFinca));
-            if (guardada && (guardada.nombre || guardada.depto || guardada.muni || guardada.vereda)) {
-                camposFinca[0].value = guardada.nombre || '';
-                camposFinca[1].value = guardada.depto || '';
-                camposFinca[2].value = guardada.muni || '';
-                camposFinca[3].value = guardada.vereda || '';
-                aplicarModoFinca(true);
-            }
-        } catch {}
-
-        btnEditarFinca.addEventListener('click', () => {
-            aplicarModoFinca(false);
-            camposFinca[0].focus();
-        });
-
-        formFinca.addEventListener('submit', (e) => {
+        // 5. Cambio real de contrasena
+        document.getElementById('formCambiarPassword')?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            localStorage.setItem(claveFinca, JSON.stringify({
-                nombre: camposFinca[0].value.trim(),
-                depto: camposFinca[1].value.trim(),
-                muni: camposFinca[2].value.trim(),
-                vereda: camposFinca[3].value.trim()
-            }));
-            aplicarModoFinca(true);
-            avisar('✅ Datos de tu finca guardados correctamente');
+            const actual = document.getElementById('passActual').value;
+            const nueva = document.getElementById('passNueva').value;
+            const confirmar = document.getElementById('passConfirmar').value;
+            if (nueva !== confirmar) {
+                avisar('\u274C Las contrase\u00F1as nuevas no coinciden.', 'error');
+                return;
+            }
+            const btn = document.getElementById('btnGuardarPassword');
+            btn.disabled = true;
+            try {
+                const token = localStorage.getItem('token');
+                const res = await fetch(`${API_URL}/auth/password`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ passwordActual: actual, passwordNueva: nueva })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.mensaje || 'No se pudo actualizar la contrase\u00F1a');
+                e.target.reset();
+                avisar('\u2705 Contrase\u00F1a actualizada correctamente');
+            } catch (err) {
+                avisar('\u274C ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+            }
         });
     </script>
 

@@ -22,17 +22,28 @@ function normalizarCombo(datos) {
         return { error: null };
     }
 
+    const esMayorista = datos.unidadMedida === 'bulto' || /mayorista|mercado/i.test(String(datos.nombreProducto || ''));
+    const limiteMax = esMayorista ? 50 : 15;
+
     const listaCruda = Array.isArray(datos.itemsCombo) ? datos.itemsCombo : [];
     const itemsLimpios = listaCruda
         .map((item) => String(item || '').trim().slice(0, 80))
         .filter(Boolean)
-        .slice(0, 8);
+        .slice(0, limiteMax);
 
     if (itemsLimpios.length < 2) {
-        return { error: 'Una canasta o combo debe incluir al menos 2 productos' };
+        return { error: 'Una canasta o mercado debe incluir al menos 2 productos' };
     }
 
     datos.itemsCombo = itemsLimpios;
+    if (!datos.categoria) {
+        datos.categoria = 'Canasta';
+    }
+    if (!datos.nombreProducto || String(datos.nombreProducto).trim().length < 2) {
+        datos.nombreProducto = (esMayorista ? 'Mercado Mayorista' : 'Canasta Peque\u00F1a') + ' (' + itemsLimpios.length + ' productos)';
+    }
+    datos.fechaSiembra = null;
+    datos.fechaCosecha = null;
     return { error: null };
 }
 

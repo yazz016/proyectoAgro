@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA10-AA8-EV01 | Plan de Mantenimiento y Soporte AgroXpress</title>
+<style>
+  :root {
+    --verde-oscuro: #1B4332;
+    --verde-medio: #2D6A4F;
+    --verde-claro: #D8F3DC;
+    --acento: #40916C;
+    --texto: #1F2937;
+    --muted: #4B5563;
+    --borde: #D1D5DB;
+    --fondo-suave: #F8FAFC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--texto);
+    background: #EEF2F5;
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .toolbar small { opacity: 0.85; font-size: 0.85rem; }
+  .btn-print {
+    background: #8BC34A;
+    color: #0F291E;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .btn-print:hover { background: #A3D966; }
+  .page-sheet {
+    max-width: 215.9mm;
+    margin: 20px auto 36px;
+    background: #fff;
+    padding: 20mm 18mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 2px solid var(--verde-oscuro);
+    padding: 26mm 18mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: var(--verde-oscuro);
+    margin: 14px 0 8px;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.08rem;
+    color: var(--verde-medio);
+    font-weight: 600;
+  }
+  .cover-meta {
+    margin: 24px auto;
+    text-align: left;
+    max-width: 470px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--verde-oscuro);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+  }
+  .cover-meta p { margin: 6px 0; }
+  [contenteditable="true"] {
+    outline: 1px dashed rgba(45,106,79,0.45);
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(216,243,220,0.22);
+  }
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--verde-medio);
+    background: #FFFBEB;
+  }
+  h1, h2, h3, h4 { color: var(--verde-oscuro); margin-top: 1.2em; margin-bottom: 0.45em; }
+  h2 {
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--verde-medio);
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: var(--verde-medio); page-break-after: avoid; }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--borde);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--verde-oscuro);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #F9FAFB; }
+  tr, .box-info, .acta-box, .sign-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .box-info {
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .acta-box {
+    border: 1.5px solid var(--verde-oscuro);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 14px 0 24px;
+    background: #fff;
+  }
+  .acta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--verde-oscuro);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .sign-cell {
+    border-top: 1px solid #374151;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill-prev { background: #DBEAFE; color: #1E40AF; }
+  .pill-corr { background: #FEE2E2; color: #991B1B; }
+  .pill-adap { background: #FEF3C7; color: #92400E; }
+  code {
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.88em;
+  }
+  .apa-list p {
+    padding-left: 24px;
+    text-indent: -24px;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+  }
+  @page { size: letter; margin: 15mm 15mm 16mm 15mm; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .no-print { display: none !important; }
+    .page-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .cover-page { min-height: 235mm; }
+    [contenteditable="true"] { outline: none !important; background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <div>
+    <strong>GA10-AA8-EV01 | Plan de Mantenimiento y Soporte AgroXpress</strong><br>
+    <small>Puedes hacer clic en los campos resaltados en verde suave para editar nombre, ficha o fecha antes de exportar.</small>
+  </div>
+  <button class="btn-print" onclick="window.print()">Guardar como PDF</button>
+</div>
+<div class="page-sheet">
+<div class="cover-page">
+  <div>
+    <div class="cover-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+    <p style="text-align:center;font-weight:700;color:#2D6A4F;">Programa: Análisis y Desarrollo de Software (ADSO) — Código 228118</p>
+  </div>
+  <div>
+    <h1 class="cover-title">PLAN DE MANTENIMIENTO Y SOPORTE DEL SOFTWARE + CRONOGRAMA</h1>
+    <div class="cover-sub">Plataforma AgroXpress v2.0 — Basado en estándar ISO 14724 / ISO/IEC 14764</div>
+    <p style="text-align:center;margin-top:10px;color:#4B5563;"><strong>Evidencia:</strong> GA10-220501097-AA8-EV01</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>Aprendiz:</strong> <span contenteditable="true">Jeimy Andrea (Completa tu nombre completo)</span></p>
+    <p><strong>Ficha de Caracterización:</strong> <span contenteditable="true">228118 - Ficha XXXX</span></p>
+    <p><strong>Instructor(a):</strong> <span contenteditable="true">Nombre del Instructor Técnico</span></p>
+    <p><strong>Proyecto Formativo:</strong> AgroXpress (Comercio, Comunidad y Trazabilidad Agrícola)</p>
+    <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true">Colombia, 10 de diciembre de 2026</span></p>
+  </div>
+  <div style="font-size:0.88rem;color:#6B7280;">Centro de Formación — Regional SENA — Fase de Ejecución / Implantación</div>
+</div>
+
+<h2>1. Introducción y Objetivo</h2>
+<p>El ciclo de vida de un producto de software no concluye con su puesta en producción; por el contrario, inicia la etapa operativa más extensa y crítica: el mantenimiento y soporte técnico. Para el proyecto formativo <strong>AgroXpress v2.0</strong>, garantizar la continuidad de las operaciones agrícolas, las ofertas comerciales entre productores y compradores, el foro comunitario y la trazabilidad de pagos exige procedimientos estructurados y verificables.</p>
+<p><strong>Objetivo General:</strong> Diseñar el plan integral de mantenimiento preventivo y correctivo, así como el cronograma de soporte técnico para AgroXpress v2.0, tomando como marco metodológico el estándar <strong>ISO 14724 / ISO/IEC 14764</strong> (<em>Software Engineering — Software Life Cycle Processes — Maintenance</em>), con el fin de preservar la disponibilidad, seguridad y calidad funcional del sistema en producción.</p>
+
+<h2>2. Descripción del Sistema (AgroXpress v2.0)</h2>
+<p><strong>AgroXpress</strong> es una aplicación web responsiva (adaptada a escritorio y móvil) orientada a conectar directamente a agricultores colombianos con compradores y estudiantes/aprendices del sector agropecuario, eliminando intermediarios innecesarios y asegurando la trazabilidad de los acuerdos.</p>
+<table>
+  <thead>
+    <tr><th>Capa / Componente</th><th>Tecnología / Herramienta</th><th>Función Principal en AgroXpress</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Frontend Web y Móvil</strong></td><td>HTML5, CSS3 responsivo, JavaScript modular (Vanilla ES6+), Bootstrap Icons</td><td>Interfaz adaptativa por roles (Agricultor, Comprador, Estudiante), lector de voz (TTS), carrusel de Ofertas del Campo y modales interactivos.</td></tr>
+    <tr><td><strong>Backend / API REST</strong></td><td>Node.js v20 LTS + Express.js + JWT + bcryptjs</td><td>Lógica de negocio, autenticación segura, control de acceso basado en roles (RBAC), validación de cupos de Canasta/Mercado Grande y generación de hash SHA-256.</td></tr>
+    <tr><td><strong>Base de Datos</strong></td><td>MongoDB Atlas (NoSQL en la nube) + Mongoose ODM</td><td>Persistencia de usuarios, datos de finca, cultivos (unidades Litro, Recolectado, Huevo, bulto, kg), ofertas, publicaciones de comunidad y transacciones.</td></tr>
+    <tr><td><strong>Seguridad y Normativa</strong></td><td>JWT, bcryptjs, SHA-256, variables <code>.env</code></td><td>Protección de datos personales (Ley 1581 de 2012), validez probatoria de comprobantes digitales (Ley 527 de 1999) y custodia tipo Escrow.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Proceso de Implementación del Mantenimiento</h2>
+<p>De acuerdo con el estándar <strong>ISO 14724 / ISO/IEC 14764</strong>, el proceso de implementación del mantenimiento establece las actividades preparatorias para asumir el control técnico de AgroXpress tras su despliegue en producción:</p>
+<ul>
+  <li><strong>Inventario y línea base:</strong> Registro de versiones activas de Node.js, dependencias en <code>package.json</code>, clúster de MongoDB Atlas y carpetas de respaldo en <code>docs\backups\</code>.</li>
+  <li><strong>Monitoreo de infraestructura y espacio:</strong> Revisión periódica del consumo de almacenamiento en MongoDB Atlas (cuota gratuita M0 de 512 MB), uso de memoria/CPU del servidor Node.js y disponibilidad de los endpoints críticos (<code>/api/auth</code>, <code>/api/cultivos</code>, <code>/api/ofertas</code>, <code>/api/comunidad</code>, <code>/api/pagos</code>).</li>
+  <li><strong>Canales de soporte y registro:</strong> Recepción de reportes de usuarios (agricultores/compradores) con captura de pantalla, navegador y rol utilizado, asignando identificador único de ticket.</li>
+  <li><strong>Tipos de mantenimiento contemplados:</strong>
+    <ul>
+      <li><span class="pill pill-prev">Preventivo</span> Auditoría de dependencias (<code>npm audit</code>), respaldo programado de BD, limpieza de registros huérfanos, revisión de certificados SSL/TLS y verificación de tiempos de respuesta.</li>
+      <li><span class="pill pill-corr">Correctivo</span> Diagnóstico y corrección de fallos detectados en operación real (errores HTTP 4xx/5xx, bloqueos de interfaz o inconsistencias de validación).</li>
+      <li><span class="pill pill-adap">Adaptativo / Perfectivo</span> Ajustes de diseño responsivo (web/móvil al 100 % de zoom) y mejoras solicitadas por usuarios sin alterar la integridad de los datos.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>4. Análisis de Modificación y Problemas</h2>
+<p>Ante cada incidencia o solicitud de mejora recibida, el equipo de soporte ejecuta el análisis de impacto técnico y operativo clasificándola según su severidad (SLA — Acuerdos de Nivel de Servicio):</p>
+<table>
+  <thead>
+    <tr><th>Nivel</th><th>Descripción del Problema</th><th>Tiempo Máximo Respuesta</th><th>Tiempo Resolución</th><th>Ejemplo Real en AgroXpress</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>P1 - Crítico</strong></td><td>Caída total del sistema, fallo en login/pagos o bloqueo del navegador del usuario.</td><td>1 hora</td><td>4 horas</td><td>Bloqueo de pestaña en <code>comunidad.html</code> por bucle infinito en <code>MutationObserver</code> de botones de voz.</td></tr>
+    <tr><td><strong>P2 - Alto</strong></td><td>Fallo parcial en un módulo sin detener el resto del aplicativo o problema grave de visualización.</td><td>4 horas</td><td>24 horas</td><td>Modal de <em>Ofertas y acuerdos</em> demasiado angosto con doble barra de desplazamiento en escritorio.</td></tr>
+    <tr><td><strong>P3 - Medio/Bajo</strong></td><td>Mejoras visuales, ajustes de escala al 100 % de zoom o cambios menores de texto.</td><td>24 horas</td><td>72 horas</td><td>Ajuste de tamaño base (<code>13px–13.5px</code>) y altura de botones para pantalla de portátil al 100 %.</td></tr>
+  </tbody>
+</table>
+<p><strong>Protocolo de análisis de causa raíz:</strong> (1) Reproducir el fallo en entorno local controlado (<code>localhost:3000</code> / <code>127.0.0.1:5500</code>); (2) inspeccionar consola del navegador (F12) y logs de Express; (3) evaluar impacto sobre MongoDB Atlas y reglas RBAC; (4) documentar la solución propuesta antes de intervenir código.</p>
+
+<h2>5. Implementación de la Modificación</h2>
+<p>Toda modificación preventiva o correctiva sigue un flujo controlado para evitar regresiones en producción:</p>
+<ol>
+  <li><strong>Respaldo obligatorio previo:</strong> Copia de seguridad de los archivos modificados en <code>docs\backups\&lt;motivo_fecha&gt;\</code> y snapshot de colección en MongoDB Atlas si hay cambio de esquema.</li>
+  <li><strong>Aplicación atómica del cambio:</strong> Edición quirúrgica de los módulos HTML/CSS/JS o rutas Express preservando compatibilidad hacia atrás y codificación UTF-8 sin BOM.</li>
+  <li><strong>Validación técnica local:</strong> Verificación de sintaxis JavaScript mediante <code>node --check</code>, revisión visual en vista Web (100 % zoom) y vista Móvil (&le; 768 px), y pruebas de regresión sobre creación de cultivos, ofertas, comunidad y pagos.</li>
+  <li><strong>Despliegue en producción:</strong> Publicación del cambio validado y comprobación inmediata mediante petición HTTP <code>200 OK</code> en producción.</li>
+</ol>
+
+<h2>6. Aceptación y Revisión del Mantenimiento</h2>
+<p>Ninguna intervención se considera cerrada sin superar la fase de aceptación y revisión:</p>
+<ul>
+  <li>Confirmación del usuario solicitante (o prueba piloto por rol) de que el error desapareció o la mejora opera correctamente.</li>
+  <li>Comprobación de cero errores en consola del navegador ni excepciones no controladas en logs del servidor Node.js.</li>
+  <li>Registro en bitácora técnica indicando: fecha, módulo intervenido, causa raíz, solución aplicada, respaldo asociado y firma/aprobación del responsable.</li>
+</ul>
+
+<h2>7. Migración</h2>
+<p>En caso de requerirse el traslado de AgroXpress a un nuevo servidor backend, otro proveedor de hosting frontend o una instancia dedicada de MongoDB (por crecimiento de usuarios o cambio de infraestructura), el estándar exige planificar la migración sin pérdida de trazabilidad:</p>
+<ul>
+  <li>Extracción íntegra de colecciones con <code>mongodump</code> y validación de conteo de documentos y hashes SHA-256 de pagos.</li>
+  <li>Actualización controlada de variables de entorno (<code>MONGO_URI</code>, <code>JWT_SECRET</code>, orígenes <code>CORS</code> y <code>API_URL</code>).</li>
+  <li>Ventana de mantenimiento programada en horario de baja demanda agrícola (noche) con plan de reversión (<em>rollback</em>) documentado y detallado en la evidencia <code>GA10-AA9-EV01</code>.</li>
+</ul>
+
+<h2>8. Retiro</h2>
+<p>Cuando un módulo o versión completa del software cumpla su ciclo de vida útil o sea reemplazada por una nueva generación de la plataforma, se ejecutará un retiro ordenado y conforme a la legislación colombiana:</p>
+<ol>
+  <li><strong>Notificación anticipada:</strong> Aviso mínimo con 30 días calendario a agricultores, compradores y estudiantes sobre la fecha de transición o cierre.</li>
+  <li><strong>Exportación y resguardo legal:</strong> Generación de archivos históricos en formato JSON/CSV de cultivos, acuerdos y comprobantes SHA-256, garantizando retención contable/probatoria (Ley 527 de 1999).</li>
+  <li><strong>Depuración segura (Ley 1581 de 2012):</strong> Eliminación o anonimización verificada de datos personales sensibles en bases de datos y revocación de tokens JWT y claves API tras confirmar la entrega histórica.</li>
+</ol>
+
+<h2>9. Cronograma de Mantenimiento y Soporte (Plan Anual)</h2>
+<table>
+  <thead>
+    <tr><th>Actividad de Mantenimiento</th><th>Tipo</th><th>Frecuencia</th><th>Responsable</th><th>Verificación / Entregable</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Monitoreo de disponibilidad HTTP (<code>/api/health</code>, Frontend) y revisión de logs de error en Express.</td><td><span class="pill pill-prev">Preventivo</span></td><td>Semanal</td><td>Soporte N1 / Admin</td><td>Registro de uptime &ge; 99 % sin errores 500.</td></tr>
+    <tr><td>Respaldo lógico de base de datos MongoDB Atlas (<code>mongodump</code> / exportación JSON) y prueba de restauración.</td><td><span class="pill pill-prev">Preventivo</span></td><td>Semanal / Mensual</td><td>Admin de BD</td><td>Archivo comprimido verificado y bitácora de copia.</td></tr>
+    <tr><td>Revisión de espacio en disco, cuota de almacenamiento Atlas (512 MB) y limpieza de archivos temporales/backups antiguos.</td><td><span class="pill pill-prev">Preventivo</span></td><td>Mensual</td><td>Infraestructura</td><td>Informe de capacidad (&lt; 75 % de cuota usada).</td></tr>
+    <tr><td>Auditoría de seguridad de paquetes (<code>npm audit</code>), actualización de dependencias críticas y rotación de <code>JWT_SECRET</code> si aplica.</td><td><span class="pill pill-prev">Preventivo</span></td><td>Trimestral</td><td>Desarrollador Líder</td><td>Reporte cero vulnerabilidades altas/críticas.</td></tr>
+    <tr><td>Atención de incidentes P1/P2/P3 reportados por agricultores, compradores o estudiantes (errores funcionales o UI).</td><td><span class="pill pill-corr">Correctivo</span></td><td>Bajo demanda (SLA)</td><td>Equipo Soporte</td><td>Ticket cerrado + parche + prueba de regresión.</td></tr>
+    <tr><td>Pruebas integrales de compatibilidad entre navegadores (Chrome, Edge, móvil), enlaces públicos y certificados HTTPS.</td><td><span class="pill pill-adap">Adaptativo</span></td><td>Semestral</td><td>QA / Testing</td><td>Checklist de compatibilidad web/móvil aprobado.</td></tr>
+  </tbody>
+</table>
+
+<h2>10. Conclusiones</h2>
+<p>La adopción del estándar <strong>ISO 14724 / ISO/IEC 14764</strong> en el plan de mantenimiento y soporte de <strong>AgroXpress</strong> transforma el soporte técnico de una tarea reactiva a un proceso sistemático, medible y auditable. La combinación de rutinas preventivas programadas, acuerdos de nivel de servicio claros para incidencias correctivas y protocolos seguros de migración y retiro protege tanto la inversión tecnológica como la confianza de los productores del campo colombiano.</p>
+
+<h2>11. Referencias Bibliográficas (Norma APA 7)</h2>
+<div class="apa-list">
+  <p>Congreso de Colombia. (1999). <em>Ley 527 de 1999: Por medio de la cual se define y reglamenta el acceso y uso de los mensajes de datos, del comercio electrónico y de las firmas digitales</em>. Diario Oficial.</p>
+  <p>Congreso de Colombia. (2012). <em>Ley Estatutaria 1581 de 2012: Por la cual se dictan disposiciones generales para la protección de datos personales</em>. Diario Oficial.</p>
+  <p>International Organization for Standardization. (2006). <em>ISO/IEC 14764:2006 Software Engineering — Software Life Cycle Processes — Maintenance</em> (referenciado como ISO 14724/14764 en documentación formativa).</p>
+  <p>Servicio Nacional de Aprendizaje [SENA]. (2024). <em>Guía de aprendizaje 10: Implementar la solución de software de acuerdo con los requisitos de operación y modelos de referencia (Código 228118)</em>. SENA.</p>
+</div>
+</div>
+</body>
+</html>

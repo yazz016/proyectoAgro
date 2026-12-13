@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroXpress | Del campo colombiano directo a tu mesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+    <nav class="land-nav">
+        <div class="land-nav-inner">
+            <a href="index.html" class="land-brand">
+                <img src="assets/logo.png" alt="Logo AgroXpress">
+                <span>Agro<span class="green">Xpress</span></span>
+            </a>
+            <div class="land-links">
+                <a href="#nosotros">Qui&eacute;nes somos</a>
+                <a href="#ayuda">Ayuda r&aacute;pida</a>
+                <a href="#seguridad">Seguridad</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="land-actions">
+                <a href="login.html" class="btn-land-outline">Iniciar sesi&oacute;n</a>
+                <a href="registro.html" class="btn-land-outline"><i class="bi bi-person-plus-fill"></i> Crear cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="land-hero">
+        <div class="land-watermark land-wm-hero" aria-hidden="true"><img src="assets/practicas-campo.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+        <div class="land-container hero-grid">
+            <div>
+                <div class="hero-badge"><i class="bi bi-shield-check"></i> Comercio agr&iacute;cola directo en Colombia &bull; 0% intermediarios</div>
+                <h1>Del campo colombiano directo a tu mesa, con precio justo</h1>
+                <p>Llevamos la frescura del campo directo a tu hogar o negocio, de forma f&aacute;cil y transparente, con precios justos para todos.</p>
+                <div class="hero-btns">
+                    <a href="#ayuda" class="btn-land-outline"><i class="bi bi-question-circle"></i> Centro de ayuda</a>
+                    <button type="button" class="btn-voz-icon" aria-label="Escuchar resumen" title="Escuchar resumen" onclick="leerLanding(this, 'Bienvenido a AgroXpress. Llevamos la frescura del campo directo a tu hogar o negocio, de forma f\u00E1cil y transparente, con precios justos para todos.')">
+                        <i class="bi bi-volume-up-fill"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="hero-stat"><i class="bi bi-tree-fill"></i><div><strong>Publica en minutos</strong><br><span>Por kilos, libras, bultos, cargas o canastas.</span></div></div>
+                <div class="hero-stat"><i class="bi bi-shield-lock-fill"></i><div><strong>Ventas verificadas y seguras</strong><br><span>Cada acuerdo guarda un c&oacute;digo &uacute;nico e inalterable para tu tranquilidad.</span></div></div>
+                <div class="hero-stat"><i class="bi bi-volume-up-fill"></i><div><strong>Inclusi&oacute;n digital real</strong><br><span>Letra grande, descanso visual y lectura por voz en espa&ntilde;ol.</span></div></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="nosotros" class="land-section">
+        <div class="land-container">
+            <div class="section-head">
+                <h2>Qui&eacute;nes Somos</h2>
+                <p>Unimos tecnolog&iacute;a y coraz&oacute;n para respaldar el trabajo de nuestros campesinos y asegurar que el campo colombiano siga alimentando al pa&iacute;s de manera justa y sostenible.</p>
+            </div>
+            <div class="cards-3">
+                <article class="land-card">
+                    <div class="land-watermark land-wm-card" aria-hidden="true"><img src="assets/mision.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="land-card-icon"><i class="bi bi-bullseye"></i></div>
+                    <h3>Misi&oacute;n</h3>
+                    <p>Conectar directamente al agricultor colombiano con el comprador final mediante tecnolog&iacute;a segura, garantizando pago justo al productor y frescura real.</p>
+                    <button type="button" class="btn-voz-icon" aria-label="Escuchar Misi&oacute;n" title="Escuchar" onclick="leerLanding(this, 'Misi\u00F3n: Conectar directamente al agricultor colombiano con el comprador final mediante tecnolog\u00EDa segura, garantizando pago justo al productor y frescura real.')"><i class="bi bi-volume-up-fill"></i></button>
+                </article>
+                <article class="land-card">
+                    <div class="land-watermark land-wm-card" aria-hidden="true"><img src="assets/vision.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="land-card-icon"><i class="bi bi-eye-fill"></i></div>
+                    <h3>Visi&oacute;n</h3>
+                    <p>Consolidar a AgroXpress como plataforma referente de comercio agr&iacute;cola asociativo e inclusivo en Colombia, adapt&aacute;ndose a las nuevas herramientas digitales.</p>
+                    <button type="button" class="btn-voz-icon" aria-label="Escuchar Visi&oacute;n" title="Escuchar" onclick="leerLanding(this, 'Visi\u00F3n: Consolidar a AgroXpress como plataforma referente de comercio agr\u00EDcola asociativo e inclusivo en Colombia, adapt\u00E1ndose a las nuevas herramientas digitales.')"><i class="bi bi-volume-up-fill"></i></button>
+                </article>
+                <article class="land-card">
+                    <div class="land-watermark land-wm-card" aria-hidden="true"><img src="assets/cultivos.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="land-card-icon"><i class="bi bi-award-fill"></i></div>
+                    <h3>Objetivos</h3>
+                    <p>Reducir la intermediaci&oacute;n innecesaria, evitar p&eacute;rdidas de cosecha con canastas y ofertas r&aacute;pidas, y facilitar la educaci&oacute;n rural y huertas caseras.</p>
+                    <button type="button" class="btn-voz-icon" aria-label="Escuchar Objetivos" title="Escuchar" onclick="leerLanding(this, 'Objetivos: Reducir la intermediaci\u00F3n innecesaria, evitar p\u00E9rdidas de cosecha con canastas y ofertas r\u00E1pidas, y facilitar la educaci\u00F3n rural y huertas caseras.')"><i class="bi bi-volume-up-fill"></i></button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="ayuda" class="land-section alt">
+        <div class="land-container">
+            <div class="section-head">
+                <h2>Centro de Ayuda Visual</h2>
+                <p>Resolvemos tus dudas de forma r&aacute;pida y sencilla. Recuerda que tambi&eacute;n puedes tocar el bot&oacute;n de audio para escuchar las respuestas en voz alta.</p>
+            </div>
+            <div class="cards-3">
+                <article class="land-card">
+                    <div class="land-watermark land-wm-card" aria-hidden="true"><img src="assets/tecnologia-segura.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="land-card-icon"><i class="bi bi-shield-fill-check"></i></div>
+                    <h3>&iquest;Mi dinero y mis datos est&aacute;n seguros?</h3>
+                    <p>S&iacute;. Tu tel&eacute;fono es privado hasta que aceptas una oferta, puedes elegir PSE, Nequi/Bre-B o contra entrega, y cada venta queda protegida con registro digital seguro.</p>
+                    <div class="card-help-actions">
+                        <button type="button" class="btn-voz-icon" aria-label="Escuchar respuesta" title="Escuchar" onclick="leerLanding(this, 'Pregunta: Mi dinero y mis datos est\u00E1n seguros? Respuesta: S\u00ED. Tu tel\u00E9fono es privado hasta aceptar una oferta, puedes usar P S E, Nequi o contra entrega, y cada venta queda protegida.')"><i class="bi bi-volume-up-fill"></i></button>
+                        <button type="button" class="btn-consultar-tema" onclick="consultarTema('Seguridad de pagos y protecci\u00F3n de datos')"><i class="bi bi-chat-left-text-fill"></i> Consultar tema</button>
+                    </div>
+                </article>
+                <article class="land-card">
+                    <div class="land-watermark land-wm-card" aria-hidden="true"><img src="assets/soporte-cuenta.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="land-card-icon"><i class="bi bi-key-fill"></i></div>
+                    <h3>&iquest;No puedes ingresar a tu cuenta?</h3>
+                    <p>Verifica que tu correo est&eacute; bien escrito sin espacios. Si olvidaste tu clave o necesitas soporte t&eacute;cnico, escr&iacute;benos directo por WhatsApp o correo abajo.</p>
+                    <div class="card-help-actions">
+                        <button type="button" class="btn-voz-icon" aria-label="Escuchar respuesta" title="Escuchar" onclick="leerLanding(this, 'Pregunta: No puedes ingresar a tu cuenta? Respuesta: Revisa que tu correo est\u00E9 sin espacios o escr\u00EDbenos por el bot\u00F3n de WhatsApp o correo al final de esta p\u00E1gina.')"><i class="bi bi-volume-up-fill"></i></button>
+                        <button type="button" class="btn-consultar-tema" onclick="consultarTema('Problema para ingresar a mi cuenta')"><i class="bi bi-chat-left-text-fill"></i> Consultar tema</button>
+                    </div>
+                </article>
+                <article class="land-card">
+                    <div class="land-watermark land-wm-card" aria-hidden="true"><img src="assets/canasta-verduras.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="land-card-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    <h3>&iquest;Tuviste un inconveniente con un pedido?</h3>
+                    <p>Guarda el c&oacute;digo de verificaci&oacute;n de tu comprobante en Pagos y rep&oacute;rtalo en el formulario de contacto de esta p&aacute;gina para revisarlo de inmediato.</p>
+                    <div class="card-help-actions">
+                        <button type="button" class="btn-voz-icon" aria-label="Escuchar respuesta" title="Escuchar" onclick="leerLanding(this, 'Pregunta: Tuviste un inconveniente con un pedido? Respuesta: Guarda el c\u00F3digo de verificaci\u00F3n de tu comprobante en Pagos y env\u00EDanos el reporte desde el formulario de contacto abajo.')"><i class="bi bi-volume-up-fill"></i></button>
+                        <button type="button" class="btn-consultar-tema" onclick="consultarTema('Inconveniente con un pedido o comprobante')"><i class="bi bi-chat-left-text-fill"></i> Consultar tema</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="seguridad" class="land-section">
+        <div class="land-container">
+            <div class="section-head">
+                <h2>Respaldo Legal y Sellos de Confianza</h2>
+                <p>Alineaci&oacute;n normativa en Colombia para proteger a los usuarios.</p>
+            </div>
+            <div class="seals-grid">
+                <div class="seal-box"><i class="bi bi-lock-fill"></i><div><strong>Conexi&oacute;n Segura HTTPS</strong><span>Cifrado en tr&aacute;nsito y contrase&ntilde;as protegidas con seguridad avanzada.</span></div></div>
+                <div class="seal-box"><i class="bi bi-patch-check-fill"></i><div><strong>Precio Justo Verificado</strong><span>Comprobantes digitales inalterables respaldados bajo la Ley 527 de 1999.</span></div></div>
+                <div class="seal-box"><i class="bi bi-person-vcard-fill"></i><div><strong>Habeas Data (Ley 1581)</strong><span>Protecci&oacute;n de datos personales de fincas y opci&oacute;n de eliminar cuenta.</span></div></div>
+                <div class="seal-box"><i class="bi bi-bag-check-fill"></i><div><strong>Estatuto del Consumidor</strong><span>Lineamientos de transparencia comercial acorde a la Ley 1480 de 2011.</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="land-footer">
+        <div class="land-watermark land-wm-footer" aria-hidden="true"><img src="assets/caficultor-tablet.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+        <div class="land-container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Canales de Soporte AgroXpress</h3>
+                    <p style="opacity:0.88; margin-top:8px;">&iquest;Necesitas ayuda? Nuestro equipo te acompa&ntilde;ar&aacute; en tu proceso</p>
+                    <div class="footer-contact-links">
+                        <div><i class="bi bi-envelope-fill"></i> Correo: <a href="mailto:soporte@agroxpress.co" style="text-decoration:underline;">soporte@agroxpress.co</a></div>
+                        <a href="https://wa.me/573000000000?text=Hola%2C%20necesito%20ayuda%20en%20AgroXpress" target="_blank" rel="noopener" class="wa-btn">
+                            <i class="bi bi-whatsapp"></i> Ayuda directa por WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <form class="footer-form" id="formContactoLanding">
+                    <strong>Reporte r&aacute;pido de ayuda</strong>
+                    <input type="text" id="contactNombre" placeholder="Tu nombre o finca" required>
+                    <input type="text" id="contactRef" placeholder="Correo o c&oacute;digo de venta (opcional)">
+                    <textarea id="contactMsg" rows="2" placeholder="Cu&eacute;ntanos brevemente en qu&eacute; te ayudamos..." required></textarea>
+                    <button type="submit" class="btn-land-primary"><i class="bi bi-send-fill"></i> Enviar solicitud por WhatsApp</button>
+                </form>
+            </div>
+            <div class="footer-copy">AgroXpress Colombia &bull; Cultiva, inspira y avanza</div>
+        </div>
+    </footer>
+
+    <script>
+        let btnVozLanding = null;
+        function leerLanding(btn, texto) {
+            if (!('speechSynthesis' in window)) {
+                alert('Tu navegador no admite lectura por voz.');
+                return;
+            }
+            if (btnVozLanding === btn && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                btn.classList.remove('hablando');
+                btn.innerHTML = '<i class="bi bi-volume-up-fill"></i>';
+                btnVozLanding = null;
+                return;
+            }
+            window.speechSynthesis.cancel();
+            if (btnVozLanding) {
+                btnVozLanding.classList.remove('hablando');
+                btnVozLanding.innerHTML = '<i class="bi bi-volume-up-fill"></i>';
+            }
+            const u = new SpeechSynthesisUtterance(texto);
+            u.lang = 'es-CO';
+            u.rate = 0.95;
+            u.onend = () => { btn.classList.remove('hablando'); btn.innerHTML = '<i class="bi bi-volume-up-fill"></i>'; btnVozLanding = null; };
+            btnVozLanding = btn;
+            btn.classList.add('hablando');
+            btn.innerHTML = '<i class="bi bi-stop-circle-fill"></i>';
+            window.speechSynthesis.speak(u);
+        }
+
+        function consultarTema(tema) {
+            const msg = document.getElementById('contactMsg');
+            if (msg) {
+                msg.value = `Consulta sobre: ${tema}. `;
+            }
+            document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('contactNombre')?.focus(), 450);
+        }
+
+        document.getElementById('formContactoLanding').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nombre = document.getElementById('contactNombre').value.trim();
+            const ref = document.getElementById('contactRef').value.trim();
+            const msg = document.getElementById('contactMsg').value.trim();
+            const texto = `Hola soporte AgroXpress, soy ${nombre}${ref ? ' (' + ref + ')' : ''}. ${msg}`;
+            window.open(`https://wa.me/573000000000?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+        });
+    </script>
+<!-- AGRO_INDEX_SESSION_NAV_START -->
+<style>
+    .agro-back-dashboard-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: #124734;
+        color: #FFFFFF !important;
+        border: 1.5px solid #8BC34A;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none !important;
+        box-shadow: 0 4px 12px rgba(18, 71, 52, 0.22);
+        transition: transform 0.2s ease, background 0.2s ease;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .agro-back-dashboard-btn:hover {
+        background: #19563F;
+        transform: translateY(-1px);
+    }
+</style>
+<script>
+    (function () {
+        function actualizarNavSesionIndex() {
+            const token = localStorage.getItem('token');
+            const usuarioRaw = localStorage.getItem('usuario');
+            let usuarioValido = false;
+            try {
+                usuarioValido = !!(usuarioRaw && JSON.parse(usuarioRaw));
+            } catch {
+                usuarioValido = false;
+            }
+            const sesionActiva = !!(token && token.trim().length > 10 && usuarioValido);
+
+            const authTargets = Array.from(document.querySelectorAll('a, button')).filter((el) => {
+                if (el.classList.contains('agro-back-dashboard-btn')) return false;
+                const href = (el.getAttribute('href') || '').toLowerCase();
+                const onclick = (el.getAttribute('onclick') || '').toLowerCase();
+                const texto = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                return (
+                    href.includes('login.html') ||
+                    href.includes('registro.html') ||
+                    onclick.includes('login.html') ||
+                    onclick.includes('registro.html') ||
+                    texto === 'iniciar sesión' ||
+                    texto === 'iniciar sesion' ||
+                    texto === 'registrarse' ||
+                    texto === 'crear cuenta' ||
+                    texto === 'empezar ahora'
+                );
+            });
+
+            let btnVolver = document.getElementById('agroBtnVolverDashboard');
+
+            if (sesionActiva) {
+                let primeroEnHeader = null;
+                authTargets.forEach((el) => {
+                    if (!el.dataset.origDisplay) {
+                        el.dataset.origDisplay = el.style.display || '';
+                    }
+                    el.style.display = 'none';
+                    if (!primeroEnHeader && el.closest('header, nav')) {
+                        primeroEnHeader = el;
+                    }
+                });
+
+                if (!btnVolver) {
+                    btnVolver = document.createElement('a');
+                    btnVolver.id = 'agroBtnVolverDashboard';
+                    btnVolver.href = 'dashboard.html';
+                    btnVolver.className = 'agro-back-dashboard-btn';
+                    btnVolver.title = 'Volver al Inicio';
+                    btnVolver.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg><span>Volver al Inicio</span>';
+
+                    const contenedor = primeroEnHeader?.parentElement || document.querySelector('header nav, nav, header');
+                    if (primeroEnHeader && contenedor) {
+                        contenedor.insertBefore(btnVolver, primeroEnHeader);
+                    } else if (contenedor) {
+                        contenedor.appendChild(btnVolver);
+                    } else {
+                        btnVolver.style.position = 'fixed';
+                        btnVolver.style.top = '16px';
+                        btnVolver.style.right = '16px';
+                        btnVolver.style.zIndex = '2000';
+                        document.body.appendChild(btnVolver);
+                    }
+                }
+                btnVolver.style.display = 'inline-flex';
+            } else {
+                authTargets.forEach((el) => {
+                    if (el.dataset.origDisplay !== undefined) {
+                        el.style.display = el.dataset.origDisplay;
+                    } else {
+                        el.style.display = '';
+                    }
+                });
+                if (btnVolver) {
+                    btnVolver.style.display = 'none';
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', actualizarNavSesionIndex);
+        } else {
+            actualizarNavSesionIndex();
+        }
+        window.addEventListener('pageshow', actualizarNavSesionIndex);
+        window.addEventListener('storage', actualizarNavSesionIndex);
+    })();
+</script>
+<!-- AGRO_INDEX_SESSION_NAV_END -->
+</body>
+</html>

@@ -9,7 +9,7 @@ const {
     login,
     actualizarTelefono,
     eliminarCuenta
-} = require('../controllers/authController');
+, cambiarPassword } = require('../controllers/authController');
 
 const { validarRegistro } = require('../middleware/validar');
 const { verificarToken } = require('../middleware/auth');
@@ -25,5 +25,7 @@ router.put('/telefono', verificarToken, actualizarTelefono);
 
 // Eliminar la cuenta del usuario autenticado y sus cultivos publicados
 router.delete('/cuenta', verificarToken, eliminarCuenta);
+
+router.put('/password', verificarToken, cambiarPassword);
 
 module.exports = router;

@@ -17,13 +17,13 @@ const validarRegistro = (req, res, next) => {
 };
 
 const validarCultivo = (req, res, next) => {
-    const { nombreProducto, categoria, cantidadDisponible, precioPorUnidad } = req.body;
+    const { nombreProducto, categoria, cantidadDisponible, precioPorUnidad, esCombo } = req.body; const esCanasta = esCombo === true;
 
-    if (!nombreProducto || nombreProducto.length < 2) {
+    if (!esCanasta && (!nombreProducto || nombreProducto.length < 2)) {
         return res.status(400).json({ mensaje: 'Nombre del cultivo obligatorio' });
     }
 
-    if (!categoria) {
+    if (!esCanasta && !categoria) {
         return res.status(400).json({ mensaje: 'La categoría es obligatoria' });
     }
 

@@ -46,21 +46,22 @@
 
                     <div id="registerMessage" class="form-message"></div>
 
+                    <p class="required-legend"><span class="required">*</span> Todos los campos son obligatorios</p>
                     <form id="registerForm">
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Nombre</label>
+                                <label>Nombre <span class="required">*</span></label>
                                 <input type="text" id="registerNombre" placeholder="Ej: María" required>
                             </div>
                             <div class="form-group">
-                                <label>Apellido</label>
+                                <label>Apellido <span class="required">*</span></label>
                                 <input type="text" id="registerApellido" placeholder="Ej: López" required>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label>¿Cómo vas a usar AgroXpress?</label>
+                            <label>¿Cómo vas a usar AgroXpress? <span class="required">*</span></label>
                             <select id="registerType" required>
                                 <option value="">Elige una opción</option>
                                 <option value="agricultor">👨‍🌾 Agricultor (quiero vender)</option>
@@ -71,7 +72,7 @@
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Tipo de documento</label>
+                                <label>Tipo de documento <span class="required">*</span></label>
                                 <select id="documentType" required>
                                     <option value="">Elige</option>
                                     <option value="cc">Cédula de ciudadanía</option>
@@ -81,20 +82,20 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>Número de documento</label>
+                                <label>Número de documento <span class="required">*</span></label>
                                 <input type="text" id="documentNumber" placeholder="Ej: 12345678" required>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label>Correo electrónico</label>
+                            <label>Correo electrónico <span class="required">*</span></label>
                             <input type="email" id="registerEmail" placeholder="correo@ejemplo.com" required>
                             <small>Lo usarás para iniciar sesión</small>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Contraseña</label>
+                                <label>Contraseña <span class="required">*</span></label>
                                 <div class="input-wrapper">
                                     <input type="password" id="registerPassword" placeholder="Ej: Agro2026" required>
                                     <button type="button" class="password-toggle" id="togglePassword" aria-label="Mostrar u ocultar contraseña">
@@ -103,7 +104,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>Confirmar contraseña</label>
+                                <label>Confirmar contraseña <span class="required">*</span></label>
                                 <div class="input-wrapper">
                                     <input type="password" id="registerConfirm" placeholder="Repite tu contraseña" required>
                                     <button type="button" class="password-toggle" id="toggleConfirm" aria-label="Mostrar u ocultar confirmación">
@@ -133,7 +134,7 @@
                         <div class="terms">
                             <input type="checkbox" id="terms" required>
                             <label for="terms">
-                                Acepto los <a href="#">Términos</a> y la <a href="#">Política de Privacidad</a>
+                                Acepto los <a href="#">Términos</a> y la <a href="#">Política de Privacidad</a> <span class="required">*</span>
                             </label>
                         </div>
 

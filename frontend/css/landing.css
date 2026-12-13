@@ -1,0 +1,402 @@
+:root {
+    --primary: #124734;
+    --primary-light: #1a5a42;
+    --secondary: #2E7D32;
+    --lime: #8BC34A;
+    --bg: #F0F5F0;
+    --surface: #FFFFFF;
+    --text: #1F2A3E;
+    --muted: #5B667A;
+    --border: #DCE5DD;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+a { text-decoration: none; color: inherit; }
+
+.land-nav {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+.land-nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.land-brand { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; }
+.land-brand img { width: 48px; height: 48px; border-radius: 10px; background: rgba(255,255,255,0.1); padding: 3px; object-fit: contain; }
+.land-brand .green { color: var(--lime); }
+.land-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 500; }
+.land-links a:hover { color: var(--lime); }
+.land-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn-land-outline {
+    padding: 10px 18px;
+    border: 2px solid var(--lime);
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-land-outline:hover { background: rgba(139,195,74,0.15); }
+.btn-land-primary {
+    padding: 10px 20px;
+    background: var(--lime);
+    color: var(--primary);
+    border-radius: 10px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+.btn-land-primary:hover { filter: brightness(1.06); }
+
+.land-hero {
+    background: linear-gradient(135deg, #124734 0%, #1d6448 65%, #2E7D32 100%);
+    color: #fff;
+    padding: 58px 24px;
+}
+.land-container { max-width: 1180px; margin: 0 auto; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+}
+.land-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.15; margin-bottom: 16px; }
+.land-hero p { font-size: 1.08rem; opacity: 0.92; margin-bottom: 24px; max-width: 620px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.hero-panel {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+}
+.hero-stat { display: flex; align-items: center; gap: 14px; }
+.hero-stat i { font-size: 1.8rem; color: var(--lime); }
+
+.land-section { padding: 52px 24px; }
+.land-section.alt { background: #FFFFFF; }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+.section-head h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 8px; }
+.section-head p { color: var(--muted); }
+
+.cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.land-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.land-card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #E8F5E9;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+.land-card h3 { color: var(--primary); font-size: 1.18rem; }
+.land-card p { color: var(--muted); font-size: 0.96rem; flex: 1; }
+
+.btn-voz-card {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid #BBF7D0;
+    background: #F0FDF4;
+    color: #166534;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.btn-voz-card.hablando { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.seals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.seal-box {
+    background: #F8FBF8;
+    border: 1px solid #D3E6D6;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.seal-box i { font-size: 1.5rem; color: var(--secondary); margin-top: 2px; }
+.seal-box strong { display: block; color: var(--primary); margin-bottom: 3px; }
+.seal-box span { font-size: 0.88rem; color: var(--muted); }
+
+.land-footer {
+    background: var(--primary);
+    color: #fff;
+    padding: 46px 24px 24px;
+}
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.footer-contact-links { display: grid; gap: 12px; margin-top: 14px; }
+.wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    width: fit-content;
+}
+.footer-form {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 14px;
+    display: grid;
+    gap: 10px;
+}
+.footer-form input, .footer-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+.footer-copy {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 860px) {
+    .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+    .land-links { display: none; }
+}
+
+/* === FIX CENTRADO BOTON FOOTER === */
+.footer-form .btn-land-primary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+/* === FIX BOTONES ICONO VOZ Y CONSULTA === */
+.btn-voz-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #BBF7D0;
+    background: #F0FDF4;
+    color: #166534;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+.btn-voz-icon:hover { background: #DCFCE7; transform: scale(1.06); }
+.btn-voz-icon.hablando { background: #124734; color: #FFFFFF; border-color: #124734; }
+.card-help-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.btn-consultar-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #124734;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-consultar-tema:hover { background: #1a5a42; }
+
+/* === AGRO_LANDING_WATERMARKS === */
+.land-hero,
+.land-card,
+.land-footer {
+    position: relative;
+    overflow: hidden;
+}
+
+.land-hero > *:not(.land-watermark),
+.land-card > *:not(.land-watermark),
+.land-footer > *:not(.land-watermark) {
+    position: relative;
+    z-index: 2;
+}
+
+.land-watermark {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.land-watermark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Zonas verdes (Hero y Footer) */
+.land-wm-hero {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 66%;
+}
+
+.land-wm-hero img {
+    opacity: 0.36;
+    object-position: center 22%;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.45) 74%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.45) 74%, rgba(0, 0, 0, 0) 100%);
+}
+
+.land-hero h1,
+.land-hero p {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.land-hero .hero-panel {
+    background: rgba(11, 46, 29, 0.66);
+    backdrop-filter: blur(6px);
+}
+
+.land-wm-footer {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 54%;
+}
+
+.land-wm-footer img {
+    opacity: 0.26;
+    object-position: center 20%;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 92%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 92%);
+}
+
+/* Tarjetas: foto arriba borde a borde y textos bien resaltados */
+.land-wm-card {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 146px;
+}
+
+.land-wm-card img {
+    opacity: 0.66;
+    object-position: center 22%;
+    transform: scale(1.16);
+    transform-origin: center 22%;
+    filter: saturate(1.16) contrast(1.05);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 48%, rgba(0, 0, 0, 0) 90%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 48%, rgba(0, 0, 0, 0) 90%);
+    transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.land-card:hover .land-wm-card img {
+    opacity: 0.78;
+    transform: scale(1.20);
+}
+
+.land-card .land-card-icon {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.land-card h3 {
+    color: #0B2E1D;
+    font-weight: 800;
+    font-size: 1.18rem;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.96), 0 0 18px rgba(255, 255, 255, 0.92);
+}
+
+.land-card p {
+    color: #1E293B;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .land-wm-hero,
+    .land-wm-footer {
+        width: 100%;
+    }
+    .land-wm-hero img { opacity: 0.22; }
+    .land-wm-footer img { opacity: 0.18; }
+    .land-wm-card { height: 120px; }
+    .land-wm-card img { opacity: 0.54; }
+}
+/* AGRO_LANDING_COLOR_START */
+body .btn-primary,
+body .cta-primary,
+body .agro-back-dashboard-btn {
+    background: #124734 !important;
+    color: #FFFFFF !important;
+    border-color: #124734 !important;
+}
+
+body .btn-primary:hover,
+body .cta-primary:hover,
+body .agro-back-dashboard-btn:hover {
+    background: #19563F !important;
+    color: #FFFFFF !important;
+}
+
+body .hero .btn-primary,
+body .hero .cta-primary,
+body [class*="dark"] .btn-primary,
+body [class*="hero"] .btn-primary,
+body .cta-section .btn-primary,
+body .cta-banner .btn-primary {
+    background: #8BC34A !important;
+    color: #124734 !important;
+    border-color: #8BC34A !important;
+    font-weight: 700 !important;
+}
+/* AGRO_LANDING_COLOR_END */

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA10-AA12-EV01 | Libreto de Capacitacion 45 min y UAT AgroXpress</title>
+<style>
+  :root {
+    --verde-oscuro: #1B4332;
+    --verde-medio: #2D6A4F;
+    --verde-claro: #D8F3DC;
+    --acento: #40916C;
+    --texto: #1F2937;
+    --muted: #4B5563;
+    --borde: #D1D5DB;
+    --fondo-suave: #F8FAFC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--texto);
+    background: #EEF2F5;
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .toolbar small { opacity: 0.85; font-size: 0.85rem; }
+  .btn-print {
+    background: #8BC34A;
+    color: #0F291E;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .btn-print:hover { background: #A3D966; }
+  .page-sheet {
+    max-width: 215.9mm;
+    margin: 20px auto 36px;
+    background: #fff;
+    padding: 20mm 18mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 2px solid var(--verde-oscuro);
+    padding: 26mm 18mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: var(--verde-oscuro);
+    margin: 14px 0 8px;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.08rem;
+    color: var(--verde-medio);
+    font-weight: 600;
+  }
+  .cover-meta {
+    margin: 24px auto;
+    text-align: left;
+    max-width: 470px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--verde-oscuro);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+  }
+  .cover-meta p { margin: 6px 0; }
+  [contenteditable="true"] {
+    outline: 1px dashed rgba(45,106,79,0.45);
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(216,243,220,0.22);
+  }
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--verde-medio);
+    background: #FFFBEB;
+  }
+  h1, h2, h3, h4 { color: var(--verde-oscuro); margin-top: 1.2em; margin-bottom: 0.45em; }
+  h2 {
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--verde-medio);
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: var(--verde-medio); page-break-after: avoid; }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--borde);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--verde-oscuro);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #F9FAFB; }
+  tr, .box-info, .acta-box, .sign-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .box-info {
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .acta-box {
+    border: 1.5px solid var(--verde-oscuro);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 14px 0 24px;
+    background: #fff;
+  }
+  .acta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--verde-oscuro);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .sign-cell {
+    border-top: 1px solid #374151;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill-prev { background: #DBEAFE; color: #1E40AF; }
+  .pill-corr { background: #FEE2E2; color: #991B1B; }
+  .pill-adap { background: #FEF3C7; color: #92400E; }
+  code {
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.88em;
+  }
+  .apa-list p {
+    padding-left: 24px;
+    text-indent: -24px;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+  }
+  @page { size: letter; margin: 15mm 15mm 16mm 15mm; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .no-print { display: none !important; }
+    .page-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .cover-page { min-height: 235mm; }
+    [contenteditable="true"] { outline: none !important; background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <div>
+    <strong>GA10-AA12-EV01 | Libreto de Capacitacion 45 min y UAT AgroXpress</strong><br>
+    <small>Puedes hacer clic en los campos resaltados en verde suave para editar nombre, ficha o fecha antes de exportar.</small>
+  </div>
+  <button class="btn-print" onclick="window.print()">Guardar como PDF</button>
+</div>
+<div class="page-sheet">
+<div class="cover-page">
+  <div>
+    <div class="cover-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+    <p style="text-align:center;font-weight:700;color:#2D6A4F;">Programa: Análisis y Desarrollo de Software (ADSO) — Código 228118</p>
+  </div>
+  <div>
+    <h1 class="cover-title">LIBRETO DEL PLAN DE CAPACITACIÓN POR ROLES, PRUEBAS DE ACEPTACIÓN Y GUION DE VIDEO TUTORIAL</h1>
+    <div class="cover-sub">Sesión formativa de 45 minutos orientada a Agricultores, Compradores y Estudiantes — AgroXpress v2.0</div>
+    <p style="text-align:center;margin-top:10px;color:#4B5563;"><strong>Evidencia:</strong> GA10-220501097-AA12-EV01</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>Capacitadora / Aprendiz:</strong> <span contenteditable="true">Jeimy Andrea (Completa tu nombre completo)</span></p>
+    <p><strong>Ficha de Caracterización:</strong> <span contenteditable="true">228118 - Ficha XXXX</span></p>
+    <p><strong>Instructor(a):</strong> <span contenteditable="true">Nombre del Instructor Técnico</span></p>
+    <p><strong>Duración de la Sesión:</strong> 45 minutos (apoyada con Video Tutorial MP4)</p>
+    <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true">Colombia, 10 de diciembre de 2026</span></p>
+  </div>
+  <div style="font-size:0.88rem;color:#6B7280;">Centro de Formación — Regional SENA — Fase de Ejecución / Implantación</div>
+</div>
+
+<h2>1. Introducción y Propósito de la Capacitación</h2>
+<p>Una plataforma tecnológica solo cumple su impacto social cuando sus usuarios finales la comprenden, confían en ella y logran ejecutar sus tareas cotidianas sin fricciones. Dado que <strong>AgroXpress v2.0</strong> atiende tres perfiles diferenciados dentro del ecosistema rural y educativo colombiano (<strong>Agricultor</strong>, <strong>Comprador</strong> y <strong>Estudiante</strong>), este libreto estructura una jornada de capacitación práctica de <strong>45 minutos</strong> apoyada en un video tutorial en formato MP4 y cerrada mediante pruebas reales de aceptación del cliente (UAT).</p>
+
+<h2>2. Segmentación por Roles de Usuario</h2>
+<table>
+  <thead>
+    <tr><th>Rol en AgroXpress</th><th>Perfil del Participante</th><th>Módulos Prioritarios de Capacitación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Agricultor</strong></td><td>Productor rural, finquero o asociación agrícola con oferta de cosechas, lácteos o huevos.</td><td>Registro con datos de finca, gestión de cultivos (unidades Litro, Recolectado, Huevo), Canastas vs. Mercado Grande, respuesta a ofertas en la campana y registro de ventas en Pagos.</td></tr>
+    <tr><td><strong>Comprador</strong></td><td>Comerciante, tendero, restaurante o consumidor final interesado en compra directa.</td><td>Registro simplificado sin datos de finca, exploración de Ofertas del Campo y Marketplace, envío de contraofertas, chat/WhatsApp y verificación de pago con Escrow SHA-256.</td></tr>
+    <tr><td><strong>Estudiante / Aprendiz</strong></td><td>Estudiante agropecuario o técnico SENA que consulta y comparte conocimiento técnico.</td><td>Acceso a Comunidad Agro (lectura por voz TTS, publicación de consejos, alertas de clima/plagas, huerta casera) e interacción mediante reacciones y respuestas.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Libreto Minuto a Minuto de la Capacitación (45 Minutos)</h2>
+<table>
+  <thead>
+    <tr><th style="width:14%;">Tiempo</th><th style="width:24%;">Segmento / Rol</th><th style="width:42%;">Acción de la Capacitadora y Guion Hablado</th><th style="width:20%;">Apoyo Visual</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>00:00 – 05:00</strong><br>(5 min)</td>
+      <td>Bienvenida e Introducción<br><em>(Todos los roles)</em></td>
+      <td>Saludo inicial. Explicación breve del problema que resuelve AgroXpress (intermediación y falta de trazabilidad). Proyección de los primeros 2 minutos del <strong>Video Tutorial MP4</strong> mostrando el inicio de sesión por roles y el panel principal.</td>
+      <td>Portada + Video Tutorial (Parte 1)</td>
+    </tr>
+    <tr>
+      <td><strong>05:00 – 14:00</strong><br>(9 min)</td>
+      <td>Bloque Rol <strong>Agricultor</strong></td>
+      <td><em>«Ingresemos como Agricultor: en Mi Perfil completamos el nombre de la finca y ubicación (que luego se autocompletan en Cultivos, editables con el ícono de lápiz). Creamos un producto individual o una Canasta (hasta 7 productos) / Mercado Grande (hasta 50 productos) con fecha de cosecha o recolección.»</em> Demostración en vivo + fragmento del video.</td>
+      <td>Módulo Inicio y Cultivos en pantalla + Video (Parte 2)</td>
+    </tr>
+    <tr>
+      <td><strong>14:00 – 22:00</strong><br>(8 min)</td>
+      <td>Bloque Rol <strong>Comprador</strong></td>
+      <td><em>«Ahora veamos el perfil Comprador: noten que no solicita datos de finca y adapta los textos del menú. Desde Ofertas del Campo o Marketplace filtramos por producto, enviamos una oferta al productor y revisamos el estado en la campana de Ofertas y acuerdos o vía WhatsApp.»</em></td>
+      <td>Marketplace + Campanita <em>Ofertas y acuerdos</em></td>
+    </tr>
+    <tr>
+      <td><strong>22:00 – 28:00</strong><br>(6 min)</td>
+      <td>Bloque <strong>Comunidad y Pagos</strong><br><em>(Estudiante y Todos)</em></td>
+      <td>Explicación de la pestaña Comunidad: uso de filtros (Consejos, Clima y Plagas, Huerta casera), botón de audio para escuchar publicaciones (accesibilidad) y publicación de aportes. Cierre técnico mostrando Pagos seguros con código verificador SHA-256.</td>
+      <td>Comunidad + Pagos + Video (Parte 3)</td>
+    </tr>
+    <tr>
+      <td><strong>28:00 – 40:00</strong><br>(12 min)</td>
+      <td><strong>Pruebas de Aceptación del Cliente (UAT)</strong></td>
+      <td>Los participantes ejecutan directamente en sus equipos o celulares los 5 escenarios de la matriz UAT (registro, publicación de cultivo, envío/aceptación de oferta, publicación en comunidad y validación en pantalla móvil). La capacitadora resuelve dudas en tiempo real.</td>
+      <td>Matriz UAT (Sección 4)</td>
+    </tr>
+    <tr>
+      <td><strong>40:00 – 45:00</strong><br>(5 min)</td>
+      <td>Cierre, Encuesta y Firmas</td>
+      <td>Recopilación de observaciones, entrega del enlace al Manual de Usuario PDF y Video Tutorial MP4 para consulta permanente, y diligenciamiento del Acta de Satisfacción de Capacitación (<code>GA10-AA13-EV01</code>).</td>
+      <td>Acta de Satisfacción</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Matriz de Pruebas de Aceptación del Usuario Final (UAT)</h2>
+<table>
+  <thead>
+    <tr><th>ID UAT</th><th>Rol Evaluado</th><th>Tarea Realizada por el Usuario Durante la Capacitación</th><th>Criterio de Aceptación Esperado</th><th>Resultado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>UAT-01</strong></td><td>Agricultor</td><td>Iniciar sesión, verificar datos de finca y registrar un cultivo o canasta con estado disponible.</td><td>El sistema guarda el cultivo, autocompleta la finca y lo muestra en tabla y Marketplace.</td><td><label><input type="checkbox"> Aceptado</label></td></tr>
+    <tr><td><strong>UAT-02</strong></td><td>Comprador</td><td>Buscar una oferta, enviar propuesta económica y consultar la campana de <em>Ofertas y acuerdos</em>.</td><td>La oferta se registra como <em>Pendiente</em> sin errores y sin solicitar datos de finca al comprador.</td><td><label><input type="checkbox"> Aceptado</label></td></tr>
+    <tr><td><strong>UAT-03</strong></td><td>Agricultor</td><td>Abrir la campana <em>Ofertas y acuerdos</em> y aceptar la oferta recibida.</td><td>El estado cambia a <em>Aceptada</em> y habilita contacto directo y registro de pago.</td><td><label><input type="checkbox"> Aceptado</label></td></tr>
+    <tr><td><strong>UAT-04</strong></td><td>Estudiante</td><td>Publicar un consejo en Comunidad, escuchar la lectura por voz y reaccionar a una publicación.</td><td>La publicación aparece al instante, el audio se reproduce claro y los botones no duplican íconos.</td><td><label><input type="checkbox"> Aceptado</label></td></tr>
+    <tr><td><strong>UAT-05</strong></td><td>Todos</td><td>Visualizar la aplicación tanto en computador (zoom 100 %) como en navegador móvil.</td><td>Interfaz legible, botones proporcionados y sin desbordamientos horizontales.</td><td><label><input type="checkbox"> Aceptado</label></td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>5. Guion Sugerido para Grabar tu Video Tutorial MP4 (Complemento de Entrega)</h2>
+<div class="box-info">
+  <strong>Nota para Jeimy:</strong> La evidencia <code>GA10-AA12-EV01</code> solicita entregar <strong>dos archivos</strong>: (1) este libreto en PDF y (2) un <strong>video tutorial en formato MP4</strong> (recomendado de 4 a 6 minutos, grabado en pantalla con OBS Studio, Clipchamp o Loom). Usa este guion exacto al grabar:
+</div>
+<table>
+  <thead>
+    <tr><th>Escena</th><th>Duración</th><th>Qué mostrar en pantalla</th><th>Qué decir con tu voz</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. Portada y Login</strong></td><td>45 seg</td><td>Pantalla de ingreso y registro mostrando los 3 roles (Agricultor, Comprador, Estudiante).</td><td><em>«Hola, bienvenidos al video tutorial de AgroXpress, nuestra plataforma para conectar el campo colombiano sin intermediarios. Aquí puedes registrarte según tu rol...»</em></td></tr>
+    <tr><td><strong>2. Rol Agricultor</strong></td><td>90 seg</td><td>Inicio (cambiar emoji con el lápiz, editar datos de finca) + Cultivos (crear un producto o Canasta y marcar disponible).</td><td><em>«Si ingresas como Agricultor, en Inicio personalizas tu avatar y guardas tu finca. Luego en Cultivos publicas tus cosechas o canastas en segundos...»</em></td></tr>
+    <tr><td><strong>3. Rol Comprador y Campanita</strong></td><td>90 seg</td><td>Marketplace (Ofertas del Campo), enviar una oferta y abrir la campana <em>Ofertas y acuerdos</em>.</td><td><em>«Como Comprador exploras las ofertas frescas del campo, haces una propuesta directa y desde la campana arriba haces seguimiento si fue aceptada...»</em></td></tr>
+    <tr><td><strong>4. Comunidad, Pagos y Móvil</strong></td><td>75 seg</td><td>Publicar y escuchar audio en Comunidad, revisar comprobante SHA-256 en Pagos y reducir la ventana para mostrar la vista móvil.</td><td><em>«También contamos con Comunidad para consejos del campo con lectura en voz alta, pagos con respaldo digital SHA-256 y diseño adaptable tanto en computador como en celular.»</em></td></tr>
+  </tbody>
+</table>
+
+<h2>6. Referencias Bibliográficas (Norma APA 7)</h2>
+<div class="apa-list">
+  <p>Departamento Nacional de Planeación [DNP]. (2020). <em>Guía para la elaboración del manual de usuario de los sistemas de información</em>. https://colaboracion.dnp.gov.co/</p>
+  <p>Pressman, R. S., &amp; Maxim, B. R. (2021). <em>Ingeniería de software: Un enfoque práctico</em> (9.ª ed.). McGraw-Hill.</p>
+  <p>Servicio Nacional de Aprendizaje [SENA]. (2024). <em>Guía de aprendizaje 10: Actividades de documentación y entrega de software en procesos de implantación (Código 228118)</em>. SENA.</p>
+</div>
+</div>
+</body>
+</html>

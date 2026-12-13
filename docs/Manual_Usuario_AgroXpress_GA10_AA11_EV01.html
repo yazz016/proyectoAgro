@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Usuario - AgroXpress (GA10-220501097-AA11-EV01)</title>
+<style>
+  @page { size: letter; margin: 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #eef2ee;
+    line-height: 1.55;
+    font-size: 10.6pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #14532d;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .toolbar-actions { display: flex; gap: 10px; }
+  .btn-print {
+    background: #22c55e; color: #052e16; border: none;
+    padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;
+  }
+  .btn-clear {
+    background: rgba(255,255,255,0.16); color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .doc-container {
+    max-width: 860px; margin: 20px auto 40px auto; background: #fff;
+    padding: 34px 42px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 920px; display: flex; flex-direction: column;
+    justify-content: space-between; text-align: center;
+    padding: 36px 24px; border: 2px solid #dcfce7; border-radius: 8px;
+    page-break-after: always; break-after: page;
+  }
+  .sena-badge {
+    display: inline-block; background: #166534; color: #fff;
+    padding: 6px 18px; border-radius: 6px; font-weight: 700; font-size: 0.95rem;
+  }
+  .cover-title { font-size: 1.95rem; color: #14532d; margin: 20px 0 8px 0; font-weight: 800; }
+  .cover-sub { font-size: 1.12rem; color: #15803d; font-weight: 600; margin: 0; }
+  .cover-code {
+    display: inline-block; margin-top: 14px; background: #f0fdf4;
+    border: 1px solid #86efac; color: #166534; padding: 6px 14px;
+    border-radius: 6px; font-weight: 700;
+  }
+  .cover-meta {
+    margin: 26px auto; max-width: 560px; text-align: left;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 22px;
+  }
+  .cover-meta p { margin: 7px 0; }
+  [contenteditable="true"] {
+    border-bottom: 1px dashed #16a34a; background: #fefce8;
+    padding: 1px 4px; border-radius: 3px; outline: none;
+  }
+  .toc-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 16px 22px; page-break-after: always; break-after: page;
+  }
+  .toc-list { columns: 2; column-gap: 24px; padding-left: 18px; font-size: 0.92rem; }
+  .toc-list li { margin-bottom: 6px; }
+  h2 {
+    color: #14532d; font-size: 1.24rem; border-bottom: 2px solid #bbf7d0;
+    padding-bottom: 4px; margin-top: 24px; page-break-after: avoid;
+  }
+  h3 { color: #166534; font-size: 1.04rem; margin-top: 16px; page-break-after: avoid; }
+  p { margin: 8px 0 10px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 22px; }
+  li { margin-bottom: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px 0; font-size: 0.88rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #14532d; color: #fff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout {
+    background: #f0fdf4; border-left: 4px solid #16a34a;
+    padding: 10px 14px; border-radius: 4px; margin: 12px 0;
+  }
+  .shot-box {
+    border: 2px dashed #94a3b8; border-radius: 8px; padding: 12px;
+    margin: 12px 0 16px 0; background: #f8fafc; text-align: center; page-break-inside: avoid;
+  }
+  .shot-box.active { border-color: #16a34a; background: #f0fdf4; }
+  .shot-title { font-weight: 700; color: #1e293b; font-size: 0.92rem; margin-bottom: 4px; }
+  .shot-hint { font-size: 0.8rem; color: #475569; margin-bottom: 8px; }
+  .shot-controls { display: flex; justify-content: center; gap: 8px; }
+  .btn-mini {
+    background: #166534; color: #fff; border: none;
+    padding: 5px 11px; border-radius: 5px; cursor: pointer; font-size: 0.8rem;
+  }
+  .btn-mini.sec { background: #64748b; }
+  .shot-preview {
+    max-width: 100%; max-height: 360px; border-radius: 6px;
+    margin-top: 8px; display: none; border: 1px solid #cbd5e1;
+  }
+  .shot-preview.visible { display: inline-block; }
+  .apa-item { padding-left: 28px; text-indent: -28px; margin-bottom: 8px; font-size: 0.92rem; }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .shot-controls, .shot-hint { display: none !important; }
+    .doc-container { margin: 0; padding: 0; box-shadow: none; max-width: 100%; }
+    .cover-page { min-height: 235mm; border: 1px solid #cbd5e1; }
+    [contenteditable="true"] { border-bottom: none; background: transparent; padding: 0; }
+    .shot-box { border: 1px solid #cbd5e1; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div><strong>Manual de Usuario AgroXpress (Actualizado)</strong> &bull; Haz clic en cada recuadro de captura y pega con <strong>Ctrl+V</strong>.</div>
+  <div class="toolbar-actions">
+    <button type="button" class="btn-clear" onclick="limpiarCapturas()">Limpiar capturas</button>
+    <button type="button" class="btn-print" onclick="window.print()">Guardar como PDF</button>
+  </div>
+</div>
+
+<div class="doc-container">
+  <section class="cover-page">
+    <div>
+      <div class="sena-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+      <p style="text-align:center; color:#475569; margin-top:8px;">Análisis y Desarrollo de Software (ADSO) &bull; Código 228118</p>
+    </div>
+    <div>
+      <h1 class="cover-title">MANUAL DE USUARIO FINAL<br>PLATAFORMA AGROXPRESS</h1>
+      <p class="cover-sub">Guía de Operación por Roles para Comercio Agrícola Directo y Seguro</p>
+      <div class="cover-code">Evidencia: GA10-220501097-AA11-EV01 &bull; Versión 2.0 (DNP 2020)</div>
+    </div>
+    <div class="cover-meta">
+      <p><strong>Aprendiz:</strong> <span contenteditable="true" data-field="aprendiz">Jeimy [Completa tus Apellidos]</span></p>
+      <p><strong>Número de Ficha:</strong> <span contenteditable="true" data-field="ficha">[Ingresa tu Ficha ADSO]</span></p>
+      <p><strong>Instructor(a):</strong> <span contenteditable="true" data-field="instructor">[Nombre del Instructor]</span></p>
+      <p><strong>Centro de Formación:</strong> <span contenteditable="true" data-field="centro">Centro de Formación SENA</span></p>
+      <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true" data-field="fecha">Colombia, diciembre de 2026</span></p>
+    </div>
+    <div style="font-size:0.9rem; color:#64748b;">Lineamientos del Departamento Nacional de Planeación (DNP, 2020)</div>
+  </section>
+
+  <section class="toc-box">
+    <h2 style="margin-top:0;">Tabla de Contenido</h2>
+    <ol class="toc-list">
+      <li>Introducción y Objetivo del Manual</li>
+      <li>Descripción General y Alcance Legal</li>
+      <li>Requisitos Técnicos del Usuario</li>
+      <li>Mapa de Menús y Segregación de Roles</li>
+      <li>Registro e Inicio de Sesión</li>
+      <li>Barra Superior, Saludo con Emoji y Notificaciones</li>
+      <li>Mi Perfil y Registro de Finca</li>
+      <li>Módulo Inicio: Ofertas del Campo, Tips y Sellado SHA-256</li>
+      <li>Módulo Mis Cultivos (Rol Agricultor)</li>
+      <li>Módulo Marketplace: Canastas, Mercado Grande y Ofertas</li>
+      <li>Módulo Pagos Protegidos (Escrow)</li>
+      <li>Módulo Comunidad Agrícola y Lector de Voz</li>
+      <li>Módulo Ajustes: Apariencia y Ahorro de Datos</li>
+      <li>Preguntas Frecuentes y Soporte</li>
+      <li>Referencias Bibliográficas (APA 7)</li>
+    </ol>
+  </section>
+
+  <h2>1. Introducción y Objetivo del Manual</h2>
+  <p>
+    El presente manual orienta paso a paso a los usuarios finales de <strong>AgroXpress</strong> en la utilización clara, segura y eficiente de todas las funcionalidades del sistema. Su diseño sigue la <em>Guía para la elaboración del manual de usuario de los sistemas de información</em> del Departamento Nacional de Planeación (DNP, 2020), adaptando las instrucciones según el tipo de cuenta: <strong>Agricultor</strong>, <strong>Comprador</strong> y <strong>Estudiante</strong>.
+  </p>
+
+  <h2>2. Descripción General y Alcance Legal</h2>
+  <p>
+    AgroXpress es una aplicación web de intermediación agrícola directa en Colombia que conecta a productores rurales con compradores particulares y mayoristas, garantizando trazabilidad y precio justo sin comisiones abusivas. La operación de la plataforma se respalda en cuatro pilares normativos: <strong>Ley 1581 de 2012</strong> (protección de datos de ubicación, fincas y WhatsApp privado), <strong>Ley 527 de 1999</strong> (validez jurídica del sellado criptográfico SHA-256 en acuerdos aceptados), <strong>Ley 1480 de 2011</strong> (reversión de pagos ante deterioro logístico) y <strong>Circular Única de la SIC</strong> (esquema de cuenta de garantía <em>Escrow</em>).
+  </p>
+
+  <h2>3. Requisitos Técnicos del Usuario</h2>
+  <ul>
+    <li><strong>Equipo o dispositivo:</strong> Computador de escritorio, portátil o teléfono inteligente con conexión a Internet (compatible con Modo Ahorro de Datos en zonas rurales).</li>
+    <li><strong>Navegador recomendado:</strong> Google Chrome, Microsoft Edge o Mozilla Firefox actualizados.</li>
+    <li><strong>Cuenta activa:</strong> Correo electrónico válido para registro e inicio de sesión segura mediante token JWT.</li>
+  </ul>
+
+  <h2>4. Mapa de Menús y Segregación de Roles</h2>
+  <p>La barra lateral izquierda se adapta automáticamente al rol con el cual ingresó el usuario:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Opción del Menú</th>
+        <th>Rol Agricultor 👨‍🌾</th>
+        <th>Rol Comprador 🛒</th>
+        <th>Rol Estudiante 📚</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Inicio (Dashboard)</strong></td><td>Carrusel Ofertas, Actividad, Tips y Registro Inalterable SHA-256.</td><td>Carrusel Ofertas del Campo, Tips y resumen de ofertas enviadas.</td><td>Carrusel educativo, Tips del día y consulta general.</td></tr>
+      <tr><td><strong>Cultivos</strong></td><td><strong>Habilitado:</strong> Crear, editar, eliminar cultivos, lácteos, huevos y finca.</td><td><strong>Oculto / Bloqueado:</strong> No aplica para compradores.</td><td>Acceso de consulta según perfil formativo.</td></tr>
+      <tr><td><strong>Marketplace</strong></td><td>Ver catálogo, publicar combos y revisar competencia.</td><td>Filtrar productos, combos, ver precios y enviar ofertas.</td><td>Explorar productos agropecuarios y precios del mercado.</td></tr>
+      <tr><td><strong>Pagos</strong></td><td>Ver ingresos por ventas cobradas y movimientos protegidos.</td><td>Ver únicamente historial de compras pagadas y retenciones Escrow.</td><td>Consulta básica de movimientos.</td></tr>
+      <tr><td><strong>Comunidad</strong></td><td>Publicar consejos, alertas de clima/plagas, huerta y preguntas.</td><td>Participar en consejos, preguntas y lectura de voz.</td><td>Consultar y aportar conocimiento agrícola.</td></tr>
+      <tr><td><strong>Ajustes y Mi Perfil</strong></td><td>Incluye bloque de <strong>Datos de tu Finca</strong> (Depto. y Municipio) y tema visual.</td><td>Muestra solo correo, rol, foto y WhatsApp privado (sin bloque de finca).</td><td>Preferencias visuales, alto contraste y ahorro de datos.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Registro e Inicio de Sesión</h2>
+  <ol>
+    <li>Ingrese a la página principal y seleccione <strong>Registrarse</strong> (<code>registro.html</code>) si es usuario nuevo.</li>
+    <li>Complete nombre completo, correo electrónico, contraseña, documento y elija su rol (<em>Agricultor</em>, <em>Comprador</em> o <em>Estudiante</em>).</li>
+    <li>En <strong>Iniciar Sesión</strong> (<code>login.html</code>), digite su correo y contraseña y presione <strong>Ingresar</strong> para acceder a su panel personalizado.</li>
+  </ol>
+  <div class="shot-box" data-slot="man_1">
+    <div class="shot-title">Captura 1: Pantalla de Inicio de Sesión / Registro de AgroXpress</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_1')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_1')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Login AgroXpress">
+  </div>
+
+  <h2>6. Barra Superior, Saludo con Emoji y Notificaciones</h2>
+  <ul>
+    <li><strong>Saludo personalizable:</strong> En la esquina superior derecha aparece su nombre acompañado de un emoji y un <strong>botón circular con ícono de lápiz</strong> en la esquina inferior derecha del emoji; al hacer clic puede elegir el emoji agrícola de su preferencia.</li>
+    <li><strong>Campana de Notificaciones 🔔:</strong> Muestra un contador rojo con las ofertas pendientes. Al abrirla se despliegan las pestañas <em>Ofertas recibidas</em> (solo Agricultor), <em>Mis ofertas enviadas</em> y <em>Rechazadas</em>, junto con el chat directo del acuerdo.</li>
+  </ul>
+
+  <h2>7. Mi Perfil y Registro de Finca</h2>
+  <p>Al hacer clic sobre su nombre o avatar en la parte inferior de la barra lateral se abre el modal <strong>Mi Perfil</strong>:</p>
+  <ul>
+    <li><strong>Foto y WhatsApp privado:</strong> Permite cargar foto de perfil y registrar un número de WhatsApp comercial protegido (nunca visible públicamente).</li>
+    <li><strong>Ubicación de la finca (exclusivo Agricultor):</strong> Permite guardar <strong>Departamento</strong>, <strong>Municipio</strong>, nombre de finca y vereda. Estos datos se precargan automáticamente al publicar nuevos productos en el módulo de Cultivos. Si el usuario tiene rol <em>Comprador</em>, esta sección se oculta automáticamente.</li>
+  </ul>
+  <div class="shot-box" data-slot="man_2">
+    <div class="shot-title">Captura 2: Modal Mi Perfil con datos de Finca (Agricultor) o Vista Comprador</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_2')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_2')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Mi Perfil AgroXpress">
+  </div>
+
+  <h2>8. Módulo Inicio: Ofertas del Campo, Tips y Sellado SHA-256</h2>
+  <ul>
+    <li><strong>Carrusel Ofertas del Campo:</strong> Muestra en formato horizontal de hasta <strong>4 tarjetas por vista</strong> los combos y ofertas destacadas con flechas laterales y puntos de navegación sin desbordar la pantalla.</li>
+    <li><strong>Tips del día:</strong> Incluye un recordatorio prioritario para verificar que los datos personales (y de la finca en agricultores) estén actualizados en <em>Mi Perfil</em>.</li>
+    <li><strong>Registro de Ventas y Ganancias (Agricultor):</strong> Cada oferta aceptada queda sellada con fecha, valor total, código único y huella digital <strong>SHA-256</strong>. Al presionar <strong>Verificar integridad</strong>, el sistema audita en tiempo real que ningún valor haya sido alterado. En rol Comprador este bloque se reemplaza por sus ofertas enviadas.</li>
+  </ul>
+  <div class="shot-box" data-slot="man_3">
+    <div class="shot-title">Captura 3: Panel Inicio con Ofertas del Campo, Tips del día y Registro SHA-256</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_3')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_3')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Inicio AgroXpress">
+  </div>
+
+  <h2>9. Módulo Mis Cultivos (Rol Agricultor)</h2>
+  <p>Desde <strong>Cultivos</strong> (<code>cultivos.html</code>), el agricultor administra su inventario productivo y puede crear nuevas publicaciones presionando <strong>+ Nuevo cultivo</strong> (modal ampliado y alineado):</p>
+  <ol>
+    <li><strong>Categoría y productos especiales:</strong> Además de frutas, verduras y granos, soporta <strong>Lácteos / Líquidos</strong> (habilita unidad en <strong>Litro</strong>), <strong>Huevos</strong> (despliega selector con ícono de huevo y título <em>Categoría</em>: A, AA, AAA, Extra, Jumbo/Premium) y <strong>Productos artesanales del campo</strong> (pan, arepas, arequipe, dulces, mermeladas).</li>
+    <li><strong>Estado y fecha inteligente:</strong> Se incorpora el estado <strong>Recolectado</strong>. Cuando el producto es de tipo agrícola tradicional se muestran siembra y cosecha; cuando es recolección (leche, huevos o artesanal) el formulario muestra una <strong>única fecha de recolección/producción</strong> para evitar datos irrelevantes.</li>
+    <li><strong>Ubicación automática de la finca:</strong> Dentro de la tarjeta <em>Ubicación de tu finca</em> aparecen precargados en modo lectura el <strong>Departamento</strong> y <strong>Municipio</strong> guardados en <em>Mi Perfil</em>, junto a un <strong>botón con ícono de lápiz</strong> por si requiere editarlo puntualmente para otro predio. Si aún no ha registrado finca en su perfil, puede terminar la carga y luego guardar su finca en Mi Perfil.</li>
+  </ol>
+  <div class="shot-box" data-slot="man_4">
+    <div class="shot-title">Captura 4: Modal Nuevo Cultivo con Ubicación automática, Unidad Litro / Categoría Huevos</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_4')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_4')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Nuevo Cultivo">
+  </div>
+
+  <h2>10. Módulo Marketplace: Canastas, Mercado Grande y Ofertas</h2>
+  <p>En <strong>Marketplace</strong> (<code>marketplace.html</code>), los usuarios encuentran la garantía principal de compra directa y las siguientes herramientas:</p>
+  <ul>
+    <li><strong>Canasta Pequeña vs. Mercado Grande:</strong> Diferenciación clara de combos familiares (<em>Canasta</em> hasta 15 productos) y abastecimiento institucional/mayorista (<em>Mercado Grande</em> con límite de hasta <strong>50 productos</strong>), con medidas para líquidos/huevos (botella, litro, cubeta/categoría).</li>
+    <li><strong>Detalle desplegable:</strong> En cada tarjeta de combo, la línea <em>Incluye este combo</em> cuenta con una flecha desplegable para consultar la lista completa sin saturar la vista.</li>
+    <li><strong>Negociación directa:</strong> Al seleccionar <em>Hacer oferta</em>, el comprador propone precio y cantidad; el agricultor recibe notificación en la campanita para aceptar, contraofertar o conversar en el chat interno sin exponer su teléfono personal.</li>
+  </ul>
+  <div class="shot-box" data-slot="man_5">
+    <div class="shot-title">Captura 5: Marketplace con tarjetas de Productos, Canasta y Mercado Grande</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_5')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_5')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Marketplace AgroXpress">
+  </div>
+
+  <h2>11. Módulo Pagos Protegidos (Escrow)</h2>
+  <p>
+    El centro de <strong>Pagos</strong> (<code>pagos.html</code>) protege el dinero entre comprador y productor mediante retención en garantía hasta confirmar la entrega. Si ingresa un <strong>Agricultor</strong>, visualiza sus <em>Ventas cobradas</em> y totales ganados; si ingresa un <strong>Comprador</strong>, la pestaña y tarjeta de ingresos de ventas se ocultan automáticamente, dejando visible su historial de pagos y estados de entrega.
+  </p>
+  <div class="shot-box" data-slot="man_6">
+    <div class="shot-title">Captura 6: Centro de Pagos Protegidos (Escrow)</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_6')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_6')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Pagos AgroXpress">
+  </div>
+
+  <h2>12. Módulo Comunidad Agrícola y Lector de Voz</h2>
+  <p>En el <strong>Foro del Campo</strong> (<code>comunidad.html</code>) se comparten experiencias por categorías activas: <em>Consejos</em>, <em>Clima y Plagas</em> (con nivel de alerta y fotografía), <em>Huerta casera</em> y <em>Preguntas</em>.</p>
+  <ul>
+    <li><strong>Botón principal simplificado:</strong> Presione <strong>Publicar</strong> para crear un nuevo aporte.</li>
+    <li><strong>Barra de acciones compacta por iconos:</strong> Cada tarjeta muestra reacciones rápidas (<code>👍</code>, <code>❤️</code>, <code>👎</code>), contador de respuestas (<code>💬</code>, con los comentarios colapsados por defecto y límite de una respuesta por usuario para evitar duplicados), un único botón de lectura en voz alta (<code>🔊</code>) y, en publicaciones propias, edición (<code>✏️</code>) y borrado (<code>🗑️</code>).</li>
+  </ul>
+  <div class="shot-box" data-slot="man_7">
+    <div class="shot-title">Captura 7: Foro del Campo (Comunidad) con iconos compactos y botón único de voz</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_7')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_7')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Comunidad AgroXpress">
+  </div>
+
+  <h2>13. Módulo Ajustes: Apariencia y Ahorro de Datos</h2>
+  <p>En <strong>Ajustes</strong> (<code>ajustes.html</code>) cada usuario configura el <strong>Modo Claro</strong>, <strong>Modo Oscuro</strong>, <strong>Alto Contraste</strong> para lectura bajo luz solar directa en campo y el <strong>Modo Ahorro de Datos</strong> (oculta imágenes pesadas en comunidad y listados para optimizar planes móviles rurales).</p>
+  <div class="shot-box" data-slot="man_8">
+    <div class="shot-title">Captura 8: Módulo Ajustes (Tema visual y Modo Ahorro de Datos)</div>
+    <div class="shot-hint">Clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+    <div class="shot-controls"><button type="button" class="btn-mini" onclick="cargarArchivo('man_8')">Cargar</button><button type="button" class="btn-mini sec" onclick="quitarCaptura('man_8')">Quitar</button><input type="file" accept="image/*" style="display:none;"></div>
+    <img class="shot-preview" alt="Ajustes AgroXpress">
+  </div>
+
+  <h2>14. Preguntas Frecuentes y Soporte</h2>
+  <ul>
+    <li><strong>¿Por qué no veo el menú Cultivos?</strong> Porque su cuenta tiene rol <em>Comprador</em>; solo los perfiles de <em>Agricultor</em> pueden gestionar predios y cosechas.</li>
+    <li><strong>¿Qué hago si mi municipio cambió en un producto específico?</strong> Haga clic en el botón del lápiz dentro de <em>Ubicación de tu finca</em> en el modal de cultivo para modificarlo sin alterar su finca principal.</li>
+    <li><strong>¿Dónde consulto si una venta fue alterada?</strong> En <em>Inicio &rarr; Registro de Ventas y Ganancias</em> presione <strong>Verificar integridad</strong> para recalcular las huellas SHA-256.</li>
+  </ul>
+
+  <h2>15. Referencias Bibliográficas (APA 7)</h2>
+  <p class="apa-item">Congreso de la República de Colombia. (1999). <em>Ley 527 de 1999: Por medio de la cual se define y reglamenta el acceso y uso de los mensajes de datos y del comercio electrónico</em>.</p>
+  <p class="apa-item">Congreso de la República de Colombia. (2011). <em>Ley 1480 de 2011: Estatuto del Consumidor</em>.</p>
+  <p class="apa-item">Congreso de la República de Colombia. (2012). <em>Ley Estatutaria 1581 de 2012: Disposiciones generales para la protección de datos personales</em>.</p>
+  <p class="apa-item">Departamento Nacional de Planeación [DNP]. (2020). <em>Guía para la elaboración del manual de usuario de los sistemas de información</em>. https://colaboracion.dnp.gov.co/</p>
+</div>
+
+<script>
+(function () {
+  var KEY_PREFIX = 'agro_manual_v2';
+  var activeSlot = null;
+
+  document.querySelectorAll('[contenteditable="true"][data-field]').forEach(function (el) {
+    var fKey = KEY_PREFIX + '_field_' + el.getAttribute('data-field');
+    var saved = localStorage.getItem(fKey);
+    if (saved) el.textContent = saved;
+    el.addEventListener('input', function () {
+      localStorage.setItem(fKey, el.textContent);
+    });
+  });
+
+  document.querySelectorAll('.shot-box').forEach(function (box) {
+    var slotId = box.getAttribute('data-slot');
+    var sKey = KEY_PREFIX + '_shot_' + slotId;
+    var img = box.querySelector('.shot-preview');
+    var input = box.querySelector('input[type="file"]');
+
+    var savedImg = localStorage.getItem(sKey);
+    if (savedImg && img) {
+      img.src = savedImg;
+      img.classList.add('visible');
+    }
+
+    box.addEventListener('click', function () {
+      document.querySelectorAll('.shot-box').forEach(function (b) { b.classList.remove('active'); });
+      box.classList.add('active');
+      activeSlot = slotId;
+    });
+
+    if (input) {
+      input.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try { localStorage.setItem(sKey, ev.target.result); } catch (err) {}
+          img.src = ev.target.result;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  });
+
+  document.addEventListener('paste', function (e) {
+    if (!activeSlot) return;
+    var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        var blob = items[i].getAsFile();
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var box = document.querySelector('.shot-box[data-slot="' + activeSlot + '"]');
+          if (!box) return;
+          var img = box.querySelector('.shot-preview');
+          var sKey = KEY_PREFIX + '_shot_' + activeSlot;
+          try { localStorage.setItem(sKey, ev.target.result); } catch (err) {}
+          img.src = ev.target.result;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(blob);
+        break;
+      }
+    }
+  });
+
+  window.cargarArchivo = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    var input = box.querySelector('input[type="file"]');
+    if (input) input.click();
+  };
+
+  window.quitarCaptura = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    localStorage.removeItem(KEY_PREFIX + '_shot_' + slotId);
+    var img = box.querySelector('.shot-preview');
+    if (img) { img.src = ''; img.classList.remove('visible'); }
+  };
+
+  window.limpiarCapturas = function () {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf(KEY_PREFIX + '_shot_') === 0) localStorage.removeItem(k);
+    });
+    document.querySelectorAll('.shot-preview').forEach(function (img) {
+      img.src = ''; img.classList.remove('visible');
+    });
+  };
+})();
+</script>
+</body>
+</html>

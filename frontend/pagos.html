@@ -237,5 +237,19 @@
         inicializarPaginaPagos();
     </script>
 
+<!-- AGRO_PAGOS_ROL_START -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const u = (typeof obtenerUsuario === 'function') ? obtenerUsuario() : null;
+    if (!u || u.tipo !== 'comprador') return;
+
+    const tabVentas = document.getElementById('tabPageVentas');
+    if (tabVentas) tabVentas.style.display = 'none';
+
+    const cardCobrado = document.getElementById('statTotalCobrado')?.closest('.summary-card');
+    if (cardCobrado) cardCobrado.style.display = 'none';
+});
+</script>
+<!-- AGRO_PAGOS_ROL_END -->
 </body>
 </html>

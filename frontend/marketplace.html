@@ -81,11 +81,11 @@
                     <div class="market-hero-stats" style="margin-top:16px;">
                         <div class="market-stat-box">
                             <strong id="statCosechas">0</strong>
-                            <span>Cosechas activas</span>
+                            <span>Canastas y cosechas</span>
                         </div>
                         <div class="market-stat-box">
                             <strong id="statProductores">0</strong>
-                            <span>Productores</span>
+                            <span>Fincas vendiendo hoy</span>
                         </div>
                     </div>
                 </div>
@@ -94,7 +94,12 @@
                 </div>
             </section>
 
-            <!-- Mensaje amigable -->
+                        <!-- Aviso unico de trato directo seguro -->
+            <div class="market-trust-banner" role="note">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span><strong>Trato directo seguro &bull; Tel&eacute;fono privado:</strong> tu n&uacute;mero nunca se publica en el Marketplace; solo se comparte cuando aceptas una oferta.</span>
+            </div>
+<!-- Mensaje amigable -->
             <div id="marketplaceMessage" class="form-message"></div>
 
             <!-- Buscador y filtros sencillos -->
@@ -110,16 +115,23 @@
                         <i class="bi bi-search"></i>
                         <input type="text" id="searchMercado" placeholder="¿Qué buscas hoy? Ej: Tomate, Café, Papa, Combo..." aria-label="Buscar producto">
                     </div>
-                    <select id="filterCategoriaMercado" aria-label="Filtrar por categoría">
+                    <select id="filterCategoriaMercado" aria-label="Filtrar por categor&iacute;a">
                         <option value="">Todos los tipos</option>
-                        <option value="__COMBOS__">🧺 Combos y Canastas</option>
-                        <option value="__AGROFLASH__">⚡ Ofertas AgroFlash</option>
+                        <option value="__COMBOS__">&#129530;&#128230; Canastas y Mercados</option>
+                        <option value="__CANASTAS__">&#129530; Solo Canastas Peque&ntilde;as</option>
+                        <option value="__MERCADOS__">&#128230; Solo Mercados Grandes</option>
+                        <option value="__AGROFLASH__">&#9889; Ofertas del Campo</option>
                         <option value="Cereal">Cereal</option>
                         <option value="Granos">Granos</option>
                         <option value="Hortaliza">Hortaliza</option>
                         <option value="Fruta">Fruta</option>
-                        <option value="Tubérculo">Tubérculo</option>
+                        <option value="Tub&eacute;rculo">Tub&eacute;rculo</option>
                         <option value="Caficultura">Caficultura</option>
+                        <option value="Ca&ntilde;a y Panela">Ca&ntilde;a y Panela</option>
+                        <option value="L&aacute;cteos y Pecuarios">L&aacute;cteos y Pecuarios</option>
+                        <option value="Productos Artesanales">Productos Artesanales</option>
+                        <option value="Hierbas y Arom&aacute;ticas">Hierbas y Arom&aacute;ticas</option>
+                        <option value="Fibras y Agroindustria">Fibras y Agroindustria</option>
                     </select>
                     <input type="text" id="filterCiudadMercado" placeholder="Ciudad o departamento..." aria-label="Filtrar por ubicación" style="padding:10px 14px; border:2px solid var(--border-color); border-radius:var(--radius); font-size:0.95rem; min-width:200px;">
                     <button type="button" class="btn-clear-filters" id="btnLimpiarFiltros">
@@ -311,7 +323,7 @@
             document.getElementById('userName').textContent = nombre;
             document.getElementById('userAvatar').textContent = nombre.charAt(0).toUpperCase();
             document.getElementById('welcomeName').textContent = nombre;
-            const roles = { agricultor: '👨‍🌾 Agricultor', comprador: '🛒 Comprador', estudiante: '📚 Estudiante' };
+            const roles = { agricultor: '\uD83D\uDC68\u200D\uD83C\uDF3E Agricultor', comprador: '\uD83D\uDED2 Comprador', estudiante: '\uD83D\uDCDA Estudiante' };
             document.getElementById('userRole').textContent = roles[usuario.tipo] || 'Agricultor';
         }
 
@@ -358,13 +370,29 @@
 
         function iconoPorCategoria(cat) {
             if (cat === 'Caficultura') return iconoGranoCafeGrande;
-            const mapa = { Cereal: '🌾', Granos: '🫘', Hortaliza: '🥬', Fruta: '🍎', 'Tubérculo': '🥔' };
-            return mapa[cat] || '🌱';
+            if (cat === 'Ca\u00F1a y Panela') return '\uD83C\uDF8B';
+            if (cat === 'L\u00E1cteos y Pecuarios') return '\uD83E\uDD5B';
+            if (cat === 'Productos Artesanales') return '\uD83C\uDF6F';
+            if (cat === 'Hierbas y Arom\u00E1ticas') return '\uD83C\uDF3F';
+            if (cat === 'Fibras y Agroindustria') return '\uD83C\uDF31';
+            const mapa = {
+                Canasta: '\uD83E\uDDFA',
+                Cereal: '\uD83C\uDF3E',
+                Granos: '\uD83E\uDED8',
+                Hortaliza: '\uD83E\uDD6C',
+                Fruta: '\uD83C\uDF4E',
+                'Tub\u00E9rculo': '\uD83E\uDD54'
+            };
+            return mapa[cat] || '\uD83C\uDF31';
         }
 
         function textoBadgeCategoria(cat) {
             if (cat === 'Caficultura') return `${iconoGranoCafeChico} Caficultura`;
             return escaparHtml(cat);
+        }
+
+        function esProductoMercadoGrande(c) {
+            return Boolean(c && c.esCombo && (c.unidadMedida === 'bulto' || /mayorista|mercado/i.test(c.nombreProducto || '')));
         }
 
         function mostrarAvisoMercado(texto, tipo) {
@@ -438,7 +466,7 @@
                 grid.innerHTML = `
                     <div class="marketplace-empty">
                         <i class="bi bi-wifi-off" style="font-size:2rem; display:block; margin-bottom:8px;"></i>
-                        No pudimos cargar el Marketplace. Revisa que el servidor esté encendido.
+                        No pudimos cargar el Marketplace. Revisa que el servidor est\u00E9 encendido.
                     </div>`;
             }
         }
@@ -490,35 +518,43 @@
                 const precioNormal = Number(c.precioPorUnidad || 0);
                 const tieneRebaja = Boolean(c.enOferta && c.precioOferta && c.precioOferta < precioNormal);
                 const precioMostrado = (tieneRebaja ? Number(c.precioOferta) : precioNormal).toLocaleString('es-CO');
+                const esMercado = esProductoMercadoGrande(c);
+
                 const unidadRaw = c.unidadMedida === 'kg' ? 'kilo' : (c.unidadMedida || 'kilo');
                 const unidad = escaparHtml(unidadRaw);
                 const depto = c.ubicacion?.departamento || 'Sin especificar';
                 const muni = c.ubicacion?.municipio || '';
                 const lugar = escaparHtml(muni && muni !== 'Sin especificar' ? `${muni}, ${depto}` : depto);
                 const agricultor = escaparHtml(c.agricultorId?.nombre || 'Productor local');
-                const nombreFinca = c.agricultorId?.finca?.nombre ? ` • ${escaparHtml(c.agricultorId.finca.nombre)}` : '';
+                const nombreFinca = c.agricultorId?.finca?.nombre ? ` \u2022 ${escaparHtml(c.agricultorId.finca.nombre)}` : '';
                 const esPropia = miId && c.agricultorId?._id === miId;
                 const miOferta = !esPropia ? misOfertasPorCultivo[String(c._id)] : null;
 
                 const pocasUnidades = Number(c.cantidadDisponible) <= 10;
                 const badgeStock = pocasUnidades
-                    ? `<span class="product-stock-badge stock-low">🔥 Últimos ${c.cantidadDisponible} ${unidad}</span>`
-                    : `<span class="product-stock-badge stock-ok">✔ Disponible</span>`;
+                    ? `<span class="product-stock-badge stock-low">\uD83D\uDD25 \u00DAltimos ${c.cantidadDisponible} ${unidad}</span>`
+                    : `<span class="product-stock-badge stock-ok">\u2714 Disponible</span>`;
 
                 const imgHtml = c.imagenes?.[0]?.url
                     ? `<img src="${escaparHtml(c.imagenes[0].url)}" alt="${escaparHtml(c.nombreProducto)}">`
-                    : iconoPorCategoria(c.categoria);
+                    : (c.esCombo ? (esMercado ? '\uD83D\uDCE6' : '\uD83E\uDDFA') : iconoPorCategoria(c.categoria));
 
                 const itemsComboLimpios = Array.isArray(c.itemsCombo)
                     ? c.itemsCombo.map((i) => String(i || '').trim()).filter(Boolean)
                     : [];
 
                 const tags = [];
-                if (c.enOferta) tags.push(`<div class="product-flash-tag">⚡ AgroFlash</div>`);
-                if (c.esCombo) tags.push(`<div class="product-combo-tag">🧺 Combo del campo</div>`);
+                if (c.enOferta) tags.push(`<div class="product-flash-tag">&#127807; Cosecha de Hoy</div>`);
+                if (c.esCombo) {
+                    if (esMercado) {
+                        tags.push(`<div class="product-combo-tag product-mercado-tag">\uD83D\uDCE6 Mercado Mayorista</div>`);
+                    } else {
+                        tags.push(`<div class="product-combo-tag">\uD83E\uDDFA Canasta del campo</div>`);
+                    }
+                }
                 if (miOferta) {
                     if (miOferta.estado === 'aceptada') {
-                        const textoAceptada = miOferta.estadoPago === 'pagado' ? '💳 Oferta pagada' : '✅ Oferta aceptada';
+                        const textoAceptada = miOferta.estadoPago === 'pagado' ? '\uD83D\uDCB3 Oferta pagada' : '\u2705 Oferta aceptada';
                         tags.push(`<div class="product-oferta-chip aceptada"><i class="bi bi-check-circle-fill"></i> ${textoAceptada}</div>`);
                     } else if (miOferta.estado === 'rechazada') {
                         tags.push(`<div class="product-oferta-chip rechazada"><i class="bi bi-x-circle-fill"></i> Oferta rechazada</div>`);
@@ -528,6 +564,10 @@
                 }
                 const tagsHtml = tags.length ? `<div class="product-tags-row">${tags.join('')}</div>` : '';
 
+                const variedadHtml = c.variedad
+                    ? `<div class="product-variety-chip">\uD83E\uDD5A ${escaparHtml(c.variedad)}</div>`
+                    : '';
+
                 const descripcionTexto = String(c.observaciones || c.descripcion || '').trim();
                 const descripcionHtml = descripcionTexto
                     ? `<p class="product-card-desc">${escaparHtml(descripcionTexto)}</p>`
@@ -535,18 +575,21 @@
 
                 const comboBoxHtml = (c.esCombo && itemsComboLimpios.length > 0)
                     ? `
-                    <div class="product-combo-box">
-                        <div class="product-combo-label"><i class="bi bi-basket2-fill"></i> Incluye este combo:</div>
+                    <details class="product-combo-details">
+                        <summary class="product-combo-summary">
+                            <span><i class="bi bi-basket2-fill"></i> Incluye ${esMercado ? 'este mercado' : 'esta canasta'} (${itemsComboLimpios.length})</span>
+                            <i class="bi bi-chevron-down combo-chevron" aria-hidden="true"></i>
+                        </summary>
                         <div class="product-combo-pills">
-                            ${itemsComboLimpios.map((item) => `<span class="combo-item-pill">✓ ${escaparHtml(item)}</span>`).join('')}
+                            ${itemsComboLimpios.map((item) => `<span class="combo-item-pill">\u2713 ${escaparHtml(item)}</span>`).join('')}
                         </div>
-                    </div>`
+                    </details>`
                     : '';
 
                 let botonAccion = '';
                 if (esPropia) {
                     botonAccion = `<a href="cultivos.html" class="btn-own-crop">
-                            <i class="bi bi-flower1"></i> Tu cosecha • Gestionar
+                            <i class="bi bi-flower1"></i> Tu cosecha \u2022 Gestionar
                        </a>`;
                 } else if (miOferta) {
                     botonAccion = `<button type="button" class="btn-ver-mi-oferta ${escaparHtml(miOferta.estado)}" onclick="verDetalleMiOferta('${c._id}')">
@@ -559,17 +602,19 @@
                 }
 
                 const claseOfertada = miOferta ? `product-card-ofertada estado-${escaparHtml(miOferta.estado)}` : '';
+                const badgeCatTexto = c.esCombo ? (esMercado ? '\uD83D\uDCE6 Mercado' : '\uD83E\uDDFA Canasta') : textoBadgeCategoria(c.categoria);
 
                 return `
                 <article class="product-card ${claseOfertada}" id="card-${c._id}">
                     <div class="product-card-img">
                         ${imgHtml}
-                        <span class="product-cat-badge">${textoBadgeCategoria(c.categoria)}</span>
+                        <span class="product-cat-badge">${badgeCatTexto}</span>
                         ${badgeStock}
                     </div>
                     <div class="product-card-body">
                         ${tagsHtml}
                         <h3 class="product-card-title">${escaparHtml(c.nombreProducto)}</h3>
+                        ${variedadHtml}
                         <div class="product-card-price">
                             $${precioMostrado} COP <span>/ ${unidad}</span>
                             ${tieneRebaja ? `<span class="product-price-old">$${precioNormal.toLocaleString('es-CO')}</span>` : ''}
@@ -587,10 +632,7 @@
                                 <i class="bi bi-patch-check-fill"></i> ${agricultor}${nombreFinca}
                             </div>
                         </div>
-                        <div class="product-trust-note">
-                            <i class="bi bi-shield-lock-fill"></i> Trato directo seguro • Teléfono privado
-                        </div>
-                        <div style="margin-top:6px;">
+                        <div style="margin-top:8px;">
                             ${botonAccion}
                         </div>
                     </div>
@@ -600,7 +642,7 @@
             const restantes = lista.length - visibles.length;
             if (restantes > 0) {
                 paginacionBox.classList.remove('hidden');
-                btnVerMas.innerHTML = `<i class="bi bi-plus-circle"></i> Ver más cosechas (quedan ${restantes})`;
+                btnVerMas.innerHTML = `<i class="bi bi-plus-circle"></i> Ver m\u00E1s cosechas (quedan ${restantes})`;
             } else {
                 paginacionBox.classList.add('hidden');
             }
@@ -620,9 +662,9 @@
                 : '-';
 
             const estadoMapa = {
-                pendiente: { clase: 'badge-warning', texto: '⏳ Pendiente de respuesta del agricultor' },
-                aceptada: { clase: 'badge-success', texto: '✅ Oferta aceptada' },
-                rechazada: { clase: 'badge-danger', texto: '❌ Oferta rechazada' }
+                pendiente: { clase: 'badge-warning', texto: '\u23F3 Pendiente de respuesta del agricultor' },
+                aceptada: { clase: 'badge-success', texto: '\u2705 Oferta aceptada' },
+                rechazada: { clase: 'badge-danger', texto: '\u274C Oferta rechazada' }
             };
             const est = estadoMapa[o.estado] || estadoMapa.pendiente;
             const agricultorNombre = o.agricultorId?.nombre || producto?.agricultorId?.nombre || 'Productor local';
@@ -650,7 +692,7 @@
                         <strong>$${total.toLocaleString('es-CO')} COP</strong>
                     </div>
                     <div class="mi-oferta-dato">
-                        <span>Fecha de envío</span>
+                        <span>Fecha de env\u00EDo</span>
                         <strong>${escaparHtml(fechaTxt)}</strong>
                     </div>
                 </div>
@@ -663,7 +705,7 @@
                 ${o.estado === 'aceptada' ? `
                     <div class="mi-oferta-pago-estado">
                         <i class="bi bi-credit-card-2-front-fill"></i>
-                        <span>Estado del pago: <strong>${o.estadoPago === 'pagado' ? '✅ Pagado y verificado' : '💳 Pendiente por pagar'}</strong></span>
+                        <span>Estado del pago: <strong>${o.estadoPago === 'pagado' ? '\u2705 Pagado y verificado' : '\uD83D\uDCB3 Pendiente por pagar'}</strong></span>
                     </div>
                 ` : ''}
             `;
@@ -702,11 +744,15 @@
             filtradosActuales = productosMercado.filter((c) => {
                 const textoCombo = Array.isArray(c.itemsCombo) ? c.itemsCombo.join(' ') : '';
                 const textoDesc = c.observaciones || c.descripcion || '';
-                const matchTexto = !texto || `${c.nombreProducto || ''} ${textoCombo} ${textoDesc}`.toLowerCase().includes(texto);
+                const matchTexto = !texto || `${c.nombreProducto || ''} ${c.variedad || ''} ${textoCombo} ${textoDesc}`.toLowerCase().includes(texto);
 
                 let matchCat = true;
                 if (cat === '__COMBOS__') {
                     matchCat = Boolean(c.esCombo);
+                } else if (cat === '__CANASTAS__') {
+                    matchCat = Boolean(c.esCombo) && !esProductoMercadoGrande(c);
+                } else if (cat === '__MERCADOS__') {
+                    matchCat = esProductoMercadoGrande(c);
                 } else if (cat === '__AGROFLASH__') {
                     matchCat = Boolean(c.enOferta);
                 } else if (cat) {
@@ -736,11 +782,11 @@
                 ? producto.itemsCombo.map((i) => String(i || '').trim()).filter(Boolean)
                 : [];
             const extraCombo = (producto.esCombo && itemsComboLimpios.length > 0)
-                ? ` • Combo: ${itemsComboLimpios.join(', ')}`
+                ? ` \u2022 Incluye: ${itemsComboLimpios.join(', ')}`
                 : '';
 
             document.getElementById('ofertaProductoInfo').textContent =
-                `$${precio} COP / ${producto.unidadMedida || 'kilo'} • Disponible: ${producto.cantidadDisponible} ${producto.unidadMedida || 'kilo'}${extraCombo}`;
+                `$${precio} COP / ${producto.unidadMedida || 'kilo'} \u2022 Disponible: ${producto.cantidadDisponible} ${producto.unidadMedida || 'kilo'}${extraCombo}`;
 
             document.getElementById('ofertaCantidad').max = producto.cantidadDisponible;
             document.getElementById('ofertaCantidad').value = '';
@@ -791,11 +837,11 @@
                 if (!response.ok) throw new Error(data.mensaje || 'No se pudo enviar la oferta');
 
                 cerrarModalOferta();
-                mostrarAvisoMercado('✅ ¡Oferta enviada! Ya puedes ver tu oferta directamente en la tarjeta.', 'success');
+                mostrarAvisoMercado('\u2705 \u00A1Oferta enviada! Ya puedes ver tu oferta directamente en la tarjeta.', 'success');
                 await cargarMarketplace();
                 if (typeof cargarNotificaciones === 'function') cargarNotificaciones();
             } catch (error) {
-                mostrarAvisoMercado('❌ ' + error.message, 'error');
+                mostrarAvisoMercado('\u274C ' + error.message, 'error');
             } finally {
                 btnEnviarOferta.disabled = false;
                 btnEnviarOferta.textContent = 'Enviar oferta';

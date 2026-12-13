@@ -16,7 +16,7 @@ const PublicacionSchema = new mongoose.Schema({
     },
     categoria: {
         type: String,
-        enum: ['Consejo', 'Clima y Plagas', 'Pregunta'],
+        enum: ['Consejo', 'Clima y Plagas', 'Pregunta', 'Huerta casera', 'Trueque / Clasificados'],
         default: 'Consejo'
     },
     titulo: {
@@ -29,9 +29,19 @@ const PublicacionSchema = new mongoose.Schema({
         trim: true,
         default: ''
     },
+    nivelAlerta: { type: String, enum: ['', 'Leve', 'Cuidado', 'Urgente'], default: '' },
+    imagen: { type: String, default: '' },
     likes: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario'
+    }],
+    reacciones: [{
+        usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' },
+        tipo: {
+            type: String,
+            enum: ['me_gusta', 'me_encanta', 'no_me_gusta', 'no_entiendo'],
+            default: 'me_gusta'
+        }
     }],
     comentarios: [{
         autorId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' },

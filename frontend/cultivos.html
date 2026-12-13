@@ -69,7 +69,7 @@
             <div class="page-header-custom">
                 <div class="header-title">
                     <h1><i class="bi bi-tree-fill"></i> Mis Cultivos</h1>
-                    <p>Administra tus cultivos, arma Canastas / Combos y toca el ⚡ debajo de cada nombre para destacarlo en Zona Xpress</p>
+                    <p>Administra tus cultivos, arma Canastas / Combos y toca el ⚡ debajo de cada nombre para destacarlo en Ofertas del Campo</p>
                 </div>
                 <div class="page-actions">
                     <button class="btn-new-custom" id="btnNuevoCultivo">
@@ -96,11 +96,12 @@
                     </div>
                     <select id="filterEstado">
                         <option value="">Todos los estados</option>
-                        <option value="EN_OFERTA">⚡ AgroFlash (Zona Xpress)</option>
+                        <option value="EN_OFERTA">⚡ Ofertas del Campo (Cosechas de Hoy)</option>
                         <option value="ES_COMBO">🧺 Solo Canastas / Combos</option>
                         <option value="En crecimiento">En crecimiento</option>
                         <option value="En desarrollo">En desarrollo</option>
                         <option value="Requiere atención">Requiere atención</option>
+                        <option value="Listo para cosecha">Listo para cosecha</option>
                         <option value="Cosechado">Cosechado</option>
                         <option value="Vendido">Vendido</option>
                     </select>
@@ -112,7 +113,12 @@
                         <option value="Fruta">Fruta</option>
                         <option value="Tubérculo">Tubérculo</option>
                         <option value="Caficultura">Caficultura</option>
-                    </select>
+                        <option value="Caña y Panela">Caña y Panela</option>
+                        <option value="Lácteos y Pecuarios">Lácteos y Pecuarios</option>
+                        <option value="Hierbas y Aromáticas">Hierbas y Aromáticas</option>
+                                        <option value="Fibras y Agroindustria">Fibras y Agroindustria</option>
+                        <option value="Productos Artesanales">Productos Artesanales</option>
+</select>
                 </div>
 
                 <!-- Tabla responsive -->
@@ -153,11 +159,11 @@
 
                     <!-- LADO IZQUIERDO VERDE: CARGAR FOTO -->
                     <div class="crop-modal-left">
-                        <h3 style="font-size:1.15rem; font-weight:700;">📸 Foto de tu cosecha</h3>
+                        <h3 style="font-size:1.15rem; font-weight:700;">&#128248; Foto de tu cosecha</h3>
                         <div class="crop-photo-box">
                             <div class="crop-upload-placeholder" id="cropUploadPlaceholder">
                                 <i class="bi bi-image"></i>
-                                <span>Aquí se verá la foto de tu cultivo</span>
+                                <span>Aqu&iacute; se ver&aacute; la foto de tu cultivo</span>
                             </div>
                             <img id="cropPreview" alt="Vista previa" style="display:none; width:100%; height:100%; object-fit:cover; border-radius:12px;">
                         </div>
@@ -166,7 +172,7 @@
                         </label>
                         <input type="file" id="cropImagen" accept="image/*" class="hidden">
                         <p style="font-size:0.82rem; opacity:0.8; line-height:1.4;">
-                            Una foto clara y natural ayuda a que los compradores confíen y compren más rápido en el Marketplace.
+                            Una foto clara y natural ayuda a que los compradores conf&iacute;en y compren m&aacute;s r&aacute;pido en el Marketplace.
                         </p>
                     </div>
 
@@ -179,123 +185,203 @@
                         <div class="modal-body">
                             <input type="hidden" id="editId">
 
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                            <!-- SELECTOR SUPERIOR DE MODO (3 OPCIONES CLARAS) -->
+                            <div class="tipo-pub-box" id="tipoPublicacionBox">
+                                <span class="tipo-pub-title">&iquest;Qu&eacute; vas a publicar?</span>
+                                <div class="tipo-pub-grid" role="radiogroup" aria-label="Tipo de publicaci&oacute;n">
+                                    <label class="tipo-pub-card active" data-modo="individual">
+                                        <input type="radio" name="tipoPublicacionRadio" value="individual" checked>
+                                        <span class="tipo-pub-name">&#127806; Cultivo o Producto</span>
+                                        <span class="tipo-pub-sub">Fruta, leche, huevos, pan, ca&ntilde;a, algod&oacute;n...</span>
+                                    </label>
+                                    <label class="tipo-pub-card" data-modo="canasta">
+                                        <input type="radio" name="tipoPublicacionRadio" value="canasta">
+                                        <span class="tipo-pub-name">&#127806; Canasta Peque&ntilde;a</span>
+                                        <span class="tipo-pub-sub">Hasta 15 prod. (lb, kg, botellas...)</span>
+                                    </label>
+                                    <label class="tipo-pub-card" data-modo="mercado">
+                                        <input type="radio" name="tipoPublicacionRadio" value="mercado">
+                                        <span class="tipo-pub-name">&#127806; Mercado Grande</span>
+                                        <span class="tipo-pub-sub">Hasta 50 prod. (paquete mayorista)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- NOMBRE Y TIPO (SOLO PRODUCTO INDIVIDUAL) -->
+                            <div id="filaNombreTipo" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
                                 <div class="form-group">
-                                    <label>Nombre del cultivo o canasta <span class="required">*</span></label>
-                                    <input type="text" id="cropNombre" placeholder="Ej: Tomate, Canasta Familiar..." required>
+                                    <label for="cropNombre">Nombre del producto <span class="required">*</span></label>
+                                    <input type="text" id="cropNombre" placeholder="Ej: Leche fresca, Huevos, Arepas, Ca&ntilde;a..." required>
                                 </div>
                                 <div class="form-group">
-                                    <label>Tipo <span class="required">*</span></label>
+                                    <label for="cropCategoria">Categor&iacute;a <span class="required">*</span></label>
                                     <select id="cropCategoria" required>
                                         <option value="">Selecciona...</option>
                                         <option value="Cereal">Cereal</option>
                                         <option value="Granos">Granos</option>
                                         <option value="Hortaliza">Hortaliza</option>
                                         <option value="Fruta">Fruta</option>
-                                        <option value="Tubérculo">Tubérculo</option>
+                                        <option value="Tub&eacute;rculo">Tub&eacute;rculo</option>
                                         <option value="Caficultura">Caficultura</option>
+                                        <option value="Ca&ntilde;a y Panela">Ca&ntilde;a y Panela</option>
+                                        <option value="L&aacute;cteos y Pecuarios">L&aacute;cteos y Pecuarios (Leche, queso, huevos)</option>
+                                        <option value="Productos Artesanales">Productos Artesanales (Pan, arepas, arequipe, mermeladas)</option>
+                                        <option value="Hierbas y Arom&aacute;ticas">Hierbas y Arom&aacute;ticas</option>
+                                        <option value="Fibras y Agroindustria">Fibras y Agroindustria (Algod&oacute;n, fique...)</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <!-- Opción Canasta / Combo multiproducto -->
-                            <div class="combo-toggle-box">
-                                <label class="combo-check-label" for="cropEsCombo">
-                                    <input type="checkbox" id="cropEsCombo">
-                                    <span>🧺 Es una Canasta / Combo de varios productos</span>
-                                </label>
-                                <small class="combo-help-text">
-                                    Actívalo si vendes varios productos juntos en un solo paquete (ej: Papa + Tomate + Cilantro).
-                                </small>
-
-                                <div class="combo-items-box hidden" id="comboItemsBox">
-                                    <label for="comboItemInput" class="combo-items-label">
-                                        ¿Qué productos incluye esta canasta? (mínimo 2)
-                                    </label>
-                                    <div class="combo-input-row">
-                                        <input type="text" id="comboItemInput" maxlength="80" placeholder="Ej: 2 kg de Papa Criolla">
-                                        <button type="button" class="btn-add-combo-item" id="btnAddComboItem">
-                                            <i class="bi bi-plus-lg"></i> Agregar
-                                        </button>
-                                    </div>
-                                    <div class="combo-items-list" id="comboItemsList"></div>
-                                </div>
+                                                        <!-- CATEGORIA DE HUEVOS (SOLO SI ESCRIBE HUEVO) -->
+                            <div class="egg-grade-box hidden" id="grupoClasificacionHuevo">
+                                <label for="cropVariedadHuevo">&#129370; Categor&iacute;a</label>
+                                <select id="cropVariedadHuevo">
+                                    <option value="">Selecciona categor&iacute;a... (opcional)</option>
+                                    <option value="Huevo Tipo B">Tipo B</option>
+                                    <option value="Huevo Tipo A">Tipo A</option>
+                                    <option value="Huevo Tipo AA">Tipo AA</option>
+                                    <option value="Huevo Tipo AAA">Tipo AAA</option>
+                                    <option value="Huevo Extra / Jumbo">Extra / Jumbo</option>
+                                    <option value="Huevo Criollo / Gallina Feliz">Criollo / Gallina Feliz</option>
+                                </select>
                             </div>
 
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
-                                <div class="form-group">
-                                    <label for="cropCantidad">Cantidad disponible <span class="required">*</span></label>
+                            <!-- MODULO DE PRODUCTOS DEL COMBO (3 MINICAMPOS EN FILA) -->
+                            <div class="combo-items-box hidden" id="comboItemsBox" style="margin-bottom:14px;">
+                                <label for="comboItemQty" class="combo-items-label" id="comboItemsLabel">
+                                    &iquest;Qu&eacute; productos incluye esta canasta? (m&iacute;nimo 2, m&aacute;ximo 15)
+                                </label>
+                                <div class="combo-builder-grid">
+                                    <input type="number" id="comboItemQty" min="0.1" step="any" value="1" placeholder="Cant." aria-label="Cantidad del producto">
+                                    <select id="comboItemUnit" aria-label="Medida del producto">
+                                        <option value="libra">Libras</option>
+                                        <option value="kilo">Kilos</option>
+                                        <option value="gramo">Gramos</option>
+                                        <option value="litro">Litros</option>
+                                        <option value="botella">Botellas</option>
+                                        <option value="cubeta">Cubetas</option>
+                                        <option value="frasco">Frascos</option>
+                                        <option value="docena">Docenas</option>
+                                        <option value="paquete">Paquetes</option>
+                                        <option value="atado">Atados</option>
+                                        <option value="unidad">Unidades</option>
+                                        <option value="bulto">Bultos</option>
+                                    </select>
+                                    <input type="text" id="comboItemInput" maxlength="55" placeholder="Ej: Leche, Huevos AA, Tomate, Arequipe..." aria-label="Nombre del producto">
+                                    <button type="button" class="btn-add-combo-item" id="btnAddComboItem">
+                                        <i class="bi bi-plus-lg"></i> Agregar
+                                    </button>
+                                </div>
+                                <div class="combo-items-list" id="comboItemsList"></div>
+                            </div>
+
+                            <!-- FILA COMERCIAL UNIFICADA -->
+                            <div class="crop-comercial-grid" id="gridComercialCultivo">
+                                <div class="form-group order-qty" id="grupoCantidad">
+                                    <label id="labelCropCantidad" for="cropCantidad">Cantidad disponible <span class="required">*</span></label>
                                     <input type="number" id="cropCantidad" placeholder="0" min="0" required>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group order-estado" id="grupoEstado">
                                     <label for="cropEstado">Estado</label>
                                     <select id="cropEstado">
-                                        <option value="En crecimiento">En crecimiento</option>
+                                        <option value="En crecimiento" selected>En crecimiento</option>
                                         <option value="En desarrollo">En desarrollo</option>
-                                        <option value="Requiere atención">Requiere atención</option>
-                                        <option value="Cosechado">Cosechado</option>
+                                        <option value="Requiere atenci&oacute;n">Requiere atenci&oacute;n</option>
+                                        <option value="Listo para cosecha">Listo para cosecha</option>
+                                        <option value="Recolectado">Recolectado (Leche, huevos, miel...)</option>
+                                        <option value="Cosechado">Cosechado / Listo para entrega</option>
                                         <option value="Vendido">Vendido</option>
                                     </select>
                                 </div>
-                            </div>
-
-                            <!-- Precio por unidad seleccionada + Selector de unidad al lado -->
-                            <div class="crop-price-unit-grid">
-                                <div class="form-group">
-                                    <label for="cropPrecio">Precio por unidad seleccionada (COP) <span class="required">*</span></label>
+                                <div class="form-group order-precio" id="grupoPrecio">
+                                    <label id="labelCropPrecio" for="cropPrecio">Precio por unidad seleccionada (COP) <span class="required">*</span></label>
                                     <input type="number" id="cropPrecio" placeholder="0" min="0" required>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group order-unidad" id="grupoUnidad">
                                     <label for="cropUnidad">Unidad <span class="required">*</span></label>
                                     <select id="cropUnidad" required>
-                                        <option value="kilo">Kilo</option>
-                                        <option value="bulto">Bulto</option>
-                                        <option value="unidad">Unidad</option>
-                                        <option value="carga">Carga</option>
+                                        <option value="kilo" selected>Kilo</option>
                                         <option value="libra">Libra</option>
+                                        <option value="litro">Litro (L&iacute;quidos / Leche)</option>
+                                        <option value="botella">Botella</option>
+                                        <option value="cubeta">Cubeta (Huevos)</option>
+                                        <option value="frasco">Frasco (Mermelada / Arequipe)</option>
+                                        <option value="paquete">Paquete (Pan / Arepas)</option>
                                         <option value="docena">Docena</option>
+                                        <option value="unidad">Unidad</option>
+                                        <option value="bulto">Bulto</option>
+                                        <option value="carga">Carga</option>
                                         <option value="tonelada">Tonelada</option>
+                                        <option value="canastilla">Canastilla</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <!-- Cálculo automático en tiempo real -->
+                            <!-- CALCULO AUTOMATICO EN TIEMPO REAL -->
                             <div class="crop-valor-resumen" id="cropValorResumen" aria-live="polite">
                                 <div class="crop-valor-box">
                                     <span>Valor Unitario (<b id="cropUnidadLabel">Kilo</b>)</span>
                                     <strong id="cropValorUnitario">$0 COP</strong>
                                 </div>
                                 <div class="crop-valor-box total">
-                                    <span>Valor Total (<b id="cropCantidadLabel">0</b> × unitario)</span>
+                                    <span>Valor Total (<b id="cropCantidadLabel">0</b> &times; unitario)</span>
                                     <strong id="cropValorTotal">$0 COP</strong>
                                 </div>
                             </div>
 
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
-                                <div class="form-group">
-                                    <label>Fecha de siembra</label>
-                                    <input type="date" id="cropSiembra">
+                                                        <!-- FECHAS INTELIGENTES (2 PARA CULTIVO, 1 PARA RECOLECCION) -->
+                            <div id="filaFechasCultivo" style="margin-bottom:12px;">
+                                <div class="fecha-mode-row">
+                                    <span>&#128197; Tipo de fechas del producto:</span>
+                                    <select id="cropTipoFecha" aria-label="Tipo de fechas">
+                                        <option value="cultivo">Siembra y cosecha (2 fechas)</option>
+                                        <option value="recoleccion">Fecha de recolecci&oacute;n / elaboraci&oacute;n (1 fecha)</option>
+                                    </select>
                                 </div>
-                                <div class="form-group">
-                                    <label>Fecha de cosecha</label>
-                                    <input type="date" id="cropCosecha">
+                                <div class="fecha-grid-2" id="gridFechasCultivo">
+                                    <div class="form-group">
+                                        <label id="labelFechaInicio" for="cropSiembra">Fecha de siembra</label>
+                                        <input type="date" id="cropSiembra">
+                                    </div>
+                                    <div class="form-group" id="grupoFechaFin">
+                                        <label id="labelFechaFin" for="cropCosecha">Fecha de cosecha</label>
+                                        <input type="date" id="cropCosecha">
+                                    </div>
                                 </div>
                             </div>
 
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
-                                <div class="form-group">
-                                    <label>Departamento</label>
-                                    <input type="text" id="cropDepartamento" placeholder="Ej: Cundinamarca">
+                            <!-- UBICACION CON FINCA POR DEFECTO Y SOLO ICONO EDITAR -->
+                            <div class="finca-ubic-card" id="fincaUbicBar">
+                                <div class="finca-ubic-top">
+                                    <div>
+                                        <div class="finca-ubic-title">&#128205; Ubicaci&oacute;n de tu finca</div>
+                                        <div class="finca-ubic-sub" id="fincaUbicResumen">Cargando ubicaci&oacute;n desde tu perfil...</div>
+                                    </div>
+                                    <button type="button" class="btn-finca-edit-icon" id="btnEditarUbicFinca" title="Editar ubicaci&oacute;n" aria-label="Editar ubicaci&oacute;n">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </button>
                                 </div>
-                                <div class="form-group">
-                                    <label>Municipio</label>
-                                    <input type="text" id="cropMunicipio" placeholder="Ej: Silvania">
+                                <div class="finca-ubic-fields">
+                                    <div class="form-group">
+                                        <label for="cropDepartamento">Departamento</label>
+                                        <input type="text" id="cropDepartamento" placeholder="Ej: Boyac&aacute;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cropMunicipio">Municipio</label>
+                                        <input type="text" id="cropMunicipio" placeholder="Ej: Chiquinquir&aacute;">
+                                    </div>
+                                </div>
+                                <div class="finca-ubic-actions hidden" id="fincaSinPerfilAviso">
+                                    <span style="font-size:0.78rem; color:#92400E;">No tienes finca guardada en Mi Perfil. Puedes terminar este cultivo aqu&iacute; y luego registrarla.</span>
+                                    <button type="button" class="btn-ir-perfil-finca" id="btnIrMiPerfilFinca">
+                                        <i class="bi bi-person-badge-fill"></i> Ir a Mi Perfil
+                                    </button>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label>Observaciones / Descripción para el comprador</label>
-                                <textarea id="cropObservaciones" rows="2" placeholder="Ej: Abono orgánico, sin químicos, recién cosechado..."></textarea>
+                                <label>Observaciones / Descripci&oacute;n para el comprador</label>
+                                <textarea id="cropObservaciones" rows="2" placeholder="Ej: Abono org&aacute;nico, leche fresca del d&iacute;a, arequipe artesanal..."></textarea>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -309,12 +395,12 @@
         </div>
     </div>
 
-    <!-- ========== MODAL AGROFLASH / ZONA XPRESS ========== -->
+    <!-- ========== MODAL AGROFLASH / Ofertas del Campo ========== -->
     <div class="modal-overlay" id="modalOfertaCultivo">
         <div class="modal-content" style="max-width:500px;">
             <form id="formOfertaCultivo">
                 <div class="modal-header">
-                    <h2>⚡ AgroFlash • Zona Xpress</h2>
+                    <h2>⚡ AgroFlash • Ofertas del Campo</h2>
                     <button type="button" class="close-modal" id="closeOfertaModal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
                 </div>
                 <div class="modal-body">
@@ -350,7 +436,7 @@
                         <label for="ofertaPrecioInput">Precio AgroFlash por unidad en COP (opcional)</label>
                         <input type="number" id="ofertaPrecioInput" min="1" placeholder="Ej: 75000 (déjalo vacío si mantienes el precio)">
                         <small style="color:var(--text-muted); display:block; margin-top:4px;">
-                            Si pones un valor menor al precio normal, el valor unitario y total se actualizan automáticamente y aparecerá resaltado en Zona Xpress.
+                            Si pones un valor menor al precio normal, el valor unitario y total se actualizan automáticamente y aparecerá resaltado en Ofertas del Campo.
                         </small>
                     </div>
 
@@ -366,7 +452,7 @@
                 </div>
                 <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
                     <button type="button" class="btn-offer-off" id="btnQuitarOferta" style="display:none;">
-                        <i class="bi bi-x-circle"></i> Quitar de Zona Xpress
+                        <i class="bi bi-x-circle"></i> Quitar de Ofertas del Campo
                     </button>
                     <div style="display:flex; gap:8px; margin-left:auto;">
                         <button type="button" class="btn-cancel" id="cancelOfertaModal">Cancelar</button>
@@ -464,21 +550,21 @@
 
     <script src="js/auth.js"></script>
     <script>
-        // ============ VERIFICAR SESIÓN ============
+        // ============ VERIFICAR SESION ============
         verificarSesion();
 
         const usuario = obtenerUsuario();
         if (usuario) {
             document.getElementById('userName').textContent = usuario.nombre || 'Usuario';
             document.getElementById('userAvatar').textContent = (usuario.nombre || 'U')[0].toUpperCase();
-            document.getElementById('userRole').textContent = usuario.tipo === 'agricultor' ? '👨‍🌾 Agricultor' : '🛒 Comprador';
+            document.getElementById('userRole').textContent = usuario.tipo === 'agricultor' ? '\uD83D\uDC68\u200D\uD83C\uDF3E Agricultor' : '\uD83D\uDED2 Comprador';
             document.getElementById('welcomeName').textContent = usuario.nombre || 'Usuario';
         }
 
         inicializarSidebarYPerfil();
         inicializarNotificaciones();
 
-        // ============ CERRAR SESIÓN ============
+        // ============ CERRAR SESION ============
         document.getElementById('btnLogout')?.addEventListener('click', cerrarSesion);
 
         // ============ IR A DASHBOARD ============
@@ -504,33 +590,56 @@
         const saveBtn = document.getElementById('saveCropBtn');
 
         const editId = document.getElementById('editId');
+        const filaNombreTipo = document.getElementById('filaNombreTipo');
+        const filaFechasCultivo = document.getElementById('filaFechasCultivo');
         const cropNombre = document.getElementById('cropNombre');
         const cropCategoria = document.getElementById('cropCategoria');
+        const grupoClasificacionHuevo = document.getElementById('grupoClasificacionHuevo');
+        const cropVariedadHuevo = document.getElementById('cropVariedadHuevo');
+
         const cropCantidad = document.getElementById('cropCantidad');
         const cropPrecio = document.getElementById('cropPrecio');
         const cropUnidad = document.getElementById('cropUnidad');
+        const cropEstado = document.getElementById('cropEstado');
+        const grupoEstado = document.getElementById('grupoEstado');
+        const grupoUnidad = document.getElementById('grupoUnidad');
+        const labelCropCantidad = document.getElementById('labelCropCantidad');
+        const labelCropPrecio = document.getElementById('labelCropPrecio');
+
+        const cropTipoFecha = document.getElementById('cropTipoFecha');
+        const labelFechaInicio = document.getElementById('labelFechaInicio');
+        const labelFechaFin = document.getElementById('labelFechaFin');
+
         const cropValorUnitario = document.getElementById('cropValorUnitario');
         const cropValorTotal = document.getElementById('cropValorTotal');
         const cropUnidadLabel = document.getElementById('cropUnidadLabel');
         const cropCantidadLabel = document.getElementById('cropCantidadLabel');
-        const cropEstado = document.getElementById('cropEstado');
         const cropSiembra = document.getElementById('cropSiembra');
         const cropCosecha = document.getElementById('cropCosecha');
+
+        const fincaUbicBar = document.getElementById('fincaUbicBar');
+        const chkUsarMiFinca = document.getElementById('chkUsarMiFinca');
+        const fincaUbicHint = document.getElementById('fincaUbicHint');
         const cropDepartamento = document.getElementById('cropDepartamento');
         const cropMunicipio = document.getElementById('cropMunicipio');
+
         const cropImagen = document.getElementById('cropImagen');
         const cropPreview = document.getElementById('cropPreview');
         const cropPlaceholder = document.getElementById('cropUploadPlaceholder');
         const cropObservaciones = document.getElementById('cropObservaciones');
 
-        // DOM Canasta / Combo
-        const cropEsCombo = document.getElementById('cropEsCombo');
+        // DOM Selector 3 modos y 3 minicampos Canasta / Mercado
+        const tipoRadios = document.querySelectorAll('input[name="tipoPublicacionRadio"]');
+        const tipoCards = document.querySelectorAll('.tipo-pub-card');
         const comboItemsBox = document.getElementById('comboItemsBox');
+        const comboItemsLabel = document.getElementById('comboItemsLabel');
+        const comboItemQty = document.getElementById('comboItemQty');
+        const comboItemUnit = document.getElementById('comboItemUnit');
         const comboItemInput = document.getElementById('comboItemInput');
         const btnAddComboItem = document.getElementById('btnAddComboItem');
         const comboItemsList = document.getElementById('comboItemsList');
 
-        // DOM Modal AgroFlash / Zona Xpress
+        // DOM Modal AgroFlash / Ofertas del Campo
         const modalOferta = document.getElementById('modalOfertaCultivo');
         const closeOfertaModal = document.getElementById('closeOfertaModal');
         const cancelOfertaModal = document.getElementById('cancelOfertaModal');
@@ -565,7 +674,23 @@
             return '$' + Number(valor || 0).toLocaleString('es-CO') + ' COP';
         }
 
+        function obtenerModoPublicacion() {
+            const checked = document.querySelector('input[name="tipoPublicacionRadio"]:checked');
+            return checked ? checked.value : 'individual';
+        }
+
+        function establecerModoPublicacion(modo) {
+            const objetivo = (modo === 'canasta' || modo === 'mercado') ? modo : 'individual';
+            tipoRadios.forEach((r) => {
+                r.checked = (r.value === objetivo);
+            });
+            aplicarModoPublicacion();
+        }
+
         function nombreUnidadBonito(u) {
+            const modo = obtenerModoPublicacion();
+            if (modo === 'canasta') return 'Canasta Peque\u00F1a';
+            if (modo === 'mercado') return 'Mercado Mayorista (Bulto)';
             const mapa = {
                 kilo: 'Kilo',
                 kg: 'Kilo',
@@ -574,7 +699,13 @@
                 carga: 'Carga',
                 libra: 'Libra',
                 docena: 'Docena',
-                tonelada: 'Tonelada'
+                tonelada: 'Tonelada',
+                canastilla: 'Canastilla',
+                litro: 'Litro',
+                botella: 'Botella',
+                cubeta: 'Cubeta',
+                frasco: 'Frasco',
+                paquete: 'Paquete'
             };
             return mapa[u] || 'Kilo';
         }
@@ -588,6 +719,230 @@
             cropValorUnitario.textContent = formatearCOP(precioUnit);
             cropValorTotal.textContent = formatearCOP(total);
         }
+
+        // ============ FINCA POR DEFECTO ============
+        const gridFechasCultivo = document.getElementById('gridFechasCultivo');
+        const grupoFechaFin = document.getElementById('grupoFechaFin');
+        const fincaUbicTitulo = document.getElementById('fincaUbicTitulo');
+        const btnEditarUbicFinca = document.getElementById('btnEditarUbicFinca');
+        let editandoUbicManual = false;
+
+        function obtenerUbicacionFincaGuardada() {
+            const candidatas = [];
+            const claveExacta = 'agro_finca_' + (usuario?.email || 'usuario');
+            candidatas.push(claveExacta);
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith('agro_finca_') && !candidatas.includes(k)) {
+                    candidatas.push(k);
+                }
+            }
+
+            let d = {};
+            for (const k of candidatas) {
+                try {
+                    const obj = JSON.parse(localStorage.getItem(k) || '{}');
+                    if (obj && (obj.depto || obj.departamento || obj.muni || obj.municipio)) {
+                        d = obj;
+                        break;
+                    }
+                } catch {}
+            }
+
+            let depto = String(d.depto || d.departamento || usuario?.finca?.ubicacion?.departamento || '').trim();
+            let muni = String(d.muni || d.municipio || usuario?.finca?.ubicacion?.municipio || '').trim();
+
+            if (!depto && muni.includes(',')) {
+                const partes = muni.split(',').map((s) => s.trim()).filter(Boolean);
+                if (partes.length >= 2) {
+                    muni = partes[0];
+                    depto = partes[partes.length - 1];
+                }
+            }
+
+            if (!depto && !muni && Array.isArray(cultivos) && cultivos.length > 0) {
+                const ref = cultivos.find((c) => c.ubicacion && c.ubicacion.departamento && c.ubicacion.departamento !== 'Sin especificar');
+                if (ref) {
+                    depto = String(ref.ubicacion.departamento || '').trim();
+                    muni = String(ref.ubicacion.municipio || '').trim();
+                }
+            }
+
+            return { departamento: depto, municipio: muni, nombre: d.nombre || d.finca || '' };
+        }
+
+        function actualizarEstadoInputsUbicacion() {
+            const finca = obtenerUbicacionFincaGuardada();
+            const tieneFinca = Boolean(finca.departamento || finca.municipio);
+
+            if (!tieneFinca || editandoUbicManual) {
+                cropDepartamento.readOnly = false;
+                cropMunicipio.readOnly = false;
+                cropDepartamento.classList.remove('ubic-readonly');
+                cropMunicipio.classList.remove('ubic-readonly');
+
+                if (btnEditarUbicFinca) {
+                    btnEditarUbicFinca.classList.toggle('hidden', !tieneFinca);
+                    btnEditarUbicFinca.innerHTML = '<i class="bi bi-arrow-counterclockwise"></i>';
+                    btnEditarUbicFinca.title = 'Volver a usar mi finca';
+                    btnEditarUbicFinca.setAttribute('aria-label', 'Volver a usar mi finca');
+                }
+                if (fincaUbicTitulo) {
+                    fincaUbicTitulo.textContent = tieneFinca ? 'Editando ubicaci\u00F3n manual' : 'Ubicaci\u00F3n de la publicaci\u00F3n';
+                }
+                if (fincaUbicHint) {
+                    fincaUbicHint.textContent = tieneFinca
+                        ? 'Escribe el lugar o toca la flecha para volver a tu finca'
+                        : 'Al guardar, se recordar\u00E1 esta ubicaci\u00F3n por defecto';
+                }
+            } else {
+                cropDepartamento.value = finca.departamento || '';
+                cropMunicipio.value = finca.municipio || '';
+                cropDepartamento.readOnly = true;
+                cropMunicipio.readOnly = true;
+                cropDepartamento.classList.add('ubic-readonly');
+                cropMunicipio.classList.add('ubic-readonly');
+
+                if (btnEditarUbicFinca) {
+                    btnEditarUbicFinca.classList.remove('hidden');
+                    btnEditarUbicFinca.innerHTML = '<i class="bi bi-pencil-fill"></i>';
+                    btnEditarUbicFinca.title = 'Editar ubicaci\u00F3n';
+                    btnEditarUbicFinca.setAttribute('aria-label', 'Editar ubicaci\u00F3n');
+                }
+                if (fincaUbicTitulo) {
+                    fincaUbicTitulo.textContent = finca.nombre ? `Finca: ${finca.nombre}` : 'Ubicaci\u00F3n de tu finca';
+                }
+                if (fincaUbicHint) {
+                    const resumen = [finca.municipio, finca.departamento].filter(Boolean).join(', ');
+                    fincaUbicHint.textContent = `${resumen} (por defecto)`;
+                }
+            }
+        }
+
+        function aplicarUbicacionFincaPorDefecto(forzar = true) {
+            if (forzar) editandoUbicManual = false;
+            actualizarEstadoInputsUbicacion();
+        }
+
+        btnEditarUbicFinca?.addEventListener('click', () => {
+            editandoUbicManual = !editandoUbicManual;
+            actualizarEstadoInputsUbicacion();
+            if (editandoUbicManual) {
+                cropDepartamento.focus();
+            }
+        });
+
+        // ============ HUEVOS Y FECHAS INTELIGENTES ============
+        function actualizarEtiquetasFechas() {
+            const tipo = cropTipoFecha ? cropTipoFecha.value : 'cultivo';
+            if (tipo === 'recoleccion') {
+                if (labelFechaInicio) labelFechaInicio.textContent = 'Fecha de recolecci\u00F3n / elaboraci\u00F3n';
+                if (grupoFechaFin) grupoFechaFin.classList.add('hidden');
+                if (gridFechasCultivo) gridFechasCultivo.classList.add('solo-una');
+                if (cropCosecha) cropCosecha.value = '';
+            } else {
+                if (labelFechaInicio) labelFechaInicio.textContent = 'Fecha de siembra';
+                if (labelFechaFin) labelFechaFin.textContent = 'Fecha de cosecha';
+                if (grupoFechaFin) grupoFechaFin.classList.remove('hidden');
+                if (gridFechasCultivo) gridFechasCultivo.classList.remove('solo-una');
+            }
+        }
+
+        function detectarContextoProducto() {
+            const modo = obtenerModoPublicacion();
+            if (modo !== 'individual') {
+                if (grupoClasificacionHuevo) grupoClasificacionHuevo.classList.add('hidden');
+                return;
+            }
+
+            const cat = cropCategoria ? cropCategoria.value : '';
+            const nom = (cropNombre ? cropNombre.value : '').toLowerCase();
+            const est = cropEstado ? cropEstado.value : '';
+
+            // Solo mostrar categoria de huevo si el usuario escribe "huevo"
+            const esHuevo = /huevo/.test(nom);
+            if (grupoClasificacionHuevo) {
+                grupoClasificacionHuevo.classList.toggle('hidden', !esHuevo);
+            }
+
+            const esRecoleccion =
+                cat === 'L\u00E1cteos y Pecuarios' ||
+                cat === 'Productos Artesanales' ||
+                est === 'Recolectado' ||
+                /(leche|queso|yogur|kumis|huevo|pan|arepa|arequipe|mermelada|dulce|miel|mantequilla)/.test(nom);
+
+            if (cropTipoFecha) {
+                cropTipoFecha.value = esRecoleccion ? 'recoleccion' : 'cultivo';
+                actualizarEtiquetasFechas();
+            }
+
+            if (!editandoId && /(leche|jugo|yogur)/.test(nom) && cropUnidad && cropUnidad.value === 'kilo') {
+                cropUnidad.value = 'litro';
+                actualizarResumenPrecioCultivo();
+            } else if (!editandoId && esHuevo && cropUnidad && cropUnidad.value === 'kilo') {
+                cropUnidad.value = 'cubeta';
+                actualizarResumenPrecioCultivo();
+            }
+        }
+
+        cropCategoria?.addEventListener('change', detectarContextoProducto);
+        cropNombre?.addEventListener('input', detectarContextoProducto);
+        cropEstado?.addEventListener('change', detectarContextoProducto);
+        cropTipoFecha?.addEventListener('change', actualizarEtiquetasFechas);
+
+        function aplicarModoPublicacion() {
+            const modo = obtenerModoPublicacion();
+            const esCombo = (modo === 'canasta' || modo === 'mercado');
+
+            tipoCards.forEach((card) => {
+                card.classList.toggle('active', card.dataset.modo === modo);
+            });
+
+            if (filaNombreTipo) filaNombreTipo.classList.toggle('hidden', esCombo);
+            if (grupoClasificacionHuevo && esCombo) grupoClasificacionHuevo.classList.add('hidden');
+            if (comboItemsBox) comboItemsBox.classList.toggle('hidden', !esCombo);
+            if (grupoEstado) grupoEstado.classList.toggle('hidden', esCombo);
+            if (grupoUnidad) grupoUnidad.classList.toggle('hidden', esCombo);
+            if (filaFechasCultivo) filaFechasCultivo.classList.toggle('hidden', esCombo);
+
+            if (cropNombre) cropNombre.required = !esCombo;
+            if (cropCategoria) cropCategoria.required = !esCombo;
+
+            if (modo === 'canasta') {
+                cropUnidad.value = 'canastilla';
+                cropEstado.value = 'Cosechado';
+                if (comboItemsLabel) comboItemsLabel.textContent = '\u00BFQu\u00E9 productos incluye esta canasta? (m\u00EDnimo 2, m\u00E1ximo 15)';
+                labelCropCantidad.innerHTML = 'Cantidad de combos disponibles <span class="required">*</span>';
+                labelCropPrecio.innerHTML = 'Precio por cada combo (COP) <span class="required">*</span>';
+                saveBtn.textContent = editandoId ? 'Actualizar Canasta' : 'Guardar Canasta';
+                if (comboItemUnit && comboItems.length === 0) comboItemUnit.value = 'libra';
+            } else if (modo === 'mercado') {
+                cropUnidad.value = 'bulto';
+                cropEstado.value = 'Cosechado';
+                if (comboItemsLabel) comboItemsLabel.textContent = '\u00BFQu\u00E9 productos incluye este mercado grande? (m\u00EDnimo 2, m\u00E1ximo 50)';
+                labelCropCantidad.innerHTML = 'Cantidad de mercados disponibles <span class="required">*</span>';
+                labelCropPrecio.innerHTML = 'Precio por cada mercado (COP) <span class="required">*</span>';
+                saveBtn.textContent = editandoId ? 'Actualizar Mercado' : 'Guardar Mercado';
+                if (comboItemUnit && comboItems.length === 0) comboItemUnit.value = 'bulto';
+            } else {
+                labelCropCantidad.innerHTML = 'Cantidad disponible <span class="required">*</span>';
+                labelCropPrecio.innerHTML = 'Precio por unidad seleccionada (COP) <span class="required">*</span>';
+                saveBtn.textContent = editandoId ? 'Actualizar cultivo' : 'Guardar cultivo';
+                detectarContextoProducto();
+            }
+
+            actualizarResumenPrecioCultivo();
+        }
+
+        tipoRadios.forEach((radio) => {
+            radio.addEventListener('change', () => {
+                aplicarModoPublicacion();
+                const modo = obtenerModoPublicacion();
+                if ((modo === 'canasta' || modo === 'mercado') && comboItemInput) {
+                    comboItemInput.focus();
+                }
+            });
+        });
 
         cropCantidad.addEventListener('input', actualizarResumenPrecioCultivo);
         cropPrecio.addEventListener('input', actualizarResumenPrecioCultivo);
@@ -633,17 +988,36 @@
             });
         }
 
-        // ============ LÓGICA DE CANASTA / COMBO ============
+        // ============ LOGICA DE CANASTA / MERCADO ============
+        function formatearMedidaCombo(qty, unit) {
+            const singular = (qty === 1);
+            const etiquetas = {
+                libra: singular ? 'Libra' : 'Libras',
+                kilo: singular ? 'Kilo' : 'Kilos',
+                gramo: singular ? 'Gramo' : 'Gramos',
+                litro: singular ? 'Litro' : 'Litros',
+                botella: singular ? 'Botella' : 'Botellas',
+                cubeta: singular ? 'Cubeta' : 'Cubetas',
+                frasco: singular ? 'Frasco' : 'Frascos',
+                docena: singular ? 'Docena' : 'Docenas',
+                paquete: singular ? 'Paquete' : 'Paquetes',
+                atado: singular ? 'Atado' : 'Atados',
+                unidad: singular ? 'Unidad' : 'Unidades',
+                bulto: singular ? 'Bulto' : 'Bultos'
+            };
+            return etiquetas[unit] || (singular ? 'Unidad' : 'Unidades');
+        }
+
         function renderizarComboItems() {
             if (comboItems.length === 0) {
-                comboItemsList.innerHTML = '<span class="combo-empty-hint">Aún no has agregado productos a la canasta.</span>';
+                comboItemsList.innerHTML = '<span class="combo-empty-hint">A\u00FAn no has agregado productos a este paquete.</span>';
                 return;
             }
 
             comboItemsList.innerHTML = comboItems.map((item, idx) => `
                 <span class="combo-item-pill">
                     <span>${escapeHtml(item)}</span>
-                    <button type="button" class="combo-remove-btn" data-index="${idx}" aria-label="Quitar producto">×</button>
+                    <button type="button" class="combo-remove-btn" data-index="${idx}" aria-label="Quitar producto">\u00D7</button>
                 </span>
             `).join('');
 
@@ -657,34 +1031,49 @@
         }
 
         function agregarItemCombo() {
-            const texto = comboItemInput.value.trim();
-            if (!texto) return;
+            const modo = obtenerModoPublicacion();
+            const limiteMax = (modo === 'mercado') ? 50 : 15;
+            const cant = Number(comboItemQty ? comboItemQty.value : 0);
+            const unidad = comboItemUnit ? comboItemUnit.value : 'libra';
+            const nombre = comboItemInput ? comboItemInput.value.trim() : '';
 
-            if (comboItems.length >= 8) {
-                alert('Puedes agregar máximo 8 productos por canasta para que se vea clara.');
+            if (!cant || cant <= 0) {
+                alert('Escribe una cantidad v\u00E1lida (ej: 1, 2 o 500).');
+                if (comboItemQty) comboItemQty.focus();
                 return;
             }
 
-            comboItems.push(texto.slice(0, 80));
-            comboItemInput.value = '';
-            renderizarComboItems();
-            comboItemInput.focus();
-        }
-
-        cropEsCombo.addEventListener('change', () => {
-            comboItemsBox.classList.toggle('hidden', !cropEsCombo.checked);
-            if (cropEsCombo.checked) {
-                comboItemInput.focus();
+            if (!nombre) {
+                alert('Escribe el nombre del producto (ej: Leche, Huevos AA, Tomate).');
+                if (comboItemInput) comboItemInput.focus();
+                return;
             }
-        });
+
+            if (comboItems.length >= limiteMax) {
+                alert(`Puedes agregar m\u00E1ximo ${limiteMax} productos en ${modo === 'mercado' ? 'un Mercado Grande.' : 'una Canasta Peque\u00F1a.'}`);
+                return;
+            }
+
+            const medidaTxt = formatearMedidaCombo(cant, unidad);
+            const textoFinal = `${cant} ${medidaTxt} de ${nombre}`.slice(0, 80);
+
+            comboItems.push(textoFinal);
+            if (comboItemInput) comboItemInput.value = '';
+            if (comboItemQty) comboItemQty.value = '1';
+            renderizarComboItems();
+            if (comboItemInput) comboItemInput.focus();
+        }
 
         btnAddComboItem.addEventListener('click', agregarItemCombo);
 
-        comboItemInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                agregarItemCombo();
-            }
+        [comboItemQty, comboItemInput].forEach((el) => {
+            if (!el) return;
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    agregarItemCombo();
+                }
+            });
         });
 
         async function cargarCultivos() {
@@ -702,7 +1091,6 @@
                 }
 
                 const rawCultivos = await response.json();
-                // Filtro defensivo: nunca mostrar cultivos eliminados (soft delete)
                 cultivos = (Array.isArray(rawCultivos) ? rawCultivos : []).filter(
                     (c) => !c.eliminado && c.activo !== false && c.estado !== 'Eliminado'
                 );
@@ -710,7 +1098,7 @@
 
                 if (typeof marcarSeccionComoVista === 'function') {
                     const pendientesIds = cultivos
-                        .filter((c) => c.estado === 'Requiere atención' || (Number(c.cantidadDisponible) <= 0 && c.estado !== 'Vendido'))
+                        .filter((c) => c.estado === 'Requiere atenci\u00F3n' || (Number(c.cantidadDisponible) <= 0 && c.estado !== 'Vendido'))
                         .map((c) => String(c._id));
                     marcarSeccionComoVista('cultivos', pendientesIds);
                 }
@@ -736,20 +1124,28 @@
             lista.forEach(c => {
                 const badgeClass = c.estado === 'En crecimiento' ? 'badge-success' :
                                   c.estado === 'En desarrollo' ? 'badge-warning' :
-                                  c.estado === 'Requiere atención' ? 'badge-danger' : 'badge-info';
+                                  c.estado === 'Requiere atenci\u00F3n' ? 'badge-danger' :
+                                  (c.estado === 'Listo para cosecha' || c.estado === 'Recolectado') ? 'badge-warning' : 'badge-info';
 
-                const icono = c.categoria === 'Cereal' ? '🌾' :
-                              c.categoria === 'Granos' ? '🫘' :
-                              c.categoria === 'Hortaliza' ? '🥬' :
-                              c.categoria === 'Fruta' ? '🍎' :
-                              c.categoria === 'Caficultura' ? iconoGranoCafe : '🥔';
+                const icono = c.categoria === 'Cereal' ? '\uD83C\uDF3E' :
+                              c.categoria === 'Granos' ? '\uD83E\uDED8' :
+                              c.categoria === 'Hortaliza' ? '\uD83E\uDD6C' :
+                              c.categoria === 'Fruta' ? '\uD83C\uDF4E' :
+                              c.categoria === 'Ca\u00F1a y Panela' ? '\uD83C\uDF8B' :
+                              c.categoria === 'L\u00E1cteos y Pecuarios' ? '\uD83E\uDD5B' :
+                              c.categoria === 'Productos Artesanales' ? '\uD83C\uDF6F' :
+                              c.categoria === 'Hierbas y Arom\u00E1ticas' ? '\uD83C\uDF3F' :
+                              c.categoria === 'Fibras y Agroindustria' ? '\uD83C\uDF31' :
+                              c.categoria === 'Canasta' ? (c.unidadMedida === 'bulto' ? '\uD83D\uDCE6' : '\uD83E\uDDFA') :
+                              c.categoria === 'Caficultura' ? iconoGranoCafe : '\uD83E\uDD54';
 
                 const unidadMostrar = c.unidadMedida === 'kg' ? 'kilo' : (c.unidadMedida || 'kilo');
                 const disponible = c.disponibleVenta !== false;
                 const agotado = c.cantidadDisponible <= 0 || c.estado === 'Vendido';
 
+                const esMayorista = c.esCombo && (c.unidadMedida === 'bulto' || /mayorista|mercado/i.test(c.nombreProducto || ''));
                 const comboChip = c.esCombo
-                    ? `<div class="combo-chip">🧺 Combo (${(c.itemsCombo || []).length} prod.)</div>`
+                    ? `<div class="combo-chip">${esMayorista ? '\uD83D\uDCE6 Mercado' : '\uD83E\uDDFA Canasta'} (${(c.itemsCombo || []).length} prod.)</div>`
                     : '';
 
                 const rayoDebajoNombre = !agotado
@@ -757,9 +1153,9 @@
                             type="button"
                             class="crop-flash-btn ${c.enOferta ? 'active' : ''}"
                             data-id="${c._id}"
-                            title="${c.enOferta ? 'AgroFlash activo en Zona Xpress (clic para editar o quitar)' : 'Activar ⚡ AgroFlash en Zona Xpress'}"
+                            title="${c.enOferta ? 'AgroFlash activo en Ofertas del Campo (clic para editar o quitar)' : 'Activar \u26A1 AgroFlash en Ofertas del Campo'}"
                             aria-label="${c.enOferta ? 'Gestionar AgroFlash' : 'Activar AgroFlash'}"
-                       >⚡</button>`
+                       >\u26A1</button>`
                     : '';
 
                 html += `
@@ -841,7 +1237,7 @@
                 await cargarCultivos();
 
             } catch (error) {
-                alert('❌ ' + error.message);
+                alert('\u274C ' + error.message);
             }
         }
 
@@ -853,7 +1249,7 @@
             const filtrados = cultivos.filter(c => {
                 if (c.eliminado || c.activo === false || c.estado === 'Eliminado') return false;
                 const itemsTexto = Array.isArray(c.itemsCombo) ? c.itemsCombo.join(' ').toLowerCase() : '';
-                const matchSearch = (c.nombreProducto || '').toLowerCase().includes(search) || itemsTexto.includes(search);
+                const matchSearch = (c.nombreProducto || '').toLowerCase().includes(search) || (c.variedad || '').toLowerCase().includes(search) || itemsTexto.includes(search);
                 const matchEstado = !estado || (
                     estado === 'EN_OFERTA' ? Boolean(c.enOferta) :
                     estado === 'ES_COMBO' ? Boolean(c.esCombo) :
@@ -867,7 +1263,7 @@
             document.getElementById('cantidadRegistros').textContent = filtrados.length;
         }
 
-        // ============ MODAL AGROFLASH / ZONA XPRESS ============
+        // ============ MODAL AGROFLASH / Ofertas del Campo ============
         function mostrarErrorOferta(msg) {
             if (msg) {
                 ofertaErrorMsg.textContent = msg;
@@ -911,7 +1307,7 @@
             actualizarCalculoAgroFlash();
 
             btnQuitarOferta.style.display = cultivo.enOferta ? 'inline-flex' : 'none';
-            btnGuardarOferta.textContent = cultivo.enOferta ? '⚡ Actualizar AgroFlash' : '⚡ Activar AgroFlash';
+            btnGuardarOferta.textContent = cultivo.enOferta ? '\u26A1 Actualizar AgroFlash' : '\u26A1 Activar AgroFlash';
 
             modalOferta.classList.add('open');
         }
@@ -978,7 +1374,7 @@
                 cerrarModalOferta();
                 await cargarCultivos();
             } catch (error) {
-                mostrarErrorOferta('❌ ' + error.message);
+                mostrarErrorOferta('\u274C ' + error.message);
             } finally {
                 btnGuardarOferta.disabled = false;
             }
@@ -998,13 +1394,13 @@
 
                 const data = await response.json();
                 if (!response.ok) {
-                    throw new Error(data.mensaje || 'No se pudo quitar de Zona Xpress');
+                    throw new Error(data.mensaje || 'No se pudo quitar de Ofertas del Campo');
                 }
 
                 cerrarModalOferta();
                 await cargarCultivos();
             } catch (error) {
-                mostrarErrorOferta('❌ ' + error.message);
+                mostrarErrorOferta('\u274C ' + error.message);
             } finally {
                 btnQuitarOferta.disabled = false;
             }
@@ -1013,13 +1409,22 @@
         // ============ MODAL CULTIVO ============
         function abrirModal(cultivo = null) {
             editandoId = cultivo?._id || null;
-            modalTitulo.textContent = cultivo ? 'Editar cultivo' : 'Nuevo cultivo';
-            saveBtn.textContent = cultivo ? 'Actualizar cultivo' : 'Guardar cultivo';
+            modalTitulo.textContent = cultivo ? 'Editar publicaci\u00F3n' : 'Nuevo cultivo o producto';
 
             if (cultivo) {
                 editId.value = cultivo._id;
+                comboItems = Array.isArray(cultivo.itemsCombo) ? [...cultivo.itemsCombo] : [];
+
+                let modoDetectado = 'individual';
+                if (cultivo.esCombo) {
+                    const esMercado = cultivo.unidadMedida === 'bulto' || /mayorista|mercado/i.test(cultivo.nombreProducto || '');
+                    modoDetectado = esMercado ? 'mercado' : 'canasta';
+                }
+                establecerModoPublicacion(modoDetectado);
+
                 cropNombre.value = cultivo.nombreProducto || '';
                 cropCategoria.value = cultivo.categoria || '';
+                if (cropVariedadHuevo) cropVariedadHuevo.value = cultivo.variedad || '';
                 cropCantidad.value = cultivo.cantidadDisponible || '';
                 cropPrecio.value = cultivo.precioPorUnidad || '';
                 cropUnidad.value = cultivo.unidadMedida === 'kg' ? 'kilo' : (cultivo.unidadMedida || 'kilo');
@@ -1031,25 +1436,29 @@
                 cropObservaciones.value = cultivo.observaciones || '';
                 imagenSeleccionada = cultivo.imagenes?.[0]?.url || null;
                 mostrarVistaPrevia(imagenSeleccionada);
-
-                cropEsCombo.checked = Boolean(cultivo.esCombo);
-                comboItems = Array.isArray(cultivo.itemsCombo) ? [...cultivo.itemsCombo] : [];
-                comboItemsBox.classList.toggle('hidden', !cropEsCombo.checked);
+                editandoUbicManual = true; actualizarEstadoInputsUbicacion();
+                detectarContextoProducto();
                 renderizarComboItems();
             } else {
                 form.reset();
                 editId.value = '';
+                comboItems = [];
                 cropUnidad.value = 'kilo';
                 cropEstado.value = 'En crecimiento';
+                if (cropVariedadHuevo) cropVariedadHuevo.value = '';
+                if (cropTipoFecha) {
+                    cropTipoFecha.value = 'cultivo';
+                    actualizarEtiquetasFechas();
+                }
                 imagenSeleccionada = null;
                 mostrarVistaPrevia(null);
-
-                cropEsCombo.checked = false;
-                comboItems = [];
-                comboItemsBox.classList.add('hidden');
+                establecerModoPublicacion('individual');
+                aplicarUbicacionFincaPorDefecto(true);
                 renderizarComboItems();
             }
 
+            if (comboItemQty) comboItemQty.value = '1';
+            if (comboItemInput) comboItemInput.value = '';
             actualizarResumenPrecioCultivo();
             modal.classList.add('open');
         }
@@ -1058,12 +1467,13 @@
             modal.classList.remove('open');
             editandoId = null;
             form.reset();
+            comboItems = [];
             cropUnidad.value = 'kilo';
+            cropEstado.value = 'En crecimiento';
+            if (cropVariedadHuevo) cropVariedadHuevo.value = '';
             imagenSeleccionada = null;
             mostrarVistaPrevia(null);
-            cropEsCombo.checked = false;
-            comboItems = [];
-            comboItemsBox.classList.add('hidden');
+            establecerModoPublicacion('individual');
             renderizarComboItems();
             actualizarResumenPrecioCultivo();
         }
@@ -1114,7 +1524,7 @@
 
         async function eliminarCultivo(id) {
             const cultivo = cultivos.find(c => c._id === id);
-            if (!confirm(`¿Estás seguro de eliminar "${cultivo?.nombreProducto}"?`)) return;
+            if (!confirm(`\u00BFEst\u00E1s seguro de eliminar "${cultivo?.nombreProducto}"?`)) return;
 
             try {
                 const response = await fetch(`${API_URL}/cultivos/${id}`, {
@@ -1129,7 +1539,7 @@
                 aplicarFiltros();
                 await cargarCultivos();
             } catch (error) {
-                alert('❌ ' + error.message);
+                alert('\u274C ' + error.message);
             }
         }
 
@@ -1150,39 +1560,60 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            if (cropEsCombo.checked && comboItems.length < 2) {
-                alert('Si es una Canasta / Combo, agrega al menos 2 productos en la lista (ej: Papa y Tomate).');
-                comboItemInput.focus();
+            const modo = obtenerModoPublicacion();
+            const esCombo = (modo === 'canasta' || modo === 'mercado');
+
+            if (esCombo && comboItems.length < 2) {
+                alert('Agrega al menos 2 productos en la lista (ej: 2 Botellas de Leche y 1 Cubeta de Huevos).');
+                if (comboItemInput) comboItemInput.focus();
                 return;
             }
 
+            const nombreEnvio = modo === 'canasta'
+                ? ('Canasta Peque\u00F1a (' + comboItems.length + ' productos)')
+                : modo === 'mercado'
+                    ? ('Mercado Mayorista (' + comboItems.length + ' productos)')
+                    : cropNombre.value.trim();
+
+            const unidadEnvio = modo === 'canasta'
+                ? 'canastilla'
+                : modo === 'mercado'
+                    ? 'bulto'
+                    : (cropUnidad.value || 'kilo');
+
+            const deptoVal = cropDepartamento.value.trim() || 'Sin especificar';
+            const muniVal = cropMunicipio.value.trim() || 'Sin especificar';
+
             const datos = {
-                nombreProducto: cropNombre.value.trim(),
-                categoria: cropCategoria.value,
-                esCombo: cropEsCombo.checked,
-                itemsCombo: cropEsCombo.checked ? [...comboItems] : [],
+                nombreProducto: nombreEnvio,
+                categoria: esCombo ? 'Canasta' : cropCategoria.value,
+                variedad: (!esCombo && cropVariedadHuevo && !grupoClasificacionHuevo.classList.contains('hidden'))
+                    ? cropVariedadHuevo.value.trim()
+                    : '',
+                esCombo: esCombo,
+                itemsCombo: esCombo ? [...comboItems] : [],
                 cantidadDisponible: parseInt(cropCantidad.value, 10) || 0,
-                unidadMedida: cropUnidad.value || 'kilo',
+                unidadMedida: unidadEnvio,
                 precioPorUnidad: parseInt(cropPrecio.value, 10) || 0,
-                estado: cropEstado.value,
-                fechaSiembra: cropSiembra.value || undefined,
-                fechaCosecha: cropCosecha.value || undefined,
+                estado: esCombo ? 'Cosechado' : cropEstado.value,
+                fechaSiembra: esCombo ? undefined : (cropSiembra.value || undefined),
+                fechaCosecha: (esCombo || cropTipoFecha?.value === 'recoleccion') ? undefined : (cropCosecha.value || undefined),
                 ubicacion: {
-                    departamento: cropDepartamento.value.trim() || 'Sin especificar',
-                    municipio: cropMunicipio.value.trim() || 'Sin especificar'
+                    departamento: deptoVal,
+                    municipio: muniVal
                 },
                 observaciones: cropObservaciones.value.trim() || '',
                 imagenes: imagenSeleccionada ? [{ url: imagenSeleccionada }] : []
             };
 
-            if (!datos.nombreProducto || datos.nombreProducto.length < 2) {
-                alert('El nombre del cultivo es obligatorio (mínimo 2 caracteres)');
+            if (!esCombo && (!datos.nombreProducto || datos.nombreProducto.length < 2)) {
+                alert('El nombre del producto es obligatorio (m\u00EDnimo 2 caracteres)');
                 cropNombre.focus();
                 return;
             }
 
-            if (!datos.categoria) {
-                alert('Selecciona el tipo de cultivo');
+            if (!esCombo && !datos.categoria) {
+                alert('Selecciona la categor\u00EDa del producto');
                 cropCategoria.focus();
                 return;
             }
@@ -1193,10 +1624,21 @@
                 } else {
                     await crearCultivo(datos);
                 }
+
+                // Si aun no tenia ubicacion de finca guardada en localStorage, la guardamos como predeterminada
+                const keyFinca = 'agro_finca_' + (usuario?.email || 'usuario');
+                let fincaGuardada = {};
+                try { fincaGuardada = JSON.parse(localStorage.getItem(keyFinca)) || {}; } catch { fincaGuardada = {}; }
+                if (!fincaGuardada.departamento && !fincaGuardada.depto && deptoVal !== 'Sin especificar') {
+                    fincaGuardada.departamento = deptoVal;
+                    if (!fincaGuardada.municipio && muniVal !== 'Sin especificar') fincaGuardada.municipio = muniVal;
+                    localStorage.setItem(keyFinca, JSON.stringify(fincaGuardada));
+                }
+
                 cerrarModal();
                 await cargarCultivos();
             } catch (error) {
-                alert('❌ ' + error.message);
+                alert('\u274C ' + error.message);
             }
         });
 
@@ -1208,5 +1650,235 @@
         cargarCultivos();
     </script>
 
+<!-- AGRO_PART2_CULTIVOS -->
+<script>
+(function () {
+    const chk = document.getElementById('cropEsCombo');
+    const siembra = document.getElementById('cropSiembra');
+    const cosecha = document.getElementById('cropCosecha');
+    const comboBox = document.getElementById('comboItemsBox');
+    if (!chk || !comboBox) return;
+
+    const fechasRow = siembra?.closest('div[style*="grid"]');
+    let checksWrap = document.getElementById('comboMisCultivosWrap');
+    if (!checksWrap) {
+        checksWrap = document.createElement('div');
+        checksWrap.id = 'comboMisCultivosWrap';
+        checksWrap.className = 'combo-checks-wrap';
+        checksWrap.innerHTML = '<small class="combo-checks-title">Marca cultivos tuyos para sumar r&aacute;pido a la canasta (m&aacute;x. 15 productos):</small><div class="combo-checks-grid" id="comboMisCultivosChecks"></div>';
+        comboBox.insertBefore(checksWrap, comboBox.firstChild);
+    }
+
+    function pintarCheckboxesCultivos() {
+        const grid = document.getElementById('comboMisCultivosChecks');
+        if (!grid) return;
+        const lista = (typeof cultivos !== 'undefined' && Array.isArray(cultivos))
+            ? cultivos.filter((c) => !c.esCombo && String(c._id) !== String(editandoId || ''))
+            : [];
+        if (lista.length === 0) {
+            checksWrap.classList.add('hidden');
+            return;
+        }
+        checksWrap.classList.remove('hidden');
+        grid.innerHTML = lista.slice(0, 20).map((c) => {
+            const etiqueta = `${c.nombreProducto} (${c.unidadMedida || 'kg'})`.slice(0, 80);
+            const marcado = Array.isArray(comboItems) && comboItems.includes(etiqueta);
+            return `<label class="combo-check-chip"><input type="checkbox" value="${escapeHtml(etiqueta)}" ${marcado ? 'checked' : ''}> <span>${escapeHtml(c.nombreProducto)}</span></label>`;
+        }).join('');
+
+        grid.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+            box.addEventListener('change', () => {
+                if (typeof comboItems === 'undefined') return;
+                const val = box.value;
+                if (box.checked) {
+                    if (comboItems.length >= 15) {
+                        box.checked = false;
+                        alert('Puedes agregar m\u00E1ximo 15 productos por canasta.');
+                        return;
+                    }
+                    if (!comboItems.includes(val)) comboItems.push(val);
+                } else {
+                    const i = comboItems.indexOf(val);
+                    if (i > -1) comboItems.splice(i, 1);
+                }
+                if (typeof renderizarComboItems === 'function') renderizarComboItems();
+            });
+        });
+    }
+
+    function actualizarFechasCombo() {
+        const esCombo = chk.checked;
+        if (fechasRow) fechasRow.classList.toggle('hidden', esCombo);
+        if (esCombo) {
+            if (siembra) siembra.value = '';
+            if (cosecha) cosecha.value = '';
+            pintarCheckboxesCultivos();
+        }
+    }
+
+    chk.addEventListener('change', actualizarFechasCombo);
+    document.getElementById('btnNuevoCultivo')?.addEventListener('click', () => setTimeout(actualizarFechasCombo, 30));
+    document.getElementById('tablaCultivos')?.addEventListener('click', (e) => {
+        if (e.target.closest('.edit')) setTimeout(actualizarFechasCombo, 30);
+    });
+    setTimeout(actualizarFechasCombo, 100);
+})();
+</script>
+<!-- FIN_AGRO_PART2_CULTIVOS -->
+<!-- AGRO_FINCA_SYNC_START -->
+<script>
+(function sincronizarFincaYDefaultsCultivo() {
+    function leerFincaPerfil() {
+        const u = (typeof obtenerUsuario === 'function') ? obtenerUsuario() : null;
+        const key = 'agro_finca_' + (u?.email || 'usuario');
+        let d = {};
+        try { d = JSON.parse(localStorage.getItem(key)) || {}; } catch { d = {}; }
+        return {
+            depto: String(d.departamento || d.depto || '').trim(),
+            muni: String(d.municipio || d.muni || '').trim()
+        };
+    }
+
+    function aplicarUbicacionFincaEnFormulario(forzarDesdePerfil) {
+        const bar = document.getElementById('fincaUbicBar');
+        const resumen = document.getElementById('fincaUbicResumen');
+        const aviso = document.getElementById('fincaSinPerfilAviso');
+        const btnEdit = document.getElementById('btnEditarUbicFinca');
+        const inpDepto = document.getElementById('cropDepartamento');
+        const inpMuni = document.getElementById('cropMunicipio');
+        if (!bar || !inpDepto || !inpMuni) return;
+
+        const finca = leerFincaPerfil();
+        const tienePerfil = Boolean(finca.depto && finca.muni);
+
+        if (tienePerfil) {
+            bar.classList.remove('sin-finca');
+            if (aviso) aviso.classList.add('hidden');
+            if (forzarDesdePerfil || (!inpDepto.value.trim() && !inpMuni.value.trim())) {
+                inpDepto.value = finca.depto;
+                inpMuni.value = finca.muni;
+            }
+            inpDepto.readOnly = true;
+            inpMuni.readOnly = true;
+            if (resumen) resumen.textContent = `${inpMuni.value || finca.muni}, ${inpDepto.value || finca.depto} (desde Mi Perfil)`;
+            if (btnEdit) btnEdit.classList.remove('hidden');
+        } else {
+            bar.classList.add('sin-finca');
+            if (aviso) aviso.classList.remove('hidden');
+            inpDepto.readOnly = false;
+            inpMuni.readOnly = false;
+            if (resumen) resumen.textContent = 'Sin finca registrada en Mi Perfil (escr\u00EDbela aqu\u00ED manualmente)';
+            if (btnEdit) btnEdit.classList.add('hidden');
+        }
+    }
+
+    function corregirDefaultsNuevoIndividual() {
+        const editId = document.getElementById('editId')?.value;
+        if (editId) return;
+        const radioChecked = document.querySelector('input[name="modoPublicacion"]:checked');
+        const modo = radioChecked ? radioChecked.value : 'individual';
+        if (modo !== 'individual') return;
+
+        const selUni = document.getElementById('cropUnidad');
+        const selEst = document.getElementById('cropEstado');
+        if (selUni && (!selUni.value || selUni.value === 'canastilla' || selUni.value === 'bulto')) {
+            selUni.value = 'kilo';
+            selUni.dispatchEvent(new Event('change'));
+        }
+        if (selEst && (!selEst.value || selEst.value === 'Cosechado')) {
+            selEst.value = 'En crecimiento';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const btnEdit = document.getElementById('btnEditarUbicFinca');
+        const btnIrPerfil = document.getElementById('btnIrMiPerfilFinca');
+        const inpDepto = document.getElementById('cropDepartamento');
+        const inpMuni = document.getElementById('cropMunicipio');
+        const modal = document.getElementById('modalCultivo');
+
+        btnEdit?.addEventListener('click', () => {
+            if (!inpDepto || !inpMuni) return;
+            const bloqueado = inpDepto.readOnly;
+            inpDepto.readOnly = !bloqueado;
+            inpMuni.readOnly = !bloqueado;
+            const resumen = document.getElementById('fincaUbicResumen');
+            if (resumen) {
+                resumen.textContent = !bloqueado
+                    ? `${inpMuni.value}, ${inpDepto.value} (desde Mi Perfil)`
+                    : 'Modo edici\u00F3n manual activo para esta publicaci\u00F3n';
+            }
+            if (bloqueado) inpDepto.focus();
+        });
+
+        btnIrPerfil?.addEventListener('click', () => {
+            if (typeof window.abrirEdicionFincaPerfil === 'function') {
+                window.abrirEdicionFincaPerfil();
+            } else {
+                document.getElementById('userInfoBtn')?.click();
+            }
+        });
+
+        document.getElementById('btnNuevoCultivo')?.addEventListener('click', () => {
+            setTimeout(() => {
+                corregirDefaultsNuevoIndividual();
+                aplicarUbicacionFincaEnFormulario(true);
+            }, 30);
+        });
+
+        document.querySelectorAll('input[name="modoPublicacion"]').forEach((r) => {
+            r.addEventListener('change', () => {
+                setTimeout(corregirDefaultsNuevoIndividual, 20);
+            });
+        });
+
+        if (modal) {
+            const obs = new MutationObserver(() => {
+                if (modal.classList.contains('open')) {
+                    const esNuevo = !document.getElementById('editId')?.value;
+                    aplicarUbicacionFincaEnFormulario(esNuevo);
+                    if (esNuevo) corregirDefaultsNuevoIndividual();
+                }
+            });
+            obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        window.addEventListener('agroFincaActualizada', () => {
+            aplicarUbicacionFincaEnFormulario(true);
+        });
+
+        // Al terminar de guardar un cultivo nuevo, si no tiene finca en Mi Perfil, invitarle a registrarla
+        if (!window.__agroFetchFincaHook) {
+            window.__agroFetchFincaHook = true;
+            const origFetch = window.fetch.bind(window);
+            window.fetch = async function (...args) {
+                const res = await origFetch(...args);
+                try {
+                    const url = String(args[0] || '');
+                    const method = String(args[1]?.method || 'GET').toUpperCase();
+                    if (res.ok && method === 'POST' && url.includes('/cultivos')) {
+                        const finca = leerFincaPerfil();
+                        if (!finca.depto || !finca.muni) {
+                            setTimeout(() => {
+                                if (confirm('Publicaci\u00F3n guardada.\n\nA\u00FAn no has registrado tu finca en Mi Perfil para que salga por defecto.\n\n\u00BFQuieres ir a Mi Perfil ahora para registrarla?')) {
+                                    if (typeof window.abrirEdicionFincaPerfil === 'function') {
+                                        window.abrirEdicionFincaPerfil();
+                                    } else {
+                                        document.getElementById('userInfoBtn')?.click();
+                                    }
+                                }
+                            }, 350);
+                        }
+                    }
+                } catch {}
+                return res;
+            };
+        }
+
+        aplicarUbicacionFincaEnFormulario(true);
+    });
+})();
+</script>
+<!-- AGRO_FINCA_SYNC_END -->
 </body>
 </html>

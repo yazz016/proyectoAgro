@@ -1,0 +1,1348 @@
+=== AUTH: SaludoEmoji & Sidebar ===
+    function configurarSaludoConEmoji() {
+        const welcomeSpan = document.querySelector('.topbar-right .welcome');
+        const user = (typeof obtenerUsuario === 'function') ? obtenerUsuario() : null;
+        if (!welcomeSpan || !user) return;
+
+        const keyVisto = 'agro_saludo_visto_' + (user.email || 'user');
+        const keyEmoji = 'agro_emoji_' + (user.email || 'user');
+        const primeraVez = !localStorage.getItem(keyVisto);
+        localStorage.setItem(keyVisto, '1');
+
+        const emojiGuardado = localStorage.getItem(keyEmoji) || '\uD83D\uDC4B';
+        const nombreSeguro = (typeof escaparTexto === 'function') ? escaparTexto(user.nombre || 'Usuario') : (user.nombre || 'Usuario');
+
+        welcomeSpan.innerHTML = `${primeraVez ? 'Bienvenidos, ' : ''}<strong id="welcomeName">${nombreSeguro}</strong> <span class="agro-welcome-wrap"><button type="button" class="agro-emoji-btn" id="btnEmojiUsuario" title="Elige tu emoji">${emojiGuardado}</button><div class="agro-emoji-menu hidden" id="menuEmojiUsuario">${emojisDisponibles.map(em => `<button type="button" class="agro-emoji-opt" data-emoji="${em}">${em}</button>`).join('')}</div></span>`;
+
+        const btn = document.getElementById('btnEmojiUsuario');
+        const menu = document.getElementById('menuEmojiUsuario');
+        if (!btn || !menu) return;
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('hidden');
+        });
+        menu.querySelectorAll('.agro-emoji-opt').forEach((opt) => {
+            opt.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const elegido = opt.dataset.emoji;
+                localStorage.setItem(keyEmoji, elegido);
+                btn.textContent = elegido;
+                menu.classList.add('hidden');
+            });
+        });
+        document.addEventListener('click', () => menu.classList.add('hidden'));
+    }
+
+    function configurarModoOscuroEnAjustes() {
+        if (!window.location.pathname.endsWith('ajustes.html')) return;
+        const cardVisual = document.querySelector('.ajustes-card');
+        if (!cardVisual || document.getElementById('bloqueModoOscuro')) return;
+
+        const bloque = document.createElement('div');
+        bloque.id = 'bloqueModoOscuro';
+        bloque.innerHTML = `
+            <label style="font-weight:600; font-size:0.92rem; display:block; margin-top:6px;">Tema de pantalla</label>
+            <div class="theme-toggle-options">
+                <button type="button" class="theme-btn-opt" id="btnTemaClaro"><i class="bi bi-sun-fill"></i> Modo claro</button>
+                <button type="button" class="theme-btn-opt" id="btnTemaOscuro"><i class="bi bi-moon-stars-fill"></i> Modo oscuro</button>
+            </div>
+        `;
+        cardVisual.appendChild(bloque);
+
+        const btnClaro = document.getElementById('btnTemaClaro');
+        const btnOscuro = document.getElementById('btnTemaOscuro');
+
+        function actualizarBotonesTema() {
+            const esOscuro = (localStorage.getItem('agro_theme') === 'dark') && (localStorage.getItem('agro_high_contrast') !== 'true');
+            btnClaro.classList.toggle('active', !esOscuro);
+function inicializarSidebarYPerfil() {
+    const dashboardLayout = document.querySelector('.dashboard');
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+
+    if (sidebar && menuToggle) {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (window.innerWidth <= 992) {
+                sidebar.classList.toggle('open');
+            } else if (dashboardLayout) {
+                dashboardLayout.classList.toggle('sidebar-collapsed');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+
+    asegurarItemPagosSidebar();
+
+    document.querySelectorAll('.sidebar-menu li').forEach((item) => {
+        if (item.id === 'menuPagos') return;
+        item.addEventListener('click', () => {
+            const texto = item.textContent.trim().toLowerCase();
+            let destino = '';
+            if (texto.includes('inicio') || texto.includes('dashboard')) destino = 'dashboard.html';
+            else if (texto.includes('cultivos')) destino = 'cultivos.html';
+            else if (texto.includes('marketplace')) destino = 'marketplace.html';
+            else if (texto.includes('comunidad')) destino = 'comunidad.html';
+            else if (texto.includes('ajustes')) destino = 'ajustes.html';
+
+            if (destino && !window.location.pathname.endsWith(destino)) {
+                window.location.href = destino;
+            }
+        });
+    });
+
+    const user = obtenerUsuario();
+    const claveExtra = 'perfilExtra_' + (user?.email || 'usuario');
+    const leerExtra = () => {
+        try {
+            return JSON.parse(localStorage.getItem(claveExtra)) || {};
+        } catch {
+            return {};
+        }
+    };
+    const guardarExtra = (datos) => {
+        localStorage.setItem(claveExtra, JSON.stringify(datos));
+    };
+
+    const pintarAvatar = (elemento, foto, nombre) => {
+        if (!elemento) return;
+        if (foto) {
+            elemento.innerHTML = `<img src="${foto}" alt="${nombre}">`;
+        } else {
+            elemento.textContent = (nombre || 'U').charAt(0).toUpperCase();
+        }
+    };
+
+=== DASHBOARD.HTML ===
+        <div class="main-content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div>
+                        <h1 class="dashboard-title">Inicio</h1>
+                        <p class="dashboard-subtitle">Visión general de tu actividad agrícola</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" class="notif-btn" id="btnNotificaciones" aria-label="Ver notificaciones y ofertas" title="Ofertas y mensajes">
+                        <i class="bi bi-bell-fill"></i>
+                        <span class="notif-badge hidden" id="notifBadge">0</span>
+                    </button>
+                    <span class="welcome">Bienvenido, <strong id="welcomeName">Usuario</strong> 👋</span>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div>
+                    <h2>Bienvenido al campo conectado</h2>
+                    <p>Estos son tus cultivos, ventas verificadas y actividad reciente</p>
+                </div>
+                <div class="welcome-banner-watermark" aria-hidden="true">
+                    <img src="assets/agro1.jpg" alt="" onerror="this.parentElement.style.display='none'">
+                </div>
+            </div>
+
+            <!-- ========== ⚡ Ofertas del Campo CENTRADA Y SUAVE ========== -->
+            <section class="zx-promo-section hidden" id="zonaXpressSection" aria-label="Ofertas del Campo ofertas">
+                <div class="zx-promo-header">
+                    <h2 class="zx-promo-title">
+                        <span class="bolt" aria-hidden="true">&#127807;</span>
+                        Ofertas del Campo
+                    </h2>
+                </div>
+                <div class="zx-promo-carousel-wrap">
+                    <span class="zx-promo-arrow prev" id="zxPrevBtn" role="button" tabindex="0" aria-label="Anterior">
+                        <i class="bi bi-chevron-left"></i>
+                    </span>
+                    <div class="zx-promo-track" id="zonaXpressTrack"></div>
+                    <span class="zx-promo-arrow next" id="zxNextBtn" role="button" tabindex="0" aria-label="Siguiente">
+                        <i class="bi bi-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="zx-promo-dots" id="zonaXpressDots"></div>
+            </section>
+
+            <!-- Contenido extra -->
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="bi bi-clock-history"></i> Actividad reciente</h3>
+                    <ul id="actividadLista">
+                        <li><span class="text-muted">No hay actividad reciente</span></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="bi bi-lightbulb"></i> Tips del día</h3>
+                    <div class="tip-item tip-perfil-alerta" id="tipVerificarPerfil"><i class="bi bi-person-check-fill" style="color:#D97706;"></i> Verifica que tus datos personales y de tu finca est&eacute;n actualizados en Mi Perfil.</div>
+                    <div class="tip-item"><i class="bi bi-flower1"></i> Mantén un registro diario de tus cultivos</div>
+                    <div class="tip-item"><i class="bi bi-droplet"></i> Riega en las horas de menos sol</div>
+                    <div class="tip-item"><i class="bi bi-graph-up"></i> Revisa los precios del mercado antes de vender</div>
+                    <div class="tip-item"><i class="bi bi-people"></i> Conecta con otros agricultores de tu región</div>
+                </div>
+            </div>
+
+            <!-- ========== REGISTRO INALTERABLE DE VENTAS Y GANANCIAS ========== -->
+            <div class="card" id="registroVentasCard" style="margin-top: 24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <div>
+                        <h3 style="margin-bottom:4px;">
+                            <i class="bi bi-shield-lock-fill" style="color: var(--secondary-color);"></i>
+                            Registro de Ventas y Ganancias
+                        </h3>
+                        <p class="text-muted" style="font-size:0.9rem; margin:0;">
+                            Cada oferta aceptada queda sellada con fecha, precio justo, código único y huella digital criptográfica (SHA-256).
+                        </p>
+                    </div>
+                    <button type="button" id="btnVerificarIntegridad" class="btn-save" style="display:inline-flex; align-items:center; gap:8px;">
+                        <i class="bi bi-patch-check-fill"></i> Verificar integridad
+                    </button>
+                </div>
+
+                <!-- Resumen de ganancias y estado del libro -->
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-bottom:16px;">
+                    <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:14px 16px;">
+                        <div style="font-size:0.85rem; color:#166534; font-weight:600;">Ganancias verificadas</div>
+                        <div id="totalGananciasVentas" style="font-size:1.5rem; font-weight:800; color:#14532D; margin-top:4px;">$0 COP</div>
+                    </div>
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px 16px;">
+                        <div style="font-size:0.85rem; color:#475569; font-weight:600;">Ventas selladas</div>
+                        <div id="totalCantidadVentas" style="font-size:1.5rem; font-weight:800; color:#1E293B; margin-top:4px;">0</div>
+                    </div>
+                    <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:14px 16px;">
+                        <div style="font-size:0.85rem; color:#166534; font-weight:600;">Estado del registro</div>
+                        <div id="estadoLibroVentas" style="font-size:1.05rem; font-weight:700; color:#166534; margin-top:8px;">✔ Sin alteraciones</div>
+                    </div>
+                </div>
+
+                <!-- Mensaje resultado al presionar Verificar integridad -->
+                <div id="verificacionMensaje" class="hidden" style="padding:12px 16px; border-radius:10px; margin-bottom:16px; font-weight:600; font-size:0.92rem;"></div>
+
+                <!-- Lista de ventas selladas -->
+                <div id="listaRegistroVentas" style="display:flex; flex-direction:column; gap:12px;">
+                    <p class="text-muted" style="margin:0;">Cargando registro de ventas...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========== MODAL NOTIFICACIONES / OFERTAS Y CHAT ========== -->
+    <div class="modal-overlay" id="modalNotificaciones">
+        <div class="modal-content" style="max-width:620px;">
+            <div class="modal-header">
+                <h2><i class="bi bi-bell-fill"></i> Ofertas y acuerdos</h2>
+                <button class="close-modal" id="closeNotifModal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex; gap:8px; margin-bottom:16px;">
+                    <button type="button" class="btn-save" id="tabRecibidas" style="flex:1;">Ofertas recibidas</button>
+                    <button type="button" class="btn-cancel" id="tabEnviadas" style="flex:1;">Mis ofertas enviadas</button>
+                </div>
+                <div id="notifLista" class="notif-list">
+                    <p class="text-muted text-center">Cargando ofertas...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="btnCerrarNotif">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL PERFIL DEL USUARIO ========== -->
+    <div class="modal-overlay" id="modalPerfil">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="bi bi-person-circle"></i> Mi Perfil</h2>
+                <button class="close-modal" id="closePerfilModal" aria-label="Cerrar perfil"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header-box">
+                    <div class="profile-avatar-lg" id="perfilAvatarLg">U</div>
+                    <div>
+                        <h3 id="perfilNombre">Usuario</h3>
+                        <span class="badge badge-success" id="perfilRolBadge">Agricultor</span>
+                        <div>
+                            <label for="inputFotoPerfil" class="btn-change-photo">
+                                <i class="bi bi-camera-fill"></i> Cambiar foto
+                            </label>
+                            <input type="file" id="inputFotoPerfil" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesos rápidos con íconos -->
+                <div class="profile-quick-actions">
+                    <button type="button" class="profile-action-btn" id="btnPerfilMensajes">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>Mensajes</span>
+                    </button>
+                    <button type="button" class="profile-action-btn" id="btnPerfilOfertas">
+                        <i class="bi bi-tag-fill"></i>
+                        <span>Mis ofertas</span>
+                    </button>
+                    <a href="#" target="_blank" rel="noopener" class="profile-action-btn whatsapp-btn" id="btnPerfilWhatsapp">
+                        <i class="bi bi-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="profile-details-list">
+                    <div class="profile-detail-item">
+                        <span class="detail-label"><i class="bi bi-envelope-fill"></i> Correo electrónico</span>
+                        <span class="detail-value" id="perfilEmail">-</span>
+                    </div>
+                    <div class="profile-detail-item">
+                        <span class="detail-label"><i class="bi bi-person-badge-fill"></i> Tipo de cuenta</span>
+                        <span class="detail-value" id="perfilTipo">-</span>
+                    </div>
+                    <div class="profile-detail-item">
+                        <span class="detail-label"><i class="bi bi-whatsapp" style="color:#16A34A;"></i> WhatsApp de ventas / Business (opcional)</span>
+                        <div class="whatsapp-input-row">
+                            <input type="tel" id="inputWhatsapp" placeholder="Ej: 573001234567">
+                            <button type="button" id="btnGuardarWhatsapp">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-save" id="btnCerrarPerfil">Listo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // ============ VERIFICAR SESIÓN ============
+        verificarSesion();
+
+        function escaparHtml(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto || '';
+            return div.innerHTML;
+        }
+
+        // ============ CARGAR DATOS DEL USUARIO ============
+        const usuario = obtenerUsuario();
+        if (usuario) {
+            const nombre = usuario.nombre || 'Usuario';
+            document.getElementById('userName').textContent = nombre;
+            document.getElementById('userAvatar').textContent = nombre.charAt(0).toUpperCase();
+            document.getElementById('welcomeName').textContent = nombre;
+
+            const roles = { agricultor: '👨‍🌾 Agricultor', comprador: '🛒 Comprador', estudiante: '📚 Estudiante' };
+            document.getElementById('userRole').textContent = roles[usuario.tipo] || 'Agricultor';
+        }
+
+        // ============ MENÚ TOGGLE Y NOTIFICACIONES ============
+        inicializarSidebarYPerfil();
+        inicializarNotificaciones();
+
+        // ============ CERRAR SESIÓN (SI EXISTE EL BOTÓN) ============
+        const btnLogout = document.getElementById('btnLogout');
+        if (btnLogout) btnLogout.addEventListener('click', cerrarSesion);
+
+        // ============ IR A CULTIVOS ============
+        document.getElementById('menuCultivos')?.addEventListener('click', () => {
+            window.location.href = 'cultivos.html';
+        });
+
+        // ============ ⚡ Ofertas del Campo EN INICIO ============
+        let ofertasZonaXpress = [];
+
+        const zonaXpressSection = document.getElementById('zonaXpressSection');
+        const zonaXpressTrack = document.getElementById('zonaXpressTrack');
+        const zonaXpressDots = document.getElementById('zonaXpressDots');
+
+        const iconoGranoCafe = `
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" aria-hidden="true">
+                <ellipse cx="12" cy="12" rx="7.5" ry="9.5" transform="rotate(-22 12 12)" fill="#6F4E37"/>
+                <path d="M9.5 4.2C12.2 8.2 11.8 15.8 14.5 19.8" stroke="#F5E6D3" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        `;
+
+        function iconoPorCategoria(cat) {
+            if (cat === 'Caficultura') return iconoGranoCafe;
+            const mapa = { Cereal: '🌾', Granos: '🫘', Hortaliza: '🥬', Fruta: '🍎', 'Tubérculo': '🥔' };
+            return mapa[cat] || '🌱';
+        }
+
+        function diasDesdePublicacion(fecha) {
+            if (!fecha) return 0;
+            const diff = Date.now() - new Date(fecha).getTime();
+            return Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+        }
+
+        function irAMarketplaceProducto(id) {
+            window.location.href = `marketplace.html?producto=${encodeURIComponent(id)}`;
+        }
+
+        async function cargarZonaXpressInicio() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch(`${API_URL}/cultivos/marketplace`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (!response.ok) return;
+
+                const todos = await response.json();
+                ofertasZonaXpress = todos.filter((c) => {
+                    const dias = diasDesdePublicacion(c.createdAt);
+                    return Boolean(c.enOferta || c.esCombo || dias >= 7);
+                });
+
+                renderizarZonaXpressInicio();
+            } catch (error) {
+                console.error('Error cargando Ofertas del Campo:', error);
+            }
+        }
+
+        function renderizarPuntosCarrusel() {
+            if (ofertasZonaXpress.length <= 1) {
+                zonaXpressDots.innerHTML = '';
+                return;
+            }
+
+            const maxScroll = zonaXpressTrack.scrollWidth - zonaXpressTrack.clientWidth;
+            const totalPuntos = maxScroll <= 8
+                ? Math.min(5, ofertasZonaXpress.length)
+                : Math.min(6, Math.max(2, Math.ceil(zonaXpressTrack.scrollWidth / Math.max(250, zonaXpressTrack.clientWidth))));
+
+            zonaXpressDots.innerHTML = Array.from({ length: totalPuntos }, (_, idx) => `
+                <span class="zx-promo-dot ${idx === 0 ? 'active' : ''}" data-idx="${idx}" role="button" tabindex="0" aria-label="Oferta ${idx + 1}"></span>
+            `).join('');
+
+            zonaXpressDots.querySelectorAll('.zx-promo-dot').forEach((dot) => {
+                const mover = () => {
+                    const idx = Number(dot.dataset.idx || 0);
+                    if (maxScroll > 8 && totalPuntos > 1) {
+                        const destino = (idx / (totalPuntos - 1)) * maxScroll;
+                        zonaXpressTrack.scrollTo({ left: destino, behavior: 'smooth' });
+                    } else {
+                        zonaXpressDots.querySelectorAll('.zx-promo-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+                    }
+                };
+                dot.addEventListener('click', mover);
+                dot.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mover(); }
+                });
+            });
+        }
+
+        function actualizarPuntosActivos() {
+            const dots = zonaXpressDots.querySelectorAll('.zx-promo-dot');
+            if (dots.length === 0) return;
+            const maxScroll = zonaXpressTrack.scrollWidth - zonaXpressTrack.clientWidth;
+            if (maxScroll <= 8) return;
+            const progreso = Math.min(1, Math.max(0, zonaXpressTrack.scrollLeft / maxScroll));
+            const indice = Math.round(progreso * (dots.length - 1));
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === indice));
+        }
+
+        function renderizarZonaXpressInicio() {
+            if (ofertasZonaXpress.length === 0) {
+                zonaXpressSection.classList.add('hidden');
+                return;
+            }
+
+            zonaXpressSection.classList.remove('hidden');
+
+            zonaXpressTrack.innerHTML = ofertasZonaXpress.map((c) => {
+                const precioNormal = Number(c.precioPorUnidad || 0);
+                const tieneRebaja = Boolean(c.enOferta && c.precioOferta && c.precioOferta < precioNormal);
+                const precioFinal = tieneRebaja ? Number(c.precioOferta) : precioNormal;
+                const dias = diasDesdePublicacion(c.createdAt);
+                const esCombo = Boolean(c.esCombo) || (c.nombreProducto || '').toLowerCase().includes('combo');
+
+                let badgeDescuento = `<span class="zx-promo-pct flash">⚡ AgroFlash</span>`;
+                if (tieneRebaja) {
+                    const pct = Math.max(1, Math.round(((precioNormal - precioFinal) / precioNormal) * 100));
+                    badgeDescuento = `<span class="zx-promo-pct">-${pct}%</span>`;
+                } else if (!c.enOferta && dias >= 7) {
+                    badgeDescuento = `<span class="zx-promo-pct flash">⏰ +${dias} días</span>`;
+                }
+
+                const badgeCombo = esCombo ? `<span class="zx-promo-combo">🧺 Combo</span>` : '';
+
+                const imgHtml = c.imagenes?.[0]?.url
+                    ? `<img src="${escaparHtml(c.imagenes[0].url)}" alt="${escaparHtml(c.nombreProducto)}">`
+                    : iconoPorCategoria(c.categoria);
+
+                return `
+                <article class="zx-promo-card" onclick="irAMarketplaceProducto('${c._id}')" onkeydown="if(event.key==='Enter')irAMarketplaceProducto('${c._id}')" role="button" tabindex="0" title="Ir al Marketplace">
+                    <div class="zx-promo-photo">
+                        ${imgHtml}
+                    </div>
+                    <div class="zx-promo-info">
+                        <div class="zx-promo-badges">
+                            ${badgeDescuento}
+                            ${badgeCombo}
+                        </div>
+                        <h3 class="zx-promo-name">${escaparHtml(c.nombreProducto)}</h3>
+                        <span class="zx-promo-cta">
+                            <i class="bi bi-cart-check-fill"></i> Ofertar
+                        </span>
+                    </div>
+                </article>`;
+            }).join('');
+
+            requestAnimationFrame(renderizarPuntosCarrusel);
+        }
+
+        zonaXpressTrack.addEventListener('scroll', actualizarPuntosActivos);
+        window.addEventListener('resize', renderizarPuntosCarrusel);
+
+        const moverAtras = () => zonaXpressTrack.scrollBy({ left: -264, behavior: 'smooth' });
+        const moverAdelante = () => zonaXpressTrack.scrollBy({ left: 264, behavior: 'smooth' });
+
+        document.getElementById('zxPrevBtn')?.addEventListener('click', moverAtras);
+        document.getElementById('zxNextBtn')?.addEventListener('click', moverAdelante);
+        document.getElementById('zxPrevBtn')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moverAtras(); }
+        });
+        document.getElementById('zxNextBtn')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moverAdelante(); }
+        });
+
+        // ============ OBTENER CULTIVOS (ACTIVIDAD RECIENTE) ============
+        async function obtenerDatosReales() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch(`${API_URL}/cultivos/mis-cultivos`, {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+
+                if (response.ok) {
+                    const cultivos = await response.json();
+
+                    const total = cultivos.length;
+                    const activos = cultivos.filter(c => c.estado === 'En crecimiento').length;
+                    const atencion = cultivos.filter(c => c.estado === 'Requiere atención').length;
+                    const hoy = new Date();
+                    const nuevos = cultivos.filter(c => {
+                        const fecha = new Date(c.createdAt);
+                        return fecha.getMonth() === hoy.getMonth() &&
+                               fecha.getFullYear() === hoy.getFullYear();
+                    }).length;
+
+                    const elTotal = document.getElementById('totalCultivos');
+                    const elActivos = document.getElementById('cultivosActivos');
+                    const elAtencion = document.getElementById('cultivosAtencion');
+                    const elNuevos = document.getElementById('cultivosNuevos');
+                    if (elTotal) elTotal.textContent = total;
+                    if (elActivos) elActivos.textContent = activos;
+                    if (elAtencion) elAtencion.textContent = atencion;
+                    if (elNuevos) elNuevos.textContent = nuevos;
+
+                    const actividad = document.getElementById('actividadLista');
+                    if (cultivos.length > 0) {
+                        const ultimos = cultivos.slice(-3).reverse();
+                        actividad.innerHTML = ultimos.map(c => {
+                            const fecha = new Date(c.createdAt);
+                            return `
+                                <li>
+                                    <span>🌱 <strong>${escaparHtml(c.nombreProducto)}</strong> agregado</span>
+                                    <span class="text-muted">${fecha.toLocaleDateString('es-CO')}</span>
+                                </li>
+                            `;
+                        }).join('');
+                    } else {
+                        actividad.innerHTML = '<li><span class="text-muted">No hay actividad reciente</span></li>';
+                    }
+                }
+            } catch (error) {
+                console.error('Error obteniendo cultivos:', error);
+            }
+        }
+
+        // ============ REGISTRO INALTERABLE DE VENTAS Y GANANCIAS ============
+        async function cargarRegistroVentas(mostrarMensajeVerificacion = false) {
+            const lista = document.getElementById('listaRegistroVentas');
+            const totalGananciasEl = document.getElementById('totalGananciasVentas');
+            const totalCantidadEl = document.getElementById('totalCantidadVentas');
+            const estadoEl = document.getElementById('estadoLibroVentas');
+            const msgEl = document.getElementById('verificacionMensaje');
+
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch(`${API_URL}/ofertas/registro-ventas`, {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+
+                if (!response.ok) throw new Error('No se pudo cargar el registro de ventas');
+
+                const { registros, resumen } = await response.json();
+
+                totalGananciasEl.textContent = '$' + Number(resumen.totalGanancias || 0).toLocaleString('es-CO') + ' COP';
+                totalCantidadEl.textContent = resumen.totalVentas || 0;
+
+                if (registros.length === 0) {
+                    estadoEl.textContent = '✔ Listo para sellar';
+                    estadoEl.style.color = '#166534';
+                } else if (resumen.todasIntegras) {
+                    estadoEl.textContent = '✔ Sin alteraciones';
+                    estadoEl.style.color = '#166534';
+                } else {
+                    estadoEl.textContent = '⚠️ Alteración detectada';
+                    estadoEl.style.color = '#C62828';
+                }
+
+                if (mostrarMensajeVerificacion && msgEl) {
+                    msgEl.classList.remove('hidden');
+                    if (registros.length === 0) {
+                        msgEl.style.background = '#EFF6FF';
+                        msgEl.style.color = '#1E40AF';
+                        msgEl.style.border = '1px solid #BFDBFE';
+                        msgEl.textContent = 'ℹ️ Aún no hay ventas selladas. Acepta una oferta en la campanita 🔔 para crear el primer registro inalterable.';
+                    } else if (resumen.todasIntegras) {
+                        msgEl.style.background = '#F0FDF4';
+                        msgEl.style.color = '#166534';
+                        msgEl.style.border = '1px solid #BBF7D0';
+                        msgEl.textContent = `✔ Verificación exitosa: los ${resumen.totalVentas} registros coinciden 100% con su huella criptográfica SHA-256. Ningún valor fue alterado.`;
+                    } else {
+                        msgEl.style.background = '#FEF2F2';
+                        msgEl.style.color = '#991B1B';
+                        msgEl.style.border = '1px solid #FECACA';
+                        msgEl.textContent = '⚠️ Atención: la huella criptográfica de al menos un registro no coincide con los datos actuales.';
+                    }
+                }
+
+                if (registros.length === 0) {
+                    lista.innerHTML = `
+                        <div style="text-align:center; padding:24px 12px; border:1px dashed #CBD5E1; border-radius:12px; color:var(--text-muted);">
+                            <i class="bi bi-journal-check" style="font-size:2rem; display:block; margin-bottom:8px; color:var(--secondary-color);"></i>
+                            Todavía no tienes ventas selladas.<br>
+                            Cuando aceptes una oferta desde la campanita <strong>🔔</strong>, quedará guardada aquí con su código único y huella digital.
+                        </div>
+                    `;
+                    return;
+                }
+
+                lista.innerHTML = registros.map((r) => {
+                    const fecha = new Date(r.fechaVenta).toLocaleDateString('es-CO', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric'
+                    });
+                    const precioUnit = Number(r.precioUnitario || 0).toLocaleString('es-CO');
+                    const total = Number(r.totalVenta || 0).toLocaleString('es-CO');
+                    const selloColor = r.integro
+                        ? 'background:#DCFCE7; color:#166534; border:1px solid #86EFAC;'
+                        : 'background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;';
+                    const selloTexto = r.integro ? '✔ Inalterable' : '⚠️ Alterado';
+
+                    return `
+                        <div style="border:1px solid #E2E8F0; border-radius:12px; padding:14px 16px; background:#FFFFFF;">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                                <div>
+                                    <div style="font-weight:700; font-size:1.02rem; color:#0F172A;">
+                                        🌱 ${escaparHtml(r.nombreProducto)} — ${r.cantidad} ${escaparHtml(r.unidadMedida || 'kg')}
+                                    </div>
+                                    <div style="font-size:0.88rem; color:#475569; margin-top:4px;">
+                                        📅 ${fecha} • Comprador: <strong>${escaparHtml(r.compradorNombre)}</strong>
+                                    </div>
+                                    <div style="font-size:0.9rem; color:#1E293B; margin-top:4px;">
+                                        Precio justo: <strong>$${precioUnit} COP / ${escaparHtml(r.unidadMedida || 'kg')}</strong> •
+                                        Total ganado: <strong style="color:#166534;">$${total} COP</strong>
+                                    </div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span style="${selloColor} padding:5px 10px; border-radius:8px; font-weight:700; font-size:0.84rem; display:inline-block;">
+                                        🔒 ${escaparHtml(r.codigoVerificacion)} • ${selloTexto}
+                                    </span>
+                                    <div style="font-size:0.76rem; color:#64748B; margin-top:6px; font-family:monospace;">
+                                        SHA-256: ${escaparHtml((r.hashRegistro || '').slice(0, 18))}...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error cargando registro de ventas:', error);
+                if (lista) {
+                    lista.innerHTML = '<p class="text-muted">No se pudo cargar el registro de ventas en este momento.</p>';
+                }
+            }
+        }
+
+        document.getElementById('btnVerificarIntegridad')?.addEventListener('click', () => {
+            cargarRegistroVentas(true);
+        });
+
+        document.getElementById('closeNotifModal')?.addEventListener('click', () => {
+            cargarRegistroVentas(false);
+            cargarZonaXpressInicio();
+        });
+        document.getElementById('btnCerrarNotif')?.addEventListener('click', () => {
+            cargarRegistroVentas(false);
+            cargarZonaXpressInicio();
+        });
+
+        // ============ INICIALIZAR ============
+        cargarZonaXpressInicio();
+        obtenerDatosReales();
+        cargarRegistroVentas(false);
+    </script>
+
+</body>
+</html>
+
+
+=== COMUNIDAD.HTML ===
+            <div class="page-header-custom">
+                <div class="header-title">
+                    <h1><i class="bi bi-people-fill"></i> Foro del Campo</h1>
+                    <p>Comparte tu experiencia o haz una pregunta a otros agricultores y estudiantes</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn-new-custom" id="btnNuevaPublicacion">
+                        <i class="bi bi-plus-circle-fill"></i> Publicar consejo o pregunta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros fáciles -->
+            <div class="comunidad-filtros">
+                <button type="button" class="chip-filtro active" data-cat="">Todas</button>
+                <button type="button" class="chip-filtro" data-cat="Consejo">🌱 Consejos</button>
+                <button type="button" class="chip-filtro" data-cat="Clima y Plagas">🌦️ Clima y Plagas</button>
+                <button type="button" class="chip-filtro" data-cat="Huerta casera">&#129716; Huerta casera</button>
+                <button type="button" class="chip-filtro" data-cat="Trueque / Clasificados">&#129309; Trueque</button>
+                <button type="button" class="chip-filtro" data-cat="Pregunta">❓ Preguntas</button>
+            </div>
+
+            <div id="comunidadMessage" class="form-message"></div>
+
+            <!-- Lista de publicaciones -->
+            <div class="comunidad-feed" id="comunidadFeed">
+                <div class="marketplace-empty">Cargando publicaciones...</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========== MODAL NUEVA / EDITAR PUBLICACIÓN ========== -->
+    <div class="modal-overlay" id="modalPublicacion">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="pubModalTitle"><i class="bi bi-megaphone-fill"></i> Nueva publicación</h2>
+                <button class="close-modal" id="closePubModal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <form id="formPublicacion">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="pubCategoria">¿De qué trata? <span class="required">*</span></label>
+                        <select id="pubCategoria" required>
+                            <option value="Consejo">🌱 Consejo de cultivo</option>
+                            <option value="Clima y Plagas">🌦️ Alerta de clima o plagas</option>
+                            <option value="Huerta casera">&#129716; Huerta casera en casa</option>
+                            <option value="Pregunta">❓ Pregunta a la comunidad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pubTitulo" id="pubTituloLabel">Título corto <span class="required">*</span></label>
+                        <input type="text" id="pubTitulo" placeholder="Ej: ¿Cómo proteger el tomate de la lluvia?" required>
+                    </div>
+                    <div class="form-group" id="pubContenidoGroup">
+                        <label for="pubContenido">Tu mensaje <span class="required">*</span></label>
+                        <textarea id="pubContenido" rows="4" placeholder="Escribe aquí tu consejo, aviso o duda con palabras sencillas..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelPubModal">Cancelar</button>
+                    <button type="submit" class="btn-save" id="btnSubmitPub">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== MODAL NOTIFICACIONES / OFERTAS Y CHAT ========== -->
+    <div class="modal-overlay" id="modalNotificaciones">
+        <div class="modal-content" style="max-width:620px;">
+            <div class="modal-header">
+                <h2><i class="bi bi-bell-fill"></i> Ofertas y acuerdos</h2>
+                <button class="close-modal" id="closeNotifModal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="notif-tabs-row" style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+                    <button type="button" class="btn-save" id="tabRecibidas" style="flex:1;">Ofertas recibidas</button>
+                    <button type="button" class="btn-cancel" id="tabEnviadas" style="flex:1;">Mis ofertas enviadas</button>
+                    <button type="button" class="btn-cancel" id="tabRechazadas" style="flex:1;">❌ Rechazadas</button>
+                </div>
+                <div id="notifLista" class="notif-list">
+                    <p class="text-muted text-center">Cargando ofertas...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="btnCerrarNotif">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL PERFIL DEL USUARIO ========== -->
+    <div class="modal-overlay" id="modalPerfil">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="bi bi-person-circle"></i> Mi Perfil</h2>
+                <button class="close-modal" id="closePerfilModal" aria-label="Cerrar perfil"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header-box">
+                    <div class="profile-avatar-lg" id="perfilAvatarLg">U</div>
+                    <div>
+                        <h3 id="perfilNombre">Usuario</h3>
+                        <span class="badge badge-success" id="perfilRolBadge">Agricultor</span>
+                        <div>
+                            <label for="inputFotoPerfil" class="btn-change-photo">
+                                <i class="bi bi-camera-fill"></i> Cambiar foto
+                            </label>
+                            <input type="file" id="inputFotoPerfil" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesos rápidos adaptados por rol -->
+                <div class="profile-quick-actions" id="profileQuickActions">
+                    <button type="button" class="profile-action-btn" id="btnPerfilMensajes">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>Mensajes</span>
+                    </button>
+                    <button type="button" class="profile-action-btn" id="btnPerfilOfertas">
+                        <i class="bi bi-tag-fill"></i>
+                        <span>Mis ofertas</span>
+                    </button>
+                    <a href="#" target="_blank" rel="noopener" class="profile-action-btn whatsapp-btn" id="btnPerfilWhatsapp">
+                        <i class="bi bi-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="profile-details-list">
+                    <div class="profile-detail-item">
+                        <span class="detail-label"><i class="bi bi-envelope-fill"></i> Correo electrónico</span>
+                        <span class="detail-value" id="perfilEmail">-</span>
+                    </div>
+                    <div class="profile-detail-item">
+                        <span class="detail-label"><i class="bi bi-person-badge-fill"></i> Tipo de cuenta</span>
+                        <span class="detail-value" id="perfilTipo">-</span>
+                    </div>
+                    <div class="profile-detail-item" id="perfilWhatsappItem">
+                        <span class="detail-label"><i class="bi bi-whatsapp" style="color:#16A34A;"></i> WhatsApp de ventas / Business (opcional)</span>
+                        <div class="whatsapp-input-row">
+                            <input type="tel" id="inputWhatsapp" placeholder="Ej: 573001234567">
+                            <button type="button" id="btnGuardarWhatsapp">Guardar</button>
+                        </div>
+                        <small style="color:var(--text-muted); font-size:0.78rem;">🔒 Solo úsalo si tienes línea de ventas. Nunca se muestra al público.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-save" id="btnCerrarPerfil">Listo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!verificarSesion()) {}
+
+        const usuario = obtenerUsuario();
+        if (usuario) {
+            const nombre = usuario.nombre || 'Usuario';
+            document.getElementById('userName').textContent = nombre;
+            document.getElementById('userAvatar').textContent = nombre.charAt(0).toUpperCase();
+            document.getElementById('welcomeName').textContent = nombre;
+            const roles = { agricultor: '👨‍🌾 Agricultor', comprador: '🛒 Comprador', estudiante: '📚 Estudiante' };
+            document.getElementById('userRole').textContent = roles[usuario.tipo] || 'Agricultor';
+        }
+
+        document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
+        inicializarSidebarYPerfil();
+        inicializarNotificaciones();
+
+        let publicaciones = [];
+        let categoriaFiltro = '';
+        let editandoId = null;
+        let pubImagenBase64 = '';
+
+        const feed = document.getElementById('comunidadFeed');
+        const msgBox = document.getElementById('comunidadMessage');
+        const modalPub = document.getElementById('modalPublicacion');
+        const pubCatEl = document.getElementById('pubCategoria');
+        const pubAlertaGrp = document.getElementById('pubAlertaGroup');
+        const pubAlertaEl = document.getElementById('pubNivelAlerta');
+        const pubImgGrp = document.getElementById('pubImagenGroup');
+        const pubImgInput = document.getElementById('pubImagen');
+        const pubImgPrevWrap = document.getElementById('pubImagenPreviewWrap');
+        const pubImgPrev = document.getElementById('pubImagenPreview');
+
+        function actualizarCamposExtraPub() {
+            const cat = pubCatEl?.value || '';
+            pubAlertaGrp?.classList.toggle('hidden', cat !== 'Clima y Plagas');
+            if (cat !== 'Clima y Plagas' && pubAlertaEl) pubAlertaEl.value = '';
+            const permiteFoto = (cat === 'Huerta casera' || cat === 'Trueque / Clasificados' || cat === 'Clima y Plagas');
+            pubImgGrp?.classList.toggle('hidden', !permiteFoto);
+        }
+        pubCatEl?.addEventListener('change', actualizarCamposExtraPub);
+
+        pubImgInput?.addEventListener('change', (ev) => {
+            const file = ev.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 720;
+                    const esc = Math.min(1, max / Math.max(img.width, img.height));
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.width * esc);
+                    c.height = Math.round(img.height * esc);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    pubImagenBase64 = c.toDataURL('image/jpeg', 0.75);
+                    if (pubImgPrev) pubImgPrev.src = pubImagenBase64;
+                    pubImgPrevWrap?.classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btnQuitarPubImagen')?.addEventListener('click', () => {
+            pubImagenBase64 = '';
+            if (pubImgInput) pubImgInput.value = '';
+            pubImgPrevWrap?.classList.add('hidden');
+        });
+        const formPub = document.getElementById('formPublicacion');
+        const pubModalTitle = document.getElementById('pubModalTitle');
+        const btnSubmitPub = document.getElementById('btnSubmitPub');
+
+        const pubCategoria = document.getElementById('pubCategoria');
+        const pubTitulo = document.getElementById('pubTitulo');
+        const pubTituloLabel = document.getElementById('pubTituloLabel');
+        const pubContenido = document.getElementById('pubContenido');
+        const pubContenidoGroup = document.getElementById('pubContenidoGroup');
+
+        function actualizarFormularioSegunCategoria() {
+            const esPregunta = pubCategoria.value === 'Pregunta';
+            if (esPregunta) {
+                pubTituloLabel.innerHTML = 'Escribe tu pregunta <span class="required">*</span>';
+                pubTitulo.placeholder = 'Ej: ¿Cómo proteger el tomate de la lluvia o qué precio tiene este cultivo?';
+                pubContenidoGroup.classList.add('hidden');
+                pubContenido.required = false;
+                pubContenido.value = '';
+            } else {
+                pubTituloLabel.innerHTML = 'Título corto <span class="required">*</span>';
+                pubTitulo.placeholder = 'Ej: Cómo abonar el cultivo en época de lluvias';
+                pubContenidoGroup.classList.remove('hidden');
+                pubContenido.required = true;
+            }
+        }
+
+        pubCategoria.addEventListener('change', actualizarFormularioSegunCategoria);
+
+        function mostrarAvisoComunidad(texto, tipo) {
+            mostrarMensaje(msgBox, texto, tipo);
+            setTimeout(() => {
+                msgBox.style.display = 'none';
+            }, 3500);
+        }
+
+        async function cargarPublicaciones() {
+            try {
+                const token = localStorage.getItem('token');
+                const res = await fetch(`${API_URL}/comunidad`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (res.status === 401) {
+                    cerrarSesion();
+                    return;
+                }
+                if (!res.ok) throw new Error('Error cargando comunidad');
+                publicaciones = await res.json();
+                renderizarPublicaciones();
+
+                if (typeof marcarSeccionComoVista === 'function') {
+                    marcarSeccionComoVista('comunidad', (publicaciones || []).map((p) => String(p._id)));
+                }
+            } catch (error) {
+                feed.innerHTML = `<div class="marketplace-empty">No pudimos cargar la comunidad. Verifica que el servidor esté encendido.</div>`;
+            }
+        }
+
+        function renderizarPublicaciones() {
+            const filtradas = categoriaFiltro
+                ? publicaciones.filter((p) => p.categoria === categoriaFiltro)
+                : publicaciones;
+
+            if (filtradas.length === 0) {
+                feed.innerHTML = `
+                    <div class="marketplace-empty">
+                        <i class="bi bi-chat-heart" style="font-size:2.4rem; display:block; margin-bottom:10px;"></i>
+                        Aún no hay publicaciones aquí. ¡Sé el primero en compartir un consejo!
+                    </div>`;
+                return;
+            }
+
+            const roles = { agricultor: '👨‍🌾 Agricultor', comprador: '🛒 Comprador', estudiante: '📚 Estudiante' };
+            const miId = String(usuario?.id || usuario?._id || '');
+
+            feed.innerHTML = filtradas.map((p) => {
+                const yaDioLike = p.likes?.some((id) => String(id) === miId);
+                const cantidadLikes = p.likes?.length || 0;
+                const cantidadRespuestas = p.comentarios?.length || 0;
+                const fecha = new Date(p.createdAt).toLocaleDateString('es-CO', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+                const esMio = String(p.autorId) === miId;
+                const badgeCat = p.categoria === 'Clima y Plagas' ? 'badge-warning' : p.categoria === 'Pregunta' ? 'badge-info' : p.categoria === 'Trueque / Clasificados' ? 'badge-trueque' : 'badge-success';
+
+                const alertaMapa = { Leve: 'alerta-leve', Cuidado: 'alerta-cuidado', Urgente: 'alerta-urgente' };
+                const badgeAlertaHtml = (p.categoria === 'Clima y Plagas' && p.nivelAlerta && alertaMapa[p.nivelAlerta])
+                    ? `<span class="badge-alerta ${alertaMapa[p.nivelAlerta]}">${escaparTexto(p.nivelAlerta)}</span>` : '';
+                const ahorroDatos = localStorage.getItem('agro_ahorro_datos') === 'true';
+                const fotoPubHtml = (p.imagen && !ahorroDatos)
+                    ? `<div class="post-photo-wrap"><img src="${escaparTexto(p.imagen)}" alt="Foto comunidad"></div>`
+                    : (p.imagen && ahorroDatos ? '<div class="post-lowdata-note">&#128246; Foto oculta por Modo Ahorro de Datos</div>' : '');
+                const badgeEstadoPregunta = p.categoria === 'Pregunta'
+                    ? (cantidadRespuestas > 0
+                        ? `<span class="badge badge-pregunta-resuelta">✅ Respondida</span>`
+                        : `<span class="badge badge-pregunta-pendiente">⏳ Esperando ayuda</span>`)
+                    : '';
+
+                const cuerpoHtml = (p.contenido && p.contenido.trim())
+                    ? `<p class="post-body">${escaparTexto(p.contenido)}</p>${fotoPubHtml}`
+                    : '';
+
+                return `
+                <article class="post-card">
+                    <div class="post-header">
+                        <div class="post-author-box">
+                            <div class="post-avatar">${escaparTexto((p.autorNombre || 'U')[0].toUpperCase())}</div>
+                            <div>
+                                <div style="font-weight:700; color:var(--text-color);">${escaparTexto(p.autorNombre)}</div>
+                                <div style="font-size:0.82rem; color:var(--text-muted);">${roles[p.autorTipo] || 'Usuario'} • ${fecha}</div>
+                            </div>
+                        </div>
+                        <div class="post-badges">
+                            ${badgeEstadoPregunta}${badgeAlertaHtml}
+                            <span class="badge ${badgeCat}">${escaparTexto(p.categoria)}</span>
+                        </div>
+                    </div>
+
+                    <h3 class="post-title">${escaparTexto(p.titulo)}</h3>
+                    ${cuerpoHtml}
+
+                    <div class="post-actions-row">
+                        <button type="button" class="btn-like-post ${yaDioLike ? 'liked' : ''}" onclick="darLike('${p._id}')">
+                            <i class="bi ${yaDioLike ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'}"></i>
+                            Me sirvió (${cantidadLikes})
+                        </button>
+                        <button type="button" class="btn-reply-post" onclick="toggleComentarios('${p._id}')">
+                            <i class="bi bi-chat-left-text"></i>
+                            Respuestas (${cantidadRespuestas})
+                        </button>
+                        ${esMio ? `
+                            <div class="post-owner-actions">
+                                <button type="button" class="btn-edit-post" onclick="abrirEditarPublicacion('${p._id}')">
+                                    <i class="bi bi-pencil-fill"></i> Editar
+                                </button>
+                                <button type="button" class="btn-delete-post" onclick="borrarPublicacion('${p._id}')">
+                                    <i class="bi bi-trash-fill"></i> Eliminar
+                                </button>
+                            </div>` : ''}
+                    </div>
+
+                    <div class="post-comments" id="comments-${p._id}">
+                        ${(p.comentarios || []).map((c) => `
+                            <div class="post-comment-item">
+                                <strong>${escaparTexto(c.autorNombre)}:</strong> ${escaparTexto(c.texto)}
+                            </div>`).join('')}
+                        <form class="oferta-chat-form" onsubmit="enviarComentario(event, '${p._id}')">
+                            <input type="text" placeholder="Escribe una respuesta amable..." required>
+                            <button type="submit">Responder</button>
+                        </form>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function abrirNuevaPublicacion() {
+            pubImagenBase64 = ''; if (pubImgPrevWrap) pubImgPrevWrap.classList.add('hidden');
+            editandoId = null;
+            formPub.reset();
+            pubModalTitle.innerHTML = '<i class="bi bi-megaphone-fill"></i> Nueva publicación';
+            actualizarCamposExtraPub();
+            btnSubmitPub.textContent = 'Publicar';
+            actualizarFormularioSegunCategoria();
+            modalPub.classList.add('open');
+        }
+
+        function abrirEditarPublicacion(id) {
+            const pub = publicaciones.find((p) => p._id === id);
+            if (!pub) return;
+            editandoId = pub._id;
+            pubCategoria.value = pub.categoria || 'Consejo';
+            pubTitulo.value = pub.titulo || '';
+            pubContenido.value = pub.contenido || '';
+            actualizarFormularioSegunCategoria();
+            pubModalTitle.innerHTML = '<i class="bi bi-pencil-square"></i> Editar publicación';
+            btnSubmitPub.textContent = 'Guardar cambios';
+            modalPub.classList.add('open');
+        }
+
+        function cerrarModalPublicacion() {
+            editandoId = null;
+            formPub.reset();
+            actualizarFormularioSegunCategoria();
+            modalPub.classList.remove('open');
+        }
+
+        function toggleComentarios(id) {
+            const box = document.getElementById('comments-' + id);
+            if (!box) return;
+            const input = box.querySelector('input');
+            if (input) input.focus();
+        }
+
+        async function darLike(id) {
+            const token = localStorage.getItem('token');
+            const res = await fetch(`${API_URL}/comunidad/${id}/like`, {
+                method: 'PUT',
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            if (res.ok) await cargarPublicaciones();
+        }
+
+        async function enviarComentario(e, id) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            const token = localStorage.getItem('token');
+            const res = await fetch(`${API_URL}/comunidad/${id}/comentarios`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ texto })
+            });
+            if (res.ok) {
+                input.value = '';
+                await cargarPublicaciones();
+            }
+        }
+
+        async function borrarPublicacion(id) {
+            const token = localStorage.getItem('token');
+            const res = await fetch(`${API_URL}/comunidad/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            if (res.ok) {
+                mostrarAvisoComunidad('Publicación eliminada', 'success');
+                await cargarPublicaciones();
+            }
+        }
+
+        document.querySelectorAll('.chip-filtro').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.chip-filtro').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                categoriaFiltro = btn.dataset.cat;
+                renderizarPublicaciones();
+            });
+        });
+
+        document.getElementById('btnNuevaPublicacion').addEventListener('click', abrirNuevaPublicacion);
+        document.getElementById('closePubModal').addEventListener('click', cerrarModalPublicacion);
+        document.getElementById('cancelPubModal').addEventListener('click', cerrarModalPublicacion);
+        modalPub.addEventListener('click', (e) => {
+            if (e.target === modalPub) cerrarModalPublicacion();
+        });
+
+        formPub.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('token');
+            const esEdicion = Boolean(editandoId);
+            const url = esEdicion ? `${API_URL}/comunidad/${editandoId}` : `${API_URL}/comunidad`;
+            const metodo = esEdicion ? 'PUT' : 'POST';
+            const categoria = pubCategoria.value;
+
+            try {
+                const res = await fetch(url, {
+                    method: metodo,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        categoria,
+                        titulo: pubTitulo.value.trim(),
+                        contenido: categoria === 'Pregunta' ? '' : pubContenido.value.trim()
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.mensaje || 'Error al guardar publicación');
+
+                cerrarModalPublicacion();
+                mostrarAvisoComunidad(
+                    esEdicion ? '✅ ¡Publicación actualizada!' : '✅ ¡Publicación compartida con la comunidad!',
+                    'success'
+                );
+                await cargarPublicaciones();
+            } catch (error) {
+                mostrarAvisoComunidad('❌ ' + error.message, 'error');
+            }
+        });
+
+        cargarPublicaciones();
+    </script>
+
+</body>
+</html>
+
+=== PAGOS.HTML (inicio) ===
+        <div class="main-content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir o cerrar menú">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div>
+                        <h1 class="dashboard-title">Pagos y Acuerdos</h1>
+                        <p class="dashboard-subtitle">Gestiona compras, cobros, ofertas rechazadas y comprobantes SHA-256</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" class="notif-btn" id="btnNotificaciones" aria-label="Ver notificaciones y ofertas" title="Ofertas y mensajes">
+                        <i class="bi bi-bell-fill"></i>
+                        <span class="notif-badge hidden" id="notifBadge">0</span>
+                    </button>
+                    <span class="welcome">Hola, <strong id="welcomeName">Usuario</strong> 👋</span>
+                </div>
+            </div>
+
+            <!-- Tarjetas de resumen financiero -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span class="icon"><i class="bi bi-hourglass-split"></i></span>
+                    <div class="number" id="statPorPagar">0</div>
+                    <div class="label">Compras por pagar (<span id="statPorPagarMonto">$0 COP</span>)</div>
+                </div>
+                <div class="summary-card">
+                    <span class="icon"><i class="bi bi-bag-check-fill"></i></span>
+                    <div class="number" id="statTotalPagado">$0</div>
+                    <div class="label">Total pagado (COP)</div>
+                </div>
+                <div class="summary-card">
+                    <span class="icon"><i class="bi bi-cash-coin"></i></span>
+                    <div class="number" id="statTotalCobrado">$0</div>
+                    <div class="label">Total cobrado en ventas (COP)</div>
+                </div>
+                <div class="summary-card">
+                    <span class="icon"><i class="bi bi-shield-check"></i></span>
+                    <div class="number" id="statComprobantes">0</div>
+                    <div class="label">Comprobantes verificados</div>
+                </div>
+            </div>
+
+            <div id="pagosPageMessage" class="form-message"></div>
+
+            <!-- Pestañas y filtros -->
+            <div class="table-container-custom" style="margin-bottom:20px;">
+                <div class="table-header-custom">
+                    <div class="title">
+                        <i class="bi bi-credit-card-2-front-fill"></i> Centro de Pagos, Ofertas e Historial
+                    </div>
+                </div>
+
+                <div class="pagos-tabs-page" style="display:flex; gap:10px; padding:16px 24px 0; flex-wrap:wrap;">
+                    <button type="button" class="btn-save" id="tabPageCompras">🛒 Compras por pagar</button>
+                    <button type="button" class="btn-cancel" id="tabPageVentas">🌾 Cobros de mis ventas</button>
+                    <button type="button" class="btn-cancel" id="tabPageRechazadas">❌ Ofertas rechazadas</button>
+                    <button type="button" class="btn-cancel" id="tabPageHistorial">📜 Historial completo</button>
+                </div>
+
+                <div class="filters-bar-custom">
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="searchPagos" placeholder="Buscar por producto, comprador, productor, referencia o código AGRO-...">
+                    </div>
+                    <select id="filterEstadoPagos" aria-label="Filtrar por estado">
+                        <option value="">Todos los estados</option>
+                        <option value="pendientes">Pendientes por pagar / confirmar</option>
+                        <option value="pagado">Pagados y verificados</option>
+                        <option value="rechazada">Ofertas rechazadas</option>
+                        <option value="fallido">Pagos fallidos PSE</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contenedor dinámico de tarjetas / historial -->
+            <div id="pagosPaginaLista" class="pagos-page-list">
+                <div class="marketplace-empty">Cargando movimientos...</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========== MODAL NOTIFICACIONES / OFERTAS Y CHAT ========== -->
+    <div class="modal-overlay" id="modalNotificaciones">
+        <div class="modal-content" style="max-width:620px;">
+            <div class="modal-header">
+                <h2><i class="bi bi-bell-fill"></i> Ofertas y acuerdos</h2>
+                <button class="close-modal" id="closeNotifModal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="notif-tabs-row" style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+                    <button type="button" class="btn-save" id="tabRecibidas" style="flex:1;">Ofertas recibidas</button>
+                    <button type="button" class="btn-cancel" id="tabEnviadas" style="flex:1;">Mis ofertas enviadas</button>
+                    <button type="button" class="btn-cancel" id="tabRechazadas" style="flex:1;">❌ Rechazadas</button>
+                </div>
+                <div id="notifLista" class="notif-list">
+                    <p class="text-muted text-center">Cargando ofertas...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="btnCerrarNotif">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL PERFIL DEL USUARIO ========== -->
+    <div class="modal-overlay" id="modalPerfil">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="bi bi-person-circle"></i> Mi Perfil</h2>
+                <button class="close-modal" id="closePerfilModal" aria-label="Cerrar perfil"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header-box">
+                    <div class="profile-avatar-lg" id="perfilAvatarLg">U</div>
+                    <div>
+                        <h3 id="perfilNombre">Usuario</h3>
+                        <span class="badge badge-success" id="perfilRolBadge">Agricultor</span>

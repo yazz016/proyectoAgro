@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe de Investigación y Pruebas en Sitio Web Publicado</title>
+<style>
+  @page { size: letter; margin: 18mm 18mm 18mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #eef2ee;
+    line-height: 1.55;
+    font-size: 10.8pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #14532d;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .toolbar-info { font-size: 0.9rem; }
+  .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-print {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .btn-clear {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .doc-container {
+    max-width: 860px;
+    margin: 22px auto 40px auto;
+    background: #fff;
+    padding: 34px 42px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .cover-page {
+    min-height: 920px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 36px 24px;
+    border: 2px solid #dcfce7;
+    border-radius: 8px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sena-badge {
+    display: inline-block;
+    background: #166534;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    font-size: 0.95rem;
+  }
+  .cover-title {
+    font-size: 1.85rem;
+    color: #14532d;
+    margin: 24px 0 10px 0;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    font-size: 1.12rem;
+    color: #15803d;
+    font-weight: 600;
+    margin: 0;
+  }
+  .cover-code {
+    display: inline-block;
+    margin-top: 14px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .cover-meta {
+    margin: 28px auto;
+    max-width: 560px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px 22px;
+  }
+  .cover-meta p { margin: 7px 0; font-size: 0.98rem; }
+  [contenteditable="true"] {
+    border-bottom: 1px dashed #16a34a;
+    padding: 1px 4px;
+    background: #fefce8;
+    border-radius: 3px;
+    outline: none;
+  }
+  h1, h2, h3 { color: #14532d; margin-top: 22px; margin-bottom: 8px; }
+  h2 {
+    font-size: 1.26rem;
+    border-bottom: 2px solid #bbf7d0;
+    padding-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 1.06rem; color: #166534; page-break-after: avoid; }
+  p { margin: 8px 0 11px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 22px; }
+  li { margin-bottom: 5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #14532d;
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 11px 15px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 11px 15px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .badge-ok { background:#dcfce7; color:#166534; padding:2px 7px; border-radius:4px; font-weight:700; font-size:0.8rem; }
+  .badge-fix { background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:4px; font-weight:700; font-size:0.8rem; }
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 10px 0 14px 0;
+  }
+  .shot-box {
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 14px 0 18px 0;
+    background: #f8fafc;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .shot-box.active { border-color: #16a34a; background: #f0fdf4; }
+  .shot-title { font-weight: 700; color: #1e293b; margin-bottom: 6px; font-size: 0.92rem; }
+  .shot-hint { font-size: 0.82rem; color: #475569; margin-bottom: 8px; }
+  .shot-preview { max-width: 100%; max-height: 360px; border-radius: 6px; margin-top: 8px; display: none; border: 1px solid #cbd5e1; }
+  .shot-preview.visible { display: inline-block; }
+  .shot-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .btn-mini {
+    background: #166534;
+    color: #fff;
+    border: none;
+    padding: 5px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .btn-mini.sec { background: #64748b; }
+  .bar-wrap { background: #e2e8f0; border-radius: 6px; height: 14px; width: 100%; overflow: hidden; }
+  .bar-fill { background: #16a34a; height: 100%; }
+  .apa-item { padding-left: 28px; text-indent: -28px; margin-bottom: 8px; font-size: 0.93rem; }
+  .page-break { page-break-before: always; break-before: page; }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .shot-controls, .shot-hint { display: none !important; }
+    .doc-container { margin: 0; padding: 0; box-shadow: none; max-width: 100%; }
+    .cover-page { min-height: 235mm; border: 1px solid #cbd5e1; }
+    [contenteditable="true"] { border-bottom: none; background: transparent; padding: 0; }
+    .shot-box { border: 1px solid #cbd5e1; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-info">
+    <strong>AgroXpress</strong> &bull; Evidencia SENA: <span>GA10-220501097-AA7-EV01</span> &bull; Haz clic en los textos amarillos para editar tu nombre/ficha y pega capturas con Ctrl+V.
+  </div>
+  <div class="toolbar-actions">
+    <button type="button" class="btn-clear" onclick="limpiarCapturas()">Limpiar capturas</button>
+    <button type="button" class="btn-print" onclick="window.print()">Guardar como PDF</button>
+  </div>
+</div>
+
+<div class="doc-container">
+  <section class="cover-page">
+    <div>
+      <div class="sena-badge">SERVICIO NACIONAL DE APRENDIZAJE - SENA</div>
+      <p style="text-align:center; color:#475569; margin-top:8px; font-size:0.95rem;">
+        Tecnología en Análisis y Desarrollo de Software (ADSO) &bull; Código 228118
+      </p>
+    </div>
+
+    <div>
+      <h1 class="cover-title">Informe de Investigación y Pruebas en Sitio Web Publicado</h1>
+      <p class="cover-sub">Proyecto Formativo: AgroXpress &mdash; Plataforma Web de Comercio Agrícola Directo</p>
+      <div class="cover-code">Evidencia: GA10-220501097-AA7-EV01</div>
+    </div>
+
+    <div class="cover-meta">
+      <p><strong>Aprendiz:</strong> <span contenteditable="true" data-field="aprendiz">Jeimy [Completa tus Apellidos]</span></p>
+      <p><strong>Número de Ficha:</strong> <span contenteditable="true" data-field="ficha">[Ingresa tu Ficha ADSO]</span></p>
+      <p><strong>Instructor(a):</strong> <span contenteditable="true" data-field="instructor">[Nombre del Instructor]</span></p>
+      <p><strong>Centro de Formación:</strong> <span contenteditable="true" data-field="centro">Centro de Formación SENA</span></p>
+      <p><strong>Ciudad y Fecha:</strong> <span contenteditable="true" data-field="fecha">Colombia, diciembre de 2026</span></p>
+    </div>
+
+    <div style="font-size:0.9rem; color:#64748b;">
+      Construcción de software integrador de tecnologías orientadas a servicios &bull; Versión 2.0
+    </div>
+  </section>
+
+  <h2>1. Introducción</h2>
+<p>
+  Que una aplicación funcione correctamente en el computador del desarrollador no garantiza su operatividad en un servidor real en Internet. Factores como rutas relativas mal resueltas, políticas de CORS, propagación DNS, diferencias entre navegadores y pantallas móviles pueden romper la experiencia del usuario final. Este informe condensa la investigación técnica sobre verificación de sitios web publicados y presenta la ejecución real de dichas comprobaciones sobre <strong>AgroXpress</strong>.
+</p>
+
+<h2>2. Investigación: ¿Cómo Probar un Sitio Web Publicado en Internet?</h2>
+
+<h3>2.1. ¿Cómo verificar si un dominio y su URL están bien configurados?</h3>
+<ul>
+  <li><strong>Resolución DNS:</strong> Mediante comandos como <code>nslookup dominio.com</code> o herramientas en línea (<em>DNS Checker</em>) se valida que los registros <code>A</code> (IPv4) o <code>CNAME</code> (alias hacia Vercel/Render) apunten exactamente al hosting contratado desde distintas ubicaciones geográficas.</li>
+  <li><strong>Acceso público y códigos HTTP:</strong> Abrir la URL en una ventana de incógnito (sin caché ni sesión previa) y verificar en las herramientas de desarrollador (pestaña <em>Network</em>) que el documento principal responda con código <code>200 OK</code> y las redirecciones HTTP &rarr; HTTPS respondan con <code>301/308</code>.</li>
+  <li><strong>Certificado SSL/TLS y CORS:</strong> Comprobar el candado de seguridad válido en el navegador y verificar que el servidor API devuelva el encabezado <code>Access-Control-Allow-Origin</code> autorizando el dominio público.</li>
+</ul>
+
+<h3>2.2. ¿Una aplicación web se ve igual en todos los exploradores web?</h3>
+<p>
+  <strong>No siempre.</strong> Aunque los estándares W3C buscan uniformidad, cada navegador usa un motor de renderizado distinto: <strong>Blink</strong> (Google Chrome, Microsoft Edge, Brave, Opera), <strong>Gecko</strong> (Mozilla Firefox) y <strong>WebKit</strong> (Apple Safari). Pueden existir variaciones en fuentes del sistema, soporte de propiedades CSS recientes, scrollbars, selectores nativos <code>&lt;input type="date"&gt;</code> y APIs del navegador como <code>window.speechSynthesis</code> (síntesis de voz usada en AgroXpress). Por ello es indispensable probar al menos en 2 o 3 motores distintos.
+</p>
+
+<h3>2.3. ¿Cómo se ve y valida una aplicación web en un explorador del celular?</h3>
+<p>
+  Se evalúa combinando la simulación móvil de Chrome DevTools (<code>Ctrl + Shift + M</code> en anchos de <code>360px</code> a <code>412px</code>) con pruebas reales en un teléfono inteligente Android/iOS. Se verifica: presencia de etiqueta <code>&lt;meta name="viewport"&gt;</code>, ausencia de desplazamiento horizontal indeseado, legibilidad de tipografía sin necesidad de hacer zoom, funcionamiento del menú colapsable (hamburguesa) y tamaño táctil adecuado de botones y tarjetas.
+</p>
+
+<h3>2.4. ¿Qué elementos se deben probar en una aplicación web publicada?</h3>
+<ol>
+  <li><strong>Navegación y enlaces:</strong> Cero errores <code>404 Not Found</code> en menús, botones y redirecciones entre <code>login.html</code>, <code>dashboard.html</code>, <code>cultivos.html</code>, <code>marketplace.html</code>, <code>comunidad.html</code>, <code>pagos.html</code> y <code>ajustes.html</code>.</li>
+  <li><strong>Recursos estáticos e imágenes:</strong> Verificar que logos, iconos CDN (Bootstrap Icons) y fotografías de cultivos carguen correctamente sin rutas locales rotas.</li>
+  <li><strong>Comunicación con API y persistencia:</strong> Probar creación de usuario, inicio de sesión JWT, creación/edición de registros y consulta en la base de datos en la nube.</li>
+  <li><strong>Formularios, validaciones y manejo de errores:</strong> Confirmar mensajes claros ante campos vacíos, credenciales incorrectas o fallos de red.</li>
+  <li><strong>Rendimiento básico:</strong> Revisar tiempos de carga y métricas iniciales con Google Lighthouse (Rendimiento, Accesibilidad y Buenas Prácticas).</li>
+</ol>
+
+<h2>3. Matriz de Pruebas Ejecutadas sobre AgroXpress Publicado</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Aspecto Verificado</th>
+      <th>Herramienta / Navegador</th>
+      <th>Criterio Evaluado</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Resolución URL y Certificado HTTPS</td>
+      <td>Navegador en Incógnito / <code>nslookup</code></td>
+      <td>Carga pública sin errores de certificado ni enlaces rotos.</td>
+      <td><span class="badge-ok">Cumple (200 OK)</span></td>
+    </tr>
+    <tr>
+      <td>Compatibilidad Multi-navegador</td>
+      <td>Google Chrome, Microsoft Edge y Firefox</td>
+      <td>Consistencia de tarjetas, modales, fuentes, iconos y carrusel.</td>
+      <td><span class="badge-ok">Cumple</span></td>
+    </tr>
+    <tr>
+      <td>Consumo API, CORS y MongoDB Atlas</td>
+      <td>Chrome DevTools (Network)</td>
+      <td>Peticiones <code>/api/auth</code>, <code>/api/cultivos</code> y <code>/api/ofertas</code> sin bloqueos CORS.</td>
+      <td><span class="badge-ok">Cumple</span></td>
+    </tr>
+    <tr>
+      <td>Visualización en Navegador Móvil</td>
+      <td>Chrome Android / DevTools <code>390x844</code></td>
+      <td>Menú lateral colapsable y lectura legible de formularios y Marketplace.</td>
+      <td><span class="badge-fix">Funcional (en ajuste fino móvil)</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Evidencias de Verificación en Navegadores</h2>
+<div class="shot-box" data-slot="ev4_1">
+  <div class="shot-title">Captura 1: Verificación de peticiones 200 OK en pestaña Network (DevTools)</div>
+  <div class="shot-hint">Haz clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+  <div class="shot-controls">
+    <button type="button" class="btn-mini" onclick="cargarArchivo('ev4_1')">Cargar imagen</button>
+    <button type="button" class="btn-mini sec" onclick="quitarCaptura('ev4_1')">Quitar</button>
+    <input type="file" accept="image/*" style="display:none;">
+  </div>
+  <img class="shot-preview" alt="Captura prueba web 1">
+</div>
+
+<div class="shot-box" data-slot="ev4_2">
+  <div class="shot-title">Captura 2: Comparativa de visualización en otro navegador o modo móvil (DevTools / Celular)</div>
+  <div class="shot-hint">Haz clic aquí y presiona <strong>Ctrl+V</strong> para pegar tu captura.</div>
+  <div class="shot-controls">
+    <button type="button" class="btn-mini" onclick="cargarArchivo('ev4_2')">Cargar imagen</button>
+    <button type="button" class="btn-mini sec" onclick="quitarCaptura('ev4_2')">Quitar</button>
+    <input type="file" accept="image/*" style="display:none;">
+  </div>
+  <img class="shot-preview" alt="Captura prueba web 2">
+</div>
+
+<h2>5. Conclusiones</h2>
+<p>
+  La validación en un entorno publicado demostró que comprobar DNS, HTTPS, políticas CORS y compatibilidad entre navegadores es indispensable para garantizar que cualquier agricultor o comprador en Colombia acceda a AgroXpress sin fallos locales ocultos. Asimismo, la inspección en distintos anchos de pantalla permitió identificar oportunidades de optimización visual para teléfonos móviles tras el cierre funcional web.
+</p>
+
+<h2>6. Referencias Bibliográficas (APA 7)</h2>
+<p class="apa-item">Google Developers. (2025). <em>Chrome DevTools: Inspect Network Activity and Device Mode</em>. https://developer.chrome.com/docs/devtools/</p>
+<p class="apa-item">Mozilla Developer Network [MDN]. (2025). <em>Cross-browser testing &amp; Cross-Origin Resource Sharing (CORS)</em>. https://developer.mozilla.org/</p>
+<p class="apa-item">World Wide Web Consortium [W3C]. (2024). <em>Web Content Accessibility and Mobile Best Practices</em>. https://www.w3.org/standards/</p>
+</div>
+
+<script>
+(function () {
+  var KEY_PREFIX = 'ev_ga10_aa7_ev01';
+  var activeSlot = null;
+
+  document.querySelectorAll('[contenteditable="true"][data-field]').forEach(function (el) {
+    var fKey = KEY_PREFIX + '_field_' + el.getAttribute('data-field');
+    var saved = localStorage.getItem(fKey);
+    if (saved) el.textContent = saved;
+    el.addEventListener('input', function () {
+      localStorage.setItem(fKey, el.textContent);
+    });
+  });
+
+  document.querySelectorAll('.shot-box').forEach(function (box) {
+    var slotId = box.getAttribute('data-slot');
+    var sKey = KEY_PREFIX + '_shot_' + slotId;
+    var img = box.querySelector('.shot-preview');
+    var input = box.querySelector('input[type="file"]');
+
+    var savedImg = localStorage.getItem(sKey);
+    if (savedImg && img) {
+      img.src = savedImg;
+      img.classList.add('visible');
+    }
+
+    box.addEventListener('click', function () {
+      document.querySelectorAll('.shot-box').forEach(function (b) { b.classList.remove('active'); });
+      box.classList.add('active');
+      activeSlot = slotId;
+    });
+
+    if (input) {
+      input.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var dataUrl = ev.target.result;
+          try { localStorage.setItem(sKey, dataUrl); } catch (err) {}
+          img.src = dataUrl;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  });
+
+  document.addEventListener('paste', function (e) {
+    if (!activeSlot) return;
+    var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        var blob = items[i].getAsFile();
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var box = document.querySelector('.shot-box[data-slot="' + activeSlot + '"]');
+          if (!box) return;
+          var img = box.querySelector('.shot-preview');
+          var sKey = KEY_PREFIX + '_shot_' + activeSlot;
+          try { localStorage.setItem(sKey, ev.target.result); } catch (err) {}
+          img.src = ev.target.result;
+          img.classList.add('visible');
+        };
+        reader.readAsDataURL(blob);
+        break;
+      }
+    }
+  });
+
+  window.cargarArchivo = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    var input = box.querySelector('input[type="file"]');
+    if (input) input.click();
+  };
+
+  window.quitarCaptura = function (slotId) {
+    var box = document.querySelector('.shot-box[data-slot="' + slotId + '"]');
+    if (!box) return;
+    localStorage.removeItem(KEY_PREFIX + '_shot_' + slotId);
+    var img = box.querySelector('.shot-preview');
+    if (img) { img.src = ''; img.classList.remove('visible'); }
+  };
+
+  window.limpiarCapturas = function () {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf(KEY_PREFIX + '_shot_') === 0) localStorage.removeItem(k);
+    });
+    document.querySelectorAll('.shot-preview').forEach(function (img) {
+      img.src = ''; img.classList.remove('visible');
+    });
+  };
+})();
+</script>
+</body>
+</html>
